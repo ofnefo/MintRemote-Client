@@ -85,7 +85,7 @@ class GenWebosRepoTest(unittest.TestCase):
 
         pkg = repo["packages"][0]
         self.assertEqual(pkg["id"], "com.butterpollo.nightjar")
-        self.assertEqual(pkg["title"], "Nightjar")
+        self.assertEqual(pkg["title"], "MintRemote")
         self.assertEqual(pkg["iconUri"], icon_url)
         self.assertEqual(pkg["manifestUrl"], manifest_url)
         self.assertEqual(pkg["manifest"], manifest)
@@ -93,7 +93,7 @@ class GenWebosRepoTest(unittest.TestCase):
         self.assertEqual(manifest["id"], "com.butterpollo.nightjar")
         self.assertEqual(manifest["version"], "7.2.0")
         self.assertEqual(manifest["type"], "native")
-        self.assertEqual(manifest["title"], "Nightjar")
+        self.assertEqual(manifest["title"], "MintRemote")
         self.assertEqual(manifest["iconUri"], icon_url)
         self.assertEqual(manifest["ipkUrl"], ipk_url)
         self.assertEqual(manifest["ipkHash"], {"sha256": expected_sha})
