@@ -261,7 +261,7 @@ impl FrameGen {
     fn instead(&self) -> &'static str {
         if self.reconnect {
             en(
-                "Frame generation uses Nightjar’s own search for now: reconnect for the graphics chip’s own",
+                "Frame generation uses MintRemote’s own search for now: reconnect for the graphics chip’s own",
             )
         } else {
             instead(self.method)

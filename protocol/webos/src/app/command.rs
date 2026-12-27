@@ -1199,7 +1199,7 @@ pub(super) fn save_failed_words(
         (
             tr("Changes could not be saved"),
             trf(
-                "Nightjar could not write to {}. Changes apply until Nightjar closes, then go back to how they were; check that the folder is writable.",
+                "MintRemote could not write to {}. Changes apply until MintRemote closes, then go back to how they were; check that the folder is writable.",
                 &[&dir.display()],
             ),
         )

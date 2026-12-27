@@ -707,7 +707,7 @@ public class ComputerManagerLifecycleTest {
             startDone.get(5, TimeUnit.SECONDS);
             String before = InternetPlay.unreachable(enabledReply, new InternetPlay.Tried());
             assertFalse("service start enables internet play: " + before,
-                    before.contains("off in Nightjar's settings"));
+                    before.contains("off in MintRemote's settings"));
 
             android.preference.PreferenceManager.getDefaultSharedPreferences(controller.get()).edit()
                     .putBoolean(com.limelight.preferences.PreferenceConfiguration.INTERNET_PLAY_PREF_STRING, false).commit();
@@ -716,7 +716,7 @@ public class ComputerManagerLifecycleTest {
             offDone.get(5, TimeUnit.SECONDS);
             String after = InternetPlay.unreachable(enabledReply, new InternetPlay.Tried());
             assertTrue("switching the setting off reaches the tunnels: " + after,
-                    after.contains("off in Nightjar's settings"));
+                    after.contains("off in MintRemote's settings"));
         } finally {
             InternetPlay.setEnabled(true);
             controller.destroy();

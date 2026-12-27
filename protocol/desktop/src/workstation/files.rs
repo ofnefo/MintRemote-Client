@@ -374,7 +374,7 @@ fn staging_root_candidate() -> PathBuf {
 pub fn prepare_private_staging_dir(dir: &Path) -> Result<PathBuf, String> {
     if let Some(parent) = dir.parent() {
         fs::create_dir_all(parent).map_err(|_| {
-            en("Nightjar couldn’t create a temporary folder for this transfer.").to_owned()
+            en("MintRemote couldn’t create a temporary folder for this transfer.").to_owned()
         })?;
     }
     // POSIX/Unix owner-private 0700 directory creation & ownership verification.

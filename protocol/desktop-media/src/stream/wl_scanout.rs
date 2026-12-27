@@ -482,23 +482,23 @@ pub fn hdr_label(
 pub fn describe_label(label: HdrLabel, preferred: &DescriptionInfo) -> String {
     match label {
         HdrLabel::Preferred => format!(
-            "Nightjar's, the compositor's preferred one ({})",
+            "MintRemote's, the compositor's preferred one ({})",
             preferred.describe()
         ),
         HdrLabel::Parametric(p) => format!(
-            "Nightjar's, PQ BT.2020 at the output's reference {} nits and peak {} nits",
+            "MintRemote's, PQ BT.2020 at the output's reference {} nits and peak {} nits",
             p.reference, p.max_cll
         ),
         HdrLabel::Blending { .. } => format!(
-            "Nightjar's, the compositor's blending space drawn in gamma 2.2 ({})",
+            "MintRemote's, the compositor's blending space drawn in gamma 2.2 ({})",
             preferred.describe()
         ),
         HdrLabel::Desktop(p) if p.max_cll > 0 => format!(
-            "Nightjar's, PQ BT.2020 at the default reference {} nits with MaxCLL {} nits (brightness follows the desktop)",
+            "MintRemote's, PQ BT.2020 at the default reference {} nits with MaxCLL {} nits (brightness follows the desktop)",
             p.reference, p.max_cll
         ),
         HdrLabel::Desktop(p) => format!(
-            "Nightjar's, PQ BT.2020 at the default reference {} nits (brightness follows the desktop)",
+            "MintRemote's, PQ BT.2020 at the default reference {} nits (brightness follows the desktop)",
             p.reference
         ),
     }

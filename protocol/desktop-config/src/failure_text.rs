@@ -95,7 +95,7 @@ pub fn no_video_text(http_port: u16) -> String {
 /// used up, so the next start tests again.
 pub fn jumbo_untested_text() -> &'static str {
     tr(
-        "Jumbo frames passed a network test here before, so this start skipped it. Start the stream again and Nightjar tests the network first.",
+        "Jumbo frames passed a network test here before, so this start skipped it. Start the stream again and MintRemote tests the network first.",
     )
 }
 
@@ -122,7 +122,7 @@ pub fn added_pc_silent_text(ios: bool, answered: bool) -> String {
         return silent.to_owned();
     }
     let permission = tr(
-        "Can’t find a PC. Allow Nightjar in Settings › Privacy & Security › Local Network, and check that this device and the PC are on the same network.",
+        "Can’t find a PC. Allow MintRemote in Settings › Privacy & Security › Local Network, and check that this device and the PC are on the same network.",
     );
     format!("{silent}\n\n{permission}")
 }

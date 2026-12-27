@@ -3304,7 +3304,7 @@ impl<B: NativeWindowBackend> WorkSessionRuntime<B> {
             .negotiate(
                 self.controller.session(),
                 channels.transport().binding().map_err(|_| {
-                    en("Nightjar couldn’t verify the secure connection to Work.").to_owned()
+                    en("MintRemote couldn’t verify the secure connection to Work.").to_owned()
                 })?,
             )
             .map_err(|_| {
@@ -3442,7 +3442,7 @@ impl<B: NativeWindowBackend> WorkSessionRuntime<B> {
             .as_mut()
             .is_some_and(|channels| channels.transport().binding().is_err())
         {
-            return Err(en("Nightjar couldn’t verify the secure connection to Work.").to_owned());
+            return Err(en("MintRemote couldn’t verify the secure connection to Work.").to_owned());
         }
         // Announce only after PendingFile validation and before negotiate() takes the RWBN
         // sequence, so a failed announcement leaves the same transport's next bind usable.

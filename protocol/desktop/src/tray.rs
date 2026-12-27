@@ -172,7 +172,7 @@ impl TraySyncKey {
             paused_for_stream: wake_status.paused_for_stream,
             conflict: wake_status.conflict,
             targets: wake_status.targets,
-            show_label: tr("Show Nightjar"),
+            show_label: tr("Show MintRemote"),
         }
     }
 }
@@ -474,7 +474,7 @@ mod platform {
                 }
             };
             let hinstance = HINSTANCE(hmodule.0);
-            let class_name = w!("NightjarSystemTrayWindow");
+            let class_name = w!("MintRemoteSystemTrayWindow");
             let wc = WNDCLASSW {
                 lpfnWndProc: Some(tray_wnd_proc),
                 hInstance: hinstance,
@@ -486,7 +486,7 @@ mod platform {
             let hwnd = match CreateWindowExW(
                 WINDOW_EX_STYLE(0),
                 class_name,
-                w!("Nightjar Tray"),
+                w!("MintRemote Tray"),
                 WS_OVERLAPPED,
                 0,
                 0,

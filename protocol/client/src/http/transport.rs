@@ -39,7 +39,7 @@ fn user_agent_for(_version: &str) -> String {
 }
 
 pub(super) fn user_agent() -> &'static str {
-    USER_AGENT.get().map_or("Nightjar", String::as_str)
+    USER_AGENT.get().map_or("MintRemote", String::as_str)
 }
 
 /// A host address: an IP literal (IPv6 may carry a `%scope`, the number of an interface or, except

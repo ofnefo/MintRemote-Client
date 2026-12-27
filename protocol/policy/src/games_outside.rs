@@ -450,7 +450,7 @@ mod tests {
     fn a_spoken_sentence_finds_the_game_it_names() {
         assert_eq!(found("play hades"), ["Hades", "Hades II"]);
         assert_eq!(found("Play Hades on my PC"), ["Hades"]);
-        assert_eq!(found("Spiele Hades auf Nightjar"), ["Hades"]);
+        assert_eq!(found("Spiele Hades auf MintRemote"), ["Hades"]);
         assert_eq!(found("jouer à Hades"), ["Hades", "Hades II"]);
         assert_eq!(found("Hades oyna"), ["Hades"]);
         assert_eq!(found("ハデスをプレイ"), ["ハデス"]);

@@ -438,7 +438,7 @@ impl Hosts {
         self.spawn("sleep", move || {
             let result = identity
                 .ok_or_else(|| {
-                    en("Nightjar has no client identity yet. Restart Nightjar and try again.")
+                    en("MintRemote has no client identity yet. Restart MintRemote and try again.")
                         .to_owned()
                 })
                 .and_then(|identity| client_for(&identity, &record, &record.address))

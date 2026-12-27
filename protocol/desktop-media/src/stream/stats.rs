@@ -1464,7 +1464,7 @@ pub fn format_diagnostics_report(
     let mut out = String::new();
     out.push_str("Client\n");
     out.push_str(&format!(
-        "  Nightjar: {} ({} {})\n",
+        "  MintRemote: {} ({} {})\n",
         client.version, client.os, client.arch
     ));
     if !client.renderer.is_empty() {
@@ -1632,7 +1632,7 @@ mod audio_and_diagnostics_tests {
         ];
         let full = format_diagnostics_report(&client, "Hades II", "Desk PC", &full_host, &lines);
         for expected in [
-            "Nightjar: 7.2.0 (windows x86_64)",
+            "MintRemote: 7.2.0 (windows x86_64)",
             "Renderer: direct3d11",
             "Decoder: Direct3D 11",
             "Display: 2560 × 1440 @ 120.00 Hz",

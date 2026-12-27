@@ -57,7 +57,7 @@ public final class DemoInputWorkspaceActivity extends Activity implements com.li
         header.setGravity(Gravity.CENTER_VERTICAL);
         header.setPadding(dp(16), 0, dp(8), 0);
         TextView title = new TextView(this);
-        title.setText("Nightjar · Local preview");
+        title.setText("MintRemote · Local preview");
         title.setTextColor(0xffe6eaec);
         title.setTextSize(15);
         title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);

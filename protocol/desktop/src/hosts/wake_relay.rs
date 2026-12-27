@@ -396,7 +396,7 @@ pub fn progress_message(relay: &str, pc: &str, progress: &Progress) -> Option<St
 
 pub fn no_relay_message(pc: &str) -> String {
     trf(
-        "{} can’t be woken from outside your home network yet. To wake it from away, open Nightjar on an always-on computer at home and turn on “Remote wake relay” in Settings › Streaming.",
+        "{} can’t be woken from outside your home network yet. To wake it from away, open MintRemote on an always-on computer at home and turn on “Remote wake relay” in Settings › Streaming.",
         &[&pc],
     )
 }
@@ -457,11 +457,11 @@ pub fn outcome_message(outcome: &Outcome, pc: &str, relays: &[String]) -> Option
             &[&relay_names, &pc],
         ),
         Outcome::RelayUnreachable => trf(
-            "Nightjar could not reach your wake relay ({}). Check that it is on and online, then try again.",
+            "MintRemote could not reach your wake relay ({}). Check that it is on and online, then try again.",
             &[&relay_names],
         ),
         Outcome::Network(_) => tr(
-            "Nightjar could not open a connection on this network. Check your internet connection and try again.",
+            "MintRemote could not open a connection on this network. Check your internet connection and try again.",
         )
         .to_owned(),
         Outcome::NoRelay => no_relay_message(pc),

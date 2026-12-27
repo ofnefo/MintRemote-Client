@@ -533,11 +533,11 @@ pub fn choose_at_start(choice: GraphicsCard, wants444: bool, dir: &Path) -> bool
     eprintln!("nightjar: graphics card {choice:?}{}, preferring {}", if wants444 { " with YUV 4:4:4 asked for" } else { "" },
         wanted.map_or("Windows' choice", |preference| gpus.preferred(preference).name.as_str()));
     if elsewhere && restarted {
-        eprintln!("nightjar: the renderer is not on the GPU preferred after a restart; Nightjar stays on it");
+        eprintln!("nightjar: the renderer is not on the GPU preferred after a restart; MintRemote stays on it");
     }
     let restart = should_restart_at_start(changed, elsewhere, restarted);
     if restart {
-        eprintln!("nightjar: starting again so that Windows draws Nightjar on the GPU preferred");
+        eprintln!("nightjar: starting again so that Windows draws MintRemote on the GPU preferred");
         RESTART.store(1, Ordering::Relaxed);
     }
     restart
@@ -550,7 +550,7 @@ pub fn choose_now(choice: GraphicsCard, wants444: bool, dir: &Path) -> bool {
     let restart = choose(choice, wants444, dir)
         .is_some_and(|(changed, elsewhere, _, wanted)| should_restart_now(changed, elsewhere, wanted));
     if restart {
-        eprintln!("nightjar: the Graphics card setting changed; Nightjar closes and starts again on that GPU");
+        eprintln!("nightjar: the Graphics card setting changed; MintRemote closes and starts again on that GPU");
         RESTART.store(2, Ordering::Relaxed);
     }
     restart

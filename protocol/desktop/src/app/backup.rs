@@ -44,13 +44,13 @@ impl OpenError {
                 tr("The password is wrong, or the file was changed.")
             }
             Self::Envelope(BackupError::Newer) | Self::Contents(ContentsError::Newer) => {
-                tr("This backup is from a newer Nightjar. Update Nightjar first.")
+                tr("This backup is from a newer MintRemote. Update MintRemote first.")
             }
             Self::Contents(ContentsError::OtherApp) => {
-                tr("This backup is from Nightjar for Android. Its settings don’t fit here.")
+                tr("This backup is from MintRemote for Android. Its settings don’t fit here.")
             }
             Self::Envelope(_) | Self::Contents(ContentsError::Damaged) => {
-                tr("This file is not a Nightjar backup, or it is damaged.")
+                tr("This file is not a MintRemote backup, or it is damaged.")
             }
         }
     }
@@ -126,7 +126,7 @@ pub(crate) fn restore_failed(error: &RestoreError) -> (&'static str, String) {
         tr("Settings and PCs are as they were. Restore the backup again.")
     } else {
         tr(
-            "Some files already hold the backup’s contents. Their earlier versions are beside them in Nightjar’s settings folder and end in .before-restore.",
+            "Some files already hold the backup’s contents. Their earlier versions are beside them in MintRemote’s settings folder and end in .before-restore.",
         )
     };
     (

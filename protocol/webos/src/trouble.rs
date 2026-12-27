@@ -58,7 +58,7 @@ pub fn of(dir: &Path, error: &str) -> Trouble {
             choices: KEY_CHOICES,
         },
         Ok(_) => Trouble {
-            title: tr("Nightjar cannot open its data"),
+            title: tr("MintRemote cannot open its data"),
             text: format!(
                 "{}\n\n{}\n{error}",
                 tr("Restarting the TV or freeing storage often helps."),

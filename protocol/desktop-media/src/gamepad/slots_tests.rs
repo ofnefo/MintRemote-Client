@@ -297,7 +297,7 @@ fn one_player_sends_every_controller_as_player_one() {
             desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT.0 as u16;
             desc.button_mask = (1u32 << SDL_GAMEPAD_BUTTON_COUNT.0) - 1;
             desc.axis_mask = (1u32 << SDL_GAMEPAD_AXIS_COUNT.0) - 1;
-            desc.name = c"Nightjar test pad".as_ptr();
+            desc.name = c"MintRemote test pad".as_ptr();
             desc.userdata = (rumbled as *const AtomicU32).cast_mut().cast();
             desc.Rumble = Some(rumble_into);
             let id = SDL_AttachVirtualJoystick(&desc);

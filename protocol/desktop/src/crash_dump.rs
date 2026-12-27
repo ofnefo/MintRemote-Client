@@ -227,7 +227,7 @@ fn describe(line: &mut Line, code: u32, address: usize, info: &[usize], thread: 
         };
         let _ = write!(line, ", {operation} of 0x{:X}", info[1]);
     }
-    let _ = write!(line, ", Nightjar {}\r\n", crate::VERSION);
+    let _ = write!(line, ", MintRemote {}\r\n", crate::VERSION);
 }
 
 /// Appends to `nightjar.log` past the log thread, which may not run again; stderr if that fails.
@@ -424,14 +424,14 @@ mod tests {
         let mut line = Line::new();
         describe(&mut line, 0xC000_0005, 0x7FF6_1234, &[1, 0x10], 42);
         let text = std::str::from_utf8(line.as_bytes()).unwrap();
-        assert!(text.starts_with("nightjar: crash: unhandled exception 0xC0000005 (EXCEPTION_ACCESS_VIOLATION) at 0x7FF61234, thread 42, write of 0x10, Nightjar "), "{text}");
+        assert!(text.starts_with("nightjar: crash: unhandled exception 0xC0000005 (EXCEPTION_ACCESS_VIOLATION) at 0x7FF61234, thread 42, write of 0x10, MintRemote "), "{text}");
         assert!(text.ends_with("\r\n"));
         let mut line = Line::new();
         describe(&mut line, 0xC000_0094, 0x10, &[], 1);
         assert!(
             std::str::from_utf8(line.as_bytes())
                 .unwrap()
-                .contains("(EXCEPTION_INT_DIVIDE_BY_ZERO) at 0x10, thread 1, Nightjar")
+                .contains("(EXCEPTION_INT_DIVIDE_BY_ZERO) at 0x10, thread 1, MintRemote")
         );
         let mut long = Line::new();
         for _ in 0..200 {

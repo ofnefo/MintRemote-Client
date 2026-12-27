@@ -3197,7 +3197,7 @@ public final class WorkSessionController implements WorkHostState.Listener {
             return str("ws_no_picture_refused", "The PC can’t show Work right now.");
         }
         if ("useless_answer".equals(noPicture)) {
-            return str("ws_no_picture_answer", "Nightjar can’t use the PC’s answer.");
+            return str("ws_no_picture_answer", "MintRemote can’t use the PC’s answer.");
         }
         if ("not_shown".equals(noPicture)) {
             return str("ws_no_picture_not_shown", "This device can’t show the picture of Work.");

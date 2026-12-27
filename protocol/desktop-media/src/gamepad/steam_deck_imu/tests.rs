@@ -381,7 +381,7 @@ fn refresh_deck_imu_backs_off_failed_probes_until_cooldown_or_change() {
         assert_eq!(probes, 2, "second failed probe re-arms cooldown");
 
         // Adding another pad invalidates the backoff immediately.
-        let second_id = attach(c"Nightjar bystander pad");
+        let second_id = attach(c"MintRemote bystander pad");
         pads.added(second_id).unwrap();
         pads.refresh_deck_imu_with(t1 + Duration::from_secs(1), || {
             probes += 1;

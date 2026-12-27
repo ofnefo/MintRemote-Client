@@ -1875,7 +1875,7 @@ fn encode_capture_response(
             return OutgoingResponse::plain(McpIpcResponse::err(
                 cap.id,
                 McpErrorCode::Unsupported,
-                "WebP encoding is not built into Nightjar Desktop; request png, jpeg, or raw_rgba",
+                "WebP encoding is not built into MintRemote Desktop; request png, jpeg, or raw_rgba",
             ));
         }
     };

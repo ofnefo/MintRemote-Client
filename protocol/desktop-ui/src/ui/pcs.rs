@@ -204,13 +204,13 @@ fn replaced(host: &Host) -> bool {
 fn away_advice_words(advice: Advice) -> &'static str {
     match advice {
         Advice::SetUpAtHome => tr(
-            "This device isn’t on this PC’s network, and the PC isn’t set up for playing away from home yet. Once you’re home, open Play away from home for this PC in Nightjar.",
+            "This device isn’t on this PC’s network, and the PC isn’t set up for playing away from home yet. Once you’re home, open Play away from home for this PC in MintRemote.",
         ),
         Advice::CheckVpn => tr(
             "This device isn’t on this PC’s network. If you use a VPN such as Tailscale, turn it on here and check that it’s running on the PC.",
         ),
         Advice::TurnOnHere => tr(
-            "This device isn’t on this PC’s network. Turn on Play over the internet in Nightjar’s settings to reach it from here.",
+            "This device isn’t on this PC’s network. Turn on Play over the internet in MintRemote’s settings to reach it from here.",
         ),
         Advice::PcSilent => tr(
             "The PC didn’t answer over the internet. It may be off, asleep or without internet. Wake it or have it turned on, then check again.",
@@ -219,7 +219,7 @@ fn away_advice_words(advice: Advice) -> &'static str {
             "No direct connection to the PC is possible from this network. Try another network or a phone’s hotspot, or use a VPN such as Tailscale.",
         ),
         Advice::Looking => tr(
-            "This device isn’t on this PC’s network, so Nightjar is looking for the PC over the internet. This can take a minute or two.",
+            "This device isn’t on this PC’s network, so MintRemote is looking for the PC over the internet. This can take a minute or two.",
         ),
     }
 }

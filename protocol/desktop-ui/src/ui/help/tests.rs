@@ -415,7 +415,7 @@ fn help_is_in_the_header_and_its_links_open_the_guides_and_logs() {
     assert!(
         page.drawn
             .iter()
-            .any(|t| *t == trf("Nightjar {}", &[&crate::VERSION])),
+            .any(|t| *t == trf("MintRemote {}", &[&crate::VERSION])),
         "the version is shown"
     );
     // The first jump chip has focus, so a controller starts at the top.

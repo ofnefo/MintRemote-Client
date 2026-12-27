@@ -692,7 +692,7 @@ pub(super) fn draw_controller_section(
         rows,
         &["background_controllers"],
         "Background controller input",
-        "Keep sending controller input to the stream even when Nightjar is not the focused window.",
+        "Keep sending controller input to the stream even when MintRemote is not the focused window.",
         |ui, s| toggle(ui, &mut s.background_controllers),
     );
     rows.always();
@@ -703,7 +703,7 @@ pub(super) fn draw_controller_section(
             rows,
             &["disable_ui_gamepad"],
             "Disable controller UI navigation",
-            "Stops controllers from navigating Nightjar's launcher menus while preserving full in-stream controller input. Useful on desktops where controllers wake menus unintentionally.",
+            "Stops controllers from navigating MintRemote's launcher menus while preserving full in-stream controller input. Useful on desktops where controllers wake menus unintentionally.",
             |ui, s| toggle(ui, &mut s.disable_ui_gamepad),
         );
     }

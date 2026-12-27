@@ -375,7 +375,7 @@ impl Launcher {
             // search that never started.
             (
                 tr(
-                    "Can’t search this network for PCs. On macOS, allow Nightjar in System Settings › Privacy & Security › Local Network, then search again — or use Add PC.",
+                    "Can’t search this network for PCs. On macOS, allow MintRemote in System Settings › Privacy & Security › Local Network, then search again — or use Add PC.",
                 ),
                 false,
             )

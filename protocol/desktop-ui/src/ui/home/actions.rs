@@ -63,7 +63,7 @@ impl Launcher {
         Some((
             tr("Everything is ready").to_owned(),
             trf(
-                "Choose a game to play it. Nightjar has already picked the settings for this device and {}, so you don’t need to change anything.",
+                "Choose a game to play it. MintRemote has already picked the settings for this device and {}, so you don’t need to change anything.",
                 &[&host.display_name()],
             ),
         ))

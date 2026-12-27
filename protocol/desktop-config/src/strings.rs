@@ -261,7 +261,7 @@ pub fn translate(lang: Lang, text: &str) -> &str {
 /// The first-run line of an identity file that cannot be read; `main.rs` adds the error in
 /// parentheses.
 pub const PAIRING_KEY_UNREADABLE: &str = en(
-    "This device’s pairing key cannot be read. Restore or remove identity.json, then start Nightjar again.",
+    "This device’s pairing key cannot be read. Restore or remove identity.json, then start MintRemote again.",
 );
 
 /// How long a notice shows: four seconds, and longer the more there is to read, up to twelve.

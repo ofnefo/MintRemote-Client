@@ -756,7 +756,7 @@ impl Launcher {
             ui.add_space(space::M);
         }
         ui.label(
-            RichText::new(trf("Nightjar {}", &[&crate::VERSION]))
+            RichText::new(trf("MintRemote {}", &[&crate::VERSION]))
                 .font(regular(text::CAPTION))
                 .color(ON_SURFACE_VARIANT),
         );

@@ -53,7 +53,7 @@ fn make_san_cert_and_key() -> (
         EcdsaKeyPair::from_pkcs8(&ECDSA_P256_SHA256_ASN1_SIGNING, ca_pkcs8.as_ref(), &rng).unwrap();
     let ca_name = der_seq(&[&der_set(&[&der_seq(&[
         &der_oid(&[0x55, 0x04, 0x03]),
-        &der_utf8("Nightjar Test CA"),
+        &der_utf8("MintRemote Test CA"),
     ])])]);
     let ca_spki = der_spki_p256(ca_key.public_key().as_ref());
     let ca_bc = der_seq(&[

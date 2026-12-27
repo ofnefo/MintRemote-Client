@@ -773,7 +773,7 @@ fn a_forwarded_device_is_relayed_and_unshared_when_the_attachment_ends() {
     assert_eq!(
         (described.busid.as_str(), described.busnum, described.devnum),
         ("1-2.4", 1, 3),
-        "Nightjar's busid, usbipd-win's numbers"
+        "MintRemote's busid, usbipd-win's numbers"
     );
     assert_eq!(device.class(), 3);
     let tunnel = device.relay().unwrap().unwrap();

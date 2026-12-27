@@ -527,7 +527,7 @@ fn coordinator_handles_refusal_error_ticket_and_disconnect_truthfully() {
         .as_deref()
         .expect("truthful TLS dial error notice");
     assert!(notice.starts_with(
-        "Nightjar couldn’t connect securely to Work.\n\nWork TLS 1.3 connection failed"
+        "MintRemote couldn’t connect securely to Work.\n\nWork TLS 1.3 connection failed"
     ));
     assert!(!notice.contains("unreachable_work_token"));
 

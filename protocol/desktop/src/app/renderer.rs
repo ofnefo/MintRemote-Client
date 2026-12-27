@@ -332,7 +332,7 @@ pub(crate) fn any_hdr_asked<'a>(
 /// switch cannot be made while its decoder and audio threads run.
 pub(crate) fn teardown_switch_text() -> &'static str {
     tr(
-        "A start that has ended is still using the graphics card, so it cannot be switched yet. The change is kept and applied when that start stops; if it does not stop, restart Nightjar.",
+        "A start that has ended is still using the graphics card, so it cannot be switched yet. The change is kept and applied when that start stops; if it does not stop, restart MintRemote.",
     )
 }
 
