@@ -1,22 +1,22 @@
-; The Nightjar for Windows installer (Inno Setup 6). build-installer.ps1 compiles it from the
+; The MintRemote for Windows installer (Inno Setup 6). build-installer.ps1 compiles it from the
 ; unpacked release zip, so the installer carries exactly the zip's files:
 ;
 ;   ISCC.exe /DAppVersion=4.0.0 /DNumericVersion=4.0.0.0 /DSourceDir=<unpacked zip>
 ;            /DOutputDir=<folder> /DOutputBaseName=<name> [/DArch=arm64] nightjar.iss
 ;
-; Per user, no administrator prompt: %LOCALAPPDATA%\Programs\Nightjar, a Start menu shortcut, an
+; Per user, no administrator prompt: %LOCALAPPDATA%\Programs\MintRemote, a Start menu shortcut, an
 ; optional desktop shortcut and an Apps & features entry. The client keeps everything in
-; %APPDATA%\Nightjar\config (config.rs, config_dir), outside the install folder: an upgrade never
+; %APPDATA%\MintRemote\config (config.rs, config_dir), outside the install folder: an upgrade never
 ; touches it, and an uninstall removes it only when the user ticks the box for it (or passes
 ; /REMOVESETTINGS to a silent uninstall), and even then keeps the screenshots and the saved
 ; statistics, which are the user's own files.
 ;
 ; The client's Update now runs this Setup with /SILENT and /RELAUNCH: its progress window, the same
-; folder and tasks as the install it upgrades (Inno Setup's previous-install defaults), Nightjar
+; folder and tasks as the install it upgrades (Inno Setup's previous-install defaults), MintRemote
 ; started again at the end.
 ;
 ; /DTestDataDir=<folder> builds a test installer that uses <folder> in place of
-; %APPDATA%\Nightjar, so build-installer.ps1 -Smoke can check the removal on a developer's PC
+; %APPDATA%\MintRemote, so build-installer.ps1 -Smoke can check the removal on a developer's PC
 ; without touching the real settings. Release builds never define it.
 
 #ifndef AppVersion
@@ -92,13 +92,13 @@ WizardImageFile=..\icons\wizard.png
 WizardSmallImageFile=..\icons\128.png
 UninstallDisplayIcon={app}\nightjar.ico
 UninstallDisplayName=MintRemote
-; A running Nightjar is closed (Restart Manager) before its files are replaced.
+; A running MintRemote is closed (Restart Manager) before its files are replaced.
 CloseApplications=yes
-; But never a stream, in any Nightjar process: Setup stops before it deletes anything. The same
+; But never a stream, in any MintRemote process: Setup stops before it deletes anything. The same
 ; name as STREAM_MUTEX in self_update.rs.
-AppMutex=Local\NightjarStream
-; Lets a Nightjar started during an update leave the install alone (install_running in self_update.rs).
-SetupMutex=Local\NightjarSetup
+AppMutex=Local\MintRemoteStream
+; Lets a MintRemote started during an update leave the install alone (install_running in self_update.rs).
+SetupMutex=Local\MintRemoteSetup
 RestartApplications=no
 Compression=lzma2/max
 SolidCompression=yes
@@ -130,7 +130,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [InstallDelete]
 ; Only the license texts, which nothing needs to start. The libraries an upgrade no longer ships
 ; go after it succeeded (RemoveStaleDlls): this runs before [Files], and Inno Setup's rollback puts
-; back neither these deletions nor a file [Files] replaced. Only over Nightjar's own previous
+; back neither these deletions nor a file [Files] replaced. Only over MintRemote's own previous
 ; install (the folder its uninstall entry names), never in a folder a first install was pointed at
 ; with /DIR.
 Type: filesandordirs; Name: "{app}\licenses-*"; Check: IsUpgradeOfThisFolder
@@ -143,15 +143,15 @@ Source: "..\icons\nightjar.ico"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\nightjar.exe"; DestDir: "{app}"; Flags: ignoreversion
 
 [Registry]
-; rubylight: pairing links open Nightjar, which asks before it pairs. Per user, like the install.
+; rubylight: pairing links open MintRemote, which asks before it pairs. Per user, like the install.
 Root: HKCU; Subkey: "Software\Classes\rubylight"; ValueType: string; ValueName: ""; ValueData: "URL:MintRemote pairing link"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\rubylight"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
 Root: HKCU; Subkey: "Software\Classes\rubylight\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\nightjar.ico"
 Root: HKCU; Subkey: "Software\Classes\rubylight\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\nightjar.exe"" ""%1"""
 
-; What installed Nightjar, from winget's and Chocolatey's packages (/INSTALLEDBY=winget): About names
+; What installed MintRemote, from winget's and Chocolatey's packages (/INSTALLEDBY=winget): About names
 ; the command that updates it. An update without the word, Update now's too, keeps it.
-Root: HKCU; Subkey: "Software\Nightjar"; ValueType: string; ValueName: "InstalledBy"; ValueData: "{param:INSTALLEDBY}"; Flags: uninsdeletevalue uninsdeletekeyifempty; Check: HasInstalledBy
+Root: HKCU; Subkey: "Software\MintRemote"; ValueType: string; ValueName: "InstalledBy"; ValueData: "{param:INSTALLEDBY}"; Flags: uninsdeletevalue uninsdeletekeyifempty; Check: HasInstalledBy
 
 [Icons]
 Name: "{autoprograms}\MintRemote"; Filename: "{app}\nightjar.exe"; IconFilename: "{app}\nightjar.ico"; Comment: "Stream games from your PC"
@@ -162,8 +162,8 @@ Filename: "{app}\nightjar.exe"; Parameters: "--after-setup"; Description: "{cm:L
 
 [UninstallDelete]
 ; Where Update now keeps a setup while it runs (update_dir in self_update.rs).
-Type: filesandordirs; Name: "{localappdata}\Nightjar\update"
-Type: dirifempty; Name: "{localappdata}\Nightjar"
+Type: filesandordirs; Name: "{localappdata}\MintRemote\update"
+Type: dirifempty; Name: "{localappdata}\MintRemote"
 
 [Code]
 const
@@ -177,7 +177,7 @@ var
   // Where BackUpDlls put the old libraries and where they came from. Empty when it hasn't run.
   DllBackup, DllFolder: String;
 
-// True when {app} is the folder of the Nightjar this Setup upgrades.
+// True when {app} is the folder of the MintRemote this Setup upgrades.
 function IsUpgradeOfThisFolder(): Boolean;
 var
   Previous: String;
@@ -186,14 +186,14 @@ begin
     (CompareText(RemoveBackslashUnlessRoot(Previous), RemoveBackslashUnlessRoot(ExpandConstant('{app}'))) = 0);
 end;
 
-// The folder above the client's data (directories' ProjectDirs for "Nightjar":
-// %APPDATA%\Nightjar\config).
+// The folder above the client's data (directories' ProjectDirs for "MintRemote":
+// %APPDATA%\MintRemote\config).
 function DataDir(): String;
 begin
 #ifdef TestDataDir
   Result := '{#TestDataDir}';
 #else
-  Result := ExpandConstant('{userappdata}\Nightjar');
+  Result := ExpandConstant('{userappdata}\MintRemote');
 #endif
 end;
 
@@ -251,7 +251,7 @@ var
 begin
   Form := CreateCustomForm(ScaleX(500), ScaleY(176), False, True);
   try
-    Form.Caption := 'Nightjar';
+    Form.Caption := 'MintRemote';
     Text := TNewStaticText.Create(Form);
     Text.Parent := Form;
     Text.Left := ScaleX(16);
@@ -394,9 +394,9 @@ begin
   Result := ExpandConstant('{param:INSTALLEDBY}') <> '';
 end;
 
-// Nightjar's Update now (self_update.rs) exits and runs Setup silently with /RELAUNCH, so it needs
+// MintRemote's Update now (self_update.rs) exits and runs Setup silently with /RELAUNCH, so it needs
 // Setup to bring it back: here, not in [Run], so that a Setup that failed brings it back too, on
-// the old version, and Nightjar says so.
+// the old version, and MintRemote says so.
 function RelaunchParam(): Boolean;
 var
   I: Integer;
@@ -416,7 +416,7 @@ begin
   RestoreDlls();
   if RelaunchParam() and RegQueryStringValue(HKCU, UninstallKey, 'InstallLocation', Folder) then
     if not Exec(AddBackslash(Folder) + 'nightjar.exe', '--after-setup', Folder, SW_SHOWNORMAL, ewNoWait, ResultCode) then
-      Log('Could not start Nightjar again: ' + SysErrorMessage(ResultCode));
+      Log('Could not start MintRemote again: ' + SysErrorMessage(ResultCode));
 end;
 
 { The sign-in start of this install: nothing is left to run. Another copy's entry is that copy's. }
@@ -424,9 +424,9 @@ procedure RemoveSignInStart();
 var
   Command: String;
 begin
-  if RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'Nightjar', Command)
+  if RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'MintRemote', Command)
     and (Pos(Lowercase(ExpandConstant('{app}\nightjar.exe')), Lowercase(Command)) > 0)
-    and not RegDeleteValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'Nightjar') then
+    and not RegDeleteValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'MintRemote') then
     Log('Could not remove the sign-in start.');
 end;
 

@@ -94,7 +94,7 @@ foreach ($link in $startMenu, $desktop) {
 $dir = Join-Path ([IO.Path]::GetTempPath()) "nightjar-setup-smoke-$([guid]::NewGuid().ToString('N'))"
 # Where the settings checks run (see the top). Only a fresh CI runner uses the real folder.
 if ($env:GITHUB_ACTIONS -eq 'true') {
-    $data = Join-Path ([Environment]::GetFolderPath('ApplicationData')) 'Nightjar'
+    $data = Join-Path ([Environment]::GetFolderPath('ApplicationData')) 'MintRemote'
     if (Test-Path $data) { throw "$data exists on this runner" }
     $dataSetup = $setup
 } else {
@@ -339,7 +339,7 @@ try {
     # A stream in another Nightjar (AppMutex, STREAM_MUTEX in self_update.rs): Setup stops before it
     # changes anything and Nightjar comes back. Once the stream has ended the same Setup installs.
     $before = Get-InstallState
-    $stream = [Threading.Mutex]::new($false, 'Local\NightjarStream')
+    $stream = [Threading.Mutex]::new($false, 'Local\MintRemoteStream')
     try {
         $code = Get-RelaunchExit @("/LOG=`"$dir.mutex.log`"")
     } finally {
@@ -362,7 +362,7 @@ try {
     $starting = Get-InstalledExit @('--version')
     if ($starting -ne 75) { throw "a launch just after the hand-over exited with $starting, not 75" }
     (Get-Item "$dir.config\update-pending.json").LastWriteTime = (Get-Date).AddMinutes(-1)
-    $installing = [Threading.Mutex]::new($false, 'Local\NightjarSetup')
+    $installing = [Threading.Mutex]::new($false, 'Local\MintRemoteSetup')
     try {
         $during = Get-InstalledExit @('--version')
         $own = Get-InstalledExit @('--after-setup', '--version')
