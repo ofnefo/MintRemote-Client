@@ -303,7 +303,7 @@ def main():
         subprocess.run(["codesign", "--force", "--sign", "-", "--identifier", USB_HELPER_ID, helper], check=True)
         subprocess.run(["codesign", "--force", "--sign", "-", app], check=True)
         subprocess.run(["codesign", "--verify", "--deep", "--strict", app], check=True)
-        if arch == host and output(binary, "--version") != f"Nightjar {version}":
+        if arch == host and output(binary, "--version") != f"MintRemote {version}":
             raise RuntimeError("The packaged executable did not report the built version")
         archive = work / f"Nightjar-{version}-macos-{arch}.zip"
         if args.zip:

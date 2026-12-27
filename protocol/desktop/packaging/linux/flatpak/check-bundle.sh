@@ -32,7 +32,7 @@ for try in 1 2 3; do
 done
 flatpak install --user -y --noninteractive "$bundle" >/dev/null
 printed=$(flatpak run "$app_id" --version)
-[[ $printed == "Nightjar $version" ]] || { echo "error: the bundle's nightjar --version printed '$printed'" >&2; exit 1; }
+[[ $printed == "MintRemote $version" ]] || { echo "error: the bundle's nightjar --version printed '$printed'" >&2; exit 1; }
 missing=$(flatpak run --command=sh "$app_id" -c 'ldd /app/lib/nightjar/nightjar | grep "not found"' || true)
 [[ -z $missing ]] || { echo "error: libraries not found in the sandbox: $missing" >&2; exit 1; }
 # What software centers show: the screenshots and this release (a release candidate is not listed).
@@ -67,7 +67,7 @@ flatpak install --user -y --noninteractive --reinstall "$work/next.flatpak" >/de
 second=$(flatpak info --show-commit "$app_id")
 [[ $second != "$first" ]] || { echo "error: the update left the first build ($first) installed" >&2; exit 1; }
 [[ $(flatpak run --command=cat "$app_id" /app/lib/nightjar/update-check) == "$first" ]] || { echo "error: the updated app does not run the second build's files" >&2; exit 1; }
-[[ $(flatpak run "$app_id" --version) == "Nightjar $version" ]] || { echo "error: the updated bundle does not start" >&2; exit 1; }
+[[ $(flatpak run "$app_id" --version) == "MintRemote $version" ]] || { echo "error: the updated bundle does not start" >&2; exit 1; }
 [[ $(cat "$NIGHTJAR_CONFIG_DIR/update-check" 2>/dev/null) == kept ]] || { echo "error: updating the bundle lost the settings in ~/.var/app" >&2; exit 1; }
 echo "flatpak: the update from $first to $second keeps the settings"
 for name in org.freedesktop.login1 org.freedesktop.NetworkManager org.freedesktop.RealtimeKit1; do

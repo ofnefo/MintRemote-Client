@@ -85,8 +85,8 @@ if (-not $Smoke) { return }
 # The uninstall entry Inno Setup writes for nightjar.iss's AppId.
 $uninstallRoot = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall'
 $uninstallKey = "$uninstallRoot\{6A3C8F12-5E7B-4D2A-9C41-7B0E8D3F2A65}_is1"
-$startMenu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Nightjar.lnk'
-$desktop = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'Nightjar.lnk'
+$startMenu = Join-Path ([Environment]::GetFolderPath('Programs')) 'MintRemote.lnk'
+$desktop = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'MintRemote.lnk'
 if (Test-Path $uninstallKey) { throw "Nightjar is installed on this PC ($((Get-ItemProperty $uninstallKey).InstallLocation)); -Smoke is for clean machines" }
 foreach ($link in $startMenu, $desktop) {
     if (Test-Path $link) { throw "$link exists already: -Smoke would replace and then remove it" }
@@ -230,10 +230,10 @@ function Assert-MatchesZip {
 }
 # One Apps & features entry, for this version and folder.
 function Assert-Entry {
-    $entries = @(Get-ChildItem $uninstallRoot | ForEach-Object { Get-ItemProperty $_.PSPath } | Where-Object { $_.DisplayName -eq 'Nightjar' })
+    $entries = @(Get-ChildItem $uninstallRoot | ForEach-Object { Get-ItemProperty $_.PSPath } | Where-Object { $_.DisplayName -eq 'MintRemote' })
     if ($entries.Count -ne 1) { throw "there are $($entries.Count) Nightjar entries in Apps & features" }
     $entry = Get-ItemProperty $uninstallKey
-    if ($entry.DisplayVersion -ne $version -or $entry.Publisher -ne 'RamazanKara' -or -not $entry.DisplayIcon -or "$($entry.InstallLocation)".TrimEnd('\') -ne $dir) {
+    if ($entry.DisplayVersion -ne $version -or $entry.Publisher -ne 'MintOS' -or -not $entry.DisplayIcon -or "$($entry.InstallLocation)".TrimEnd('\') -ne $dir) {
         throw "the uninstall entry is wrong: version '$($entry.DisplayVersion)', publisher '$($entry.Publisher)', icon '$($entry.DisplayIcon)', folder '$($entry.InstallLocation)'"
     }
 }
@@ -270,7 +270,7 @@ try {
         $null = $run.Handle
         $run.WaitForExit()
         $printed = "$(Get-Content $versionOut -Raw)".Trim()
-        if ($run.ExitCode -ne 0 -or $printed -ne "Nightjar $version") { throw ('installed nightjar.exe --version exited with 0x{0:X8} and printed "{1}"' -f $run.ExitCode, $printed) }
+        if ($run.ExitCode -ne 0 -or $printed -ne "MintRemote $version") { throw ('installed nightjar.exe --version exited with 0x{0:X8} and printed "{1}"' -f $run.ExitCode, $printed) }
         Write-Host "smoke: installed $printed"
     } finally {
         $env:PATH = $savedPath

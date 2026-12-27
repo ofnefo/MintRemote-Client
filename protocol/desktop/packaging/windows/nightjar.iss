@@ -59,19 +59,19 @@
 AppId={{6A3C8F12-5E7B-4D2A-9C41-7B0E8D3F2A65}
 AppName=MintRemote
 AppVersion={#AppVersion}
-AppVerName=Nightjar {#AppVersion}
-AppPublisher=RamazanKara
-AppPublisherURL=https://github.com/RamazanKara/nightjar
-AppSupportURL=https://github.com/RamazanKara/nightjar/issues
-AppUpdatesURL=https://github.com/RamazanKara/nightjar/releases
+AppVerName=MintRemote {#AppVersion}
+AppPublisher=MintOS
+AppPublisherURL=https://github.com/OFNEFO/MintRemote-Client
+AppSupportURL=https://github.com/OFNEFO/MintRemote-Client/issues
+AppUpdatesURL=https://github.com/OFNEFO/MintRemote-Client/releases
 AppCopyright=Copyright (C) 2026 RamazanKara. GPL-3.0-only.
 VersionInfoVersion={#NumericVersion}
 VersionInfoTextVersion={#AppVersion}
-VersionInfoDescription=Nightjar setup
+VersionInfoDescription=MintRemote setup
 ; Per user: {autopf} is %LOCALAPPDATA%\Programs, and Setup never asks for elevation.
 PrivilegesRequired=lowest
-DefaultDirName={autopf}\Nightjar
-DefaultGroupName=Nightjar
+DefaultDirName={autopf}\MintRemote
+DefaultGroupName=MintRemote
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 DisableReadyPage=yes
@@ -119,7 +119,7 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "de"; MessagesFile: "compiler:Languages\German.isl"
 
 [CustomMessages]
-en.SettingsKept=Your settings, paired PCs, controller layouts, app lists, cover art and logs stay in %1, so installing Nightjar again picks them up.
+en.SettingsKept=Your settings, paired PCs, controller layouts, app lists, cover art and logs stay in %1, so installing MintRemote again picks them up.
 en.RemoveSettings=&Remove them too (screenshots and statistics stay)
 de.SettingsKept=Deine Einstellungen, gekoppelten PCs, Controller-Belegungen, App-Listen, Cover-Bilder und Protokolle bleiben in %1, damit eine neue Installation sie wieder verwendet.
 de.RemoveSettings=&Diese auch entfernen (Screenshots und Statistiken bleiben)
@@ -144,7 +144,7 @@ Source: "{#SourceDir}\nightjar.exe"; DestDir: "{app}"; Flags: ignoreversion
 
 [Registry]
 ; rubylight: pairing links open Nightjar, which asks before it pairs. Per user, like the install.
-Root: HKCU; Subkey: "Software\Classes\rubylight"; ValueType: string; ValueName: ""; ValueData: "URL:Nightjar pairing link"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\rubylight"; ValueType: string; ValueName: ""; ValueData: "URL:MintRemote pairing link"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\rubylight"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
 Root: HKCU; Subkey: "Software\Classes\rubylight\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\nightjar.ico"
 Root: HKCU; Subkey: "Software\Classes\rubylight\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\nightjar.exe"" ""%1"""

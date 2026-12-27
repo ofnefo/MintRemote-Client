@@ -183,7 +183,7 @@ def verify_app(app_source, *, arch, kosmickrisp, pyrowave_metal, inspect_only):
             print(f"Inspected relocated, signed {arch} app for macOS {info['LSMinimumSystemVersion']} or later")
             return
         version = subprocess.check_output([str(binary), "--version"], cwd=folder, text=True).strip()
-        if version != "Nightjar " + info["CFBundleShortVersionString"]:
+        if version != "MintRemote " + info["CFBundleShortVersionString"]:
             raise ValueError(f"Unexpected version from relocated app: {version}")
         # It runs where it is, and says which version of it Nightjar would install.
         if not subprocess.check_output([str(helper), "--version"], cwd=folder, text=True).strip().isdigit():
