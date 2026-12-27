@@ -1,9 +1,11 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#087F70" android:pathData="M48,6 A42,42 0 1,1 48,90 A42,42 0 1,1 48,6 Z" />
-    <path android:strokeColor="#FFFFFF" android:strokeWidth="6.5"
-        android:strokeLineCap="round" android:strokeLineJoin="round"
-        android:fillColor="#00000000" android:pathData="M35,71 L35,39 L54,57 L73,39 L73,71" />
-    <path android:fillColor="#FFFFFF" android:pathData="M76,27 a4.8,4.8 0 1,0 9.6,0 a4.8,4.8 0 1,0 -9.6,0" />
+    <!-- Generated from site/assets/nightjar.svg by scripts/make_icons.py. -->
+    <path android:fillColor="#0B0A0E" android:pathData="M54,4 A50,50 0 1,1 54,104 A50,50 0 1,1 54,4 Z" />
+    <group android:scaleX="1.1185" android:scaleY="1.1185" android:translateX="21.5638" android:translateY="19.3268">
+        <path android:fillColor="#087F70" android:pathData="M12 2 52 2 62 12 62 52 52 62 12 62 2 52 2 12Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M14 48 14 16 23 16 32 32 41 16 50 16 50 48 41 48 41 30 32 45 23 30 23 48Z" />
+        <path android:fillColor="#74E4D0" android:pathData="M47 10 49 12 49 16 47 18 45 18 43 16 43 12 45 10Z" />
+    </group>
 </vector>

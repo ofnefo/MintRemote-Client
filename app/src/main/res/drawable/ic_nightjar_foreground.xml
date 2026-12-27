@@ -1,9 +1,10 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- MintRemote mark: a routed M and a remote endpoint dot. -->
-    <path android:strokeColor="#FFFFFF" android:strokeWidth="8"
-        android:strokeLineCap="round" android:strokeLineJoin="round"
-        android:fillColor="#00000000" android:pathData="M32,74 L32,39 L54,59 L76,39 L76,74" />
-    <path android:fillColor="#FFFFFF" android:pathData="M79,25 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+    <!-- Generated from site/assets/nightjar.svg by scripts/make_icons.py. -->
+    <group android:scaleX="0.8053" android:scaleY="0.8053" android:translateX="30.6459" android:translateY="29.0353">
+        <path android:fillColor="#087F70" android:pathData="M12 2 52 2 62 12 62 52 52 62 12 62 2 52 2 12Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M14 48 14 16 23 16 32 32 41 16 50 16 50 48 41 48 41 30 32 45 23 30 23 48Z" />
+        <path android:fillColor="#74E4D0" android:pathData="M47 10 49 12 49 16 47 18 45 18 43 16 43 12 45 10Z" />
+    </group>
 </vector>

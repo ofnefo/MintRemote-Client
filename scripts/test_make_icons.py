@@ -55,8 +55,9 @@ class SafeZoneTest(unittest.TestCase):
 
 class OneColourTest(unittest.TestCase):
     def test_a_covered_face_gives_way(self):
-        # The tail's dark fold lies on its bright one.
-        self.assertEqual(icons.without_later(6), [(24, 39), (36, 45), (4, 61), (25, 45)])
+        # The MintRemote mark is a tile, its white M and a dot: only faces
+        # a later one shares an edge with are cut, the first two stay whole.
+        self.assertEqual(icons.without_later(0), list(icons.FACES[0][1]))
         self.assertEqual(icons.without_later(1), list(icons.FACES[1][1]))
 
 
