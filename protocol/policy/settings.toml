@@ -1,4 +1,4 @@
-# Canonical declarative catalog of Nightjar client settings (Android + Desktop).
+# Canonical declarative catalog of MintRemote client settings (Android + Desktop).
 # Parsed with Python stdlib `tomllib` by `client/scripts/generate-settings.py`.
 # Generates:
 #   - `client/protocol/policy/src/settings_catalog_gen.rs`
@@ -2239,7 +2239,7 @@ tier = "main"
 kind = "list"
 scope = "global"
 desktop_key = "simple_smoothness"
-advice = "Auto follows the screen and decoder: uses Variable refresh rate where available (or tear-free V-Sync with even cadence on higher-refresh screens); Balanced paces to the stream's frame rate with the newest frame (VRR off); Smoothest holds every frame in order for a steady cadence with extra delay (VRR off); Low delay sets Low latency and turns VRR and Fractional V-Sync off, and in Nightjar for the desktop V-Sync too, for less delay. Changing it writes frame pacing, VRR, V-Sync/fractional V-Sync, and latency switches together (SimpleProfile, nightjar-policy's simple_profile), so the sections below show the same values. Stored as `simple_smoothness` (auto, smoothest, balanced or lowest-delay)."
+advice = "Auto follows the screen and decoder: uses Variable refresh rate where available (or tear-free V-Sync with even cadence on higher-refresh screens); Balanced paces to the stream's frame rate with the newest frame (VRR off); Smoothest holds every frame in order for a steady cadence with extra delay (VRR off); Low delay sets Low latency and turns VRR and Fractional V-Sync off, and in MintRemote for the desktop V-Sync too, for less delay. Changing it writes frame pacing, VRR, V-Sync/fractional V-Sync, and latency switches together (SimpleProfile, nightjar-policy's simple_profile), so the sections below show the same values. Stored as `simple_smoothness` (auto, smoothest, balanced or lowest-delay)."
 
 [[android_setting]]
 key = "simple_picture"
@@ -2396,7 +2396,7 @@ kind = "action"
 scope = "layer"
 desktop_key = "prefer_yuv444"
 picker = { array = "@array/sharp_color_names", default_index = 0 }
-advice = "Off by default. On streams full color detail (4:4:4) so colored text and thin lines stay crisp: native 4:4:4 where this device decodes it and the PC encodes it, else packed full chroma where both offer it (HEVC or AV1), else neither, and the app says once per PC why not. With PyroWave it asks for PyroWave 4:4:4 where the PC and this device offer it. HDR keeps priority: packed full chroma runs with HDR only where both sides have a 10-bit packed mode. Stored as `checkbox_yuv444`; older `experimental_packed_444` values migrate automatically. The decision is nightjar-core's, the same as desktop Nightjar's."
+advice = "Off by default. On streams full color detail (4:4:4) so colored text and thin lines stay crisp: native 4:4:4 where this device decodes it and the PC encodes it, else packed full chroma where both offer it (HEVC or AV1), else neither, and the app says once per PC why not. With PyroWave it asks for PyroWave 4:4:4 where the PC and this device offer it. HDR keeps priority: packed full chroma runs with HDR only where both sides have a 10-bit packed mode. Stored as `checkbox_yuv444`; older `experimental_packed_444` values migrate automatically. The decision is nightjar-core's, the same as desktop MintRemote's."
 
 [[android_setting]]
 key = "checkbox_enable_sdr_10bit"
@@ -2438,7 +2438,7 @@ kind = "string"
 xml_default = "off"
 scope = "layer"
 desktop_key = "frame_generation"
-advice = "Off by default. Turn on when the screen refreshes faster than the stream, such as 60 fps on 120 Hz: this device predicts how the picture moves on and shows that in the refreshes between two frames. The stream's own frames never wait for a predicted one, but input is not seen earlier either. On Android, video other than PyroWave is then drawn with Vulkan, where a few frames can come one refresh later. Fast or busy scenes, fine edges and fading text may show small errors, and the graphics chip works harder and uses more battery. It works with any PC. Automatic takes the fastest search for the motion that works here; Nightjar's own runs on any graphics chip, and Graphics chip's own uses the one built into the chip or its driver, where there is one. If the chosen one fails or is too slow, the other takes over, with a message. It is not used with Low latency or Ultra low latency frame pacing: switch to Balanced for it. It can be changed in the stream menu while playing, to compare by eye. This is not the PC's own frame generation (Frame generation on the PC in the stream menu): with both on, the PC's generated frames arrive as part of the stream and this device adds more only where the screen still has free refreshes; one of the two is usually enough. It switches itself off for a stream, with a message, when the graphics chip takes too long or the picture cannot be drawn by it. With Variable refresh rate it only fills in where the screen has time for two refreshes a frame."
+advice = "Off by default. Turn on when the screen refreshes faster than the stream, such as 60 fps on 120 Hz: this device predicts how the picture moves on and shows that in the refreshes between two frames. The stream's own frames never wait for a predicted one, but input is not seen earlier either. On Android, video other than PyroWave is then drawn with Vulkan, where a few frames can come one refresh later. Fast or busy scenes, fine edges and fading text may show small errors, and the graphics chip works harder and uses more battery. It works with any PC. Automatic takes the fastest search for the motion that works here; MintRemote's own runs on any graphics chip, and Graphics chip's own uses the one built into the chip or its driver, where there is one. If the chosen one fails or is too slow, the other takes over, with a message. It is not used with Low latency or Ultra low latency frame pacing: switch to Balanced for it. It can be changed in the stream menu while playing, to compare by eye. This is not the PC's own frame generation (Frame generation on the PC in the stream menu): with both on, the PC's generated frames arrive as part of the stream and this device adds more only where the screen still has free refreshes; one of the two is usually enough. It switches itself off for a stream, with a message, when the graphics chip takes too long or the picture cannot be drawn by it. With Variable refresh rate it only fills in where the screen has time for two refreshes a frame."
 
 [[android_setting]]
 key = "list_rtx_hdr"
@@ -2532,7 +2532,7 @@ kind = "bool"
 xml_default = "false"
 scope = "layer"
 desktop_key = "vrr"
-advice = "Off by default. Offered only on Android 16 or newer displays that report Adaptive Refresh Rate (ARR) support; on non-ARR displays or earlier Android versions the row is hidden, reads as Off, and preserves any saved choice if an ARR display is attached later. On enables Android's automatic ARR policy with Real VRR (showing each frame at its host timestamp plus a steady delay so the screen refreshes in step with the game), overrides pacing to Low latency, disables lower refresh rate, and asks compatible hosts for VRR. Desktop Nightjar's Variable refresh rate (`vrr`) is the same setting, offered only where the platform and display support VRR/tearing."
+advice = "Off by default. Offered only on Android 16 or newer displays that report Adaptive Refresh Rate (ARR) support; on non-ARR displays or earlier Android versions the row is hidden, reads as Off, and preserves any saved choice if an ARR display is attached later. On enables Android's automatic ARR policy with Real VRR (showing each frame at its host timestamp plus a steady delay so the screen refreshes in step with the game), overrides pacing to Low latency, disables lower refresh rate, and asks compatible hosts for VRR. Desktop MintRemote's Variable refresh rate (`vrr`) is the same setting, offered only where the platform and display support VRR/tearing."
 
 [[android_setting]]
 key = "frame_pacing"
@@ -2869,7 +2869,7 @@ category = "category_gamepad_settings"
 tier = "more"
 kind = "action"
 scope = "global"
-advice = "Standard by default for every controller. Pick a connected controller to use Standard, the Flydigi Apex 4 and Vader 4 Pro preset (Switch mode) or a custom profile, which chooses the controller axis behind each motion axis, inverts any of them and scales left-right and up-down speed from 0.10× to 3.00×. Saved per controller (per model for controllers Nightjar drives over USB itself) and applied from the next stream. Change it only when motion aiming turns on the wrong axis or too fast or too slowly."
+advice = "Standard by default for every controller. Pick a connected controller to use Standard, the Flydigi Apex 4 and Vader 4 Pro preset (Switch mode) or a custom profile, which chooses the controller axis behind each motion axis, inverts any of them and scales left-right and up-down speed from 0.10× to 3.00×. Saved per controller (per model for controllers MintRemote drives over USB itself) and applied from the next stream. Change it only when motion aiming turns on the wrong axis or too fast or too slowly."
 
 [[android_setting]]
 key = "list_rumble_feel"
@@ -3355,7 +3355,7 @@ category = "category_keyboard_shortcuts"
 tier = "more"
 kind = "action"
 scope = "global"
-advice = "Open to change, turn off or reset Nightjar's own key combinations in a stream (the same ones as desktop Nightjar): the Control Center (Ctrl+Alt+Shift+Tab), Disconnect, Release input, the performance overlay, the PC keyboard and the local cursor. Change records 2 to 4 keys, Ctrl, Alt or Shift and one other key; a combination that types, belongs to Windows or another hotkey has is refused. See [stream hotkeys](controls.md#stream-hotkeys)."
+advice = "Open to change, turn off or reset MintRemote's own key combinations in a stream (the same ones as desktop MintRemote): the Control Center (Ctrl+Alt+Shift+Tab), Disconnect, Release input, the performance overlay, the PC keyboard and the local cursor. Change records 2 to 4 keys, Ctrl, Alt or Shift and one other key; a combination that types, belongs to Windows or another hotkey has is refused. See [stream hotkeys](controls.md#stream-hotkeys)."
 
 [[android_setting]]
 key = "checkbox_capture_system_keys"
@@ -3398,7 +3398,7 @@ kind = "list"
 xml_default = "smart"
 scope = "global"
 desktop_key = "work_shortcut_mode"
-advice = "Smart routes shortcuts like Ctrl+C and Alt+Tab to the remote PC while keeping window and Nightjar shortcuts local. Pick Remote to send almost everything to the PC, or Local to keep desktop shortcuts on this device."
+advice = "Smart routes shortcuts like Ctrl+C and Alt+Tab to the remote PC while keeping window and MintRemote shortcuts local. Pick Remote to send almost everything to the PC, or Local to keep desktop shortcuts on this device."
 
 [[android_setting]]
 key = "list_pc_keyboard_layout"
@@ -3617,7 +3617,7 @@ tier = "more"
 kind = "bool"
 xml_default = "false"
 scope = "global"
-advice = "Off by default. Converts incoming authored DualSense waveform haptics into smooth low- and high-frequency standard gamepad rumble on controllers without a hardware waveform sink (DualSense USB or a Razer Kishi). This also plays the host's own audio-to-haptics, which the host sends as waveform frames; while this is on, it outranks Nightjar's own audio-to-haptics on the controller."
+advice = "Off by default. Converts incoming authored DualSense waveform haptics into smooth low- and high-frequency standard gamepad rumble on controllers without a hardware waveform sink (DualSense USB or a Razer Kishi). This also plays the host's own audio-to-haptics, which the host sends as waveform frames; while this is on, it outranks MintRemote's own audio-to-haptics on the controller."
 
 [[android_setting]]
 key = "checkbox_usb_switch_pro"
@@ -3861,7 +3861,7 @@ xml_default = "auto"
 scope = "global"
 shown_while = { parent = "checkbox_audio_passthrough", on = true }
 picker = { array = "@array/audio_passthrough_format_names", default_index = 0 }
-advice = "Automatic prefers PCM, then E-AC3, then AC3. Choose one Dolby format for stereo or 5.1 on the next stream. If the output or PC cannot use it, Nightjar keeps Opus."
+advice = "Automatic prefers PCM, then E-AC3, then AC3. Choose one Dolby format for stereo or 5.1 on the next stream. If the output or PC cannot use it, MintRemote keeps Opus."
 
 [[android_setting]]
 key = "checkbox_audio_haptics"
@@ -3893,7 +3893,7 @@ kind = "list"
 xml_default = "device"
 scope = "global"
 shown_while = { parent = "checkbox_audio_haptics", on = true }
-advice = "Selects where Nightjar's audio-to-haptics plays: this device's motor, connected controllers, or both. On a controller it yields to authored game rumble and to host waveform haptics played through the waveform rumble fallback."
+advice = "Selects where MintRemote's audio-to-haptics plays: this device's motor, connected controllers, or both. On a controller it yields to authored game rumble and to host waveform haptics played through the waveform rumble fallback."
 
 [[android_setting]]
 key = "seekbar_audio_haptics_intensity"
@@ -4029,7 +4029,7 @@ kind = "bool"
 xml_default = "false"
 scope = "global"
 desktop_key = "jumbo_frames"
-advice = "Off by default, and shown only when a saved PC offers more than stock 1400-byte video packets. Sends video in fewer, larger packets when the PC and every link carry 9000-byte jumbo frames. The first stream to a PC over a wired network starts a few seconds later while Nightjar tests the network, and uses normal packets if the test fails. A passed test counts for a week, unless the network changes or a stream loses video. Leave it off unless your wired network is set up for jumbo frames."
+advice = "Off by default, and shown only when a saved PC offers more than stock 1400-byte video packets. Sends video in fewer, larger packets when the PC and every link carry 9000-byte jumbo frames. The first stream to a PC over a wired network starts a few seconds later while MintRemote tests the network, and uses normal packets if the test fails. A passed test counts for a week, unless the network changes or a stream loses video. Leave it off unless your wired network is set up for jumbo frames."
 
 [[android_setting]]
 key = "checkbox_wifi_keepawake"
@@ -4051,7 +4051,7 @@ kind = "bool"
 xml_default = "true"
 scope = "global"
 desktop_key = "internet_play"
-advice = "On by default. Away from home, Nightjar reaches a PC that offers Play over the internet (Rubylight with the option on) without port forwarding: it tries the local network, the PC's IPv6 address and a forwarded port, and, if none of them answers within a second, also a direct internet path that both sides punch through their routers, found through public servers and a public peer-to-peer directory that holds only encrypted notes (see Privacy). Connect once at home or through a VPN so the PC can give this device its key. At home nothing changes: the local network answers first. The host list shows the path in use. Turn it off to never look up or punch a path."
+advice = "On by default. Away from home, MintRemote reaches a PC that offers Play over the internet (Rubylight with the option on) without port forwarding: it tries the local network, the PC's IPv6 address and a forwarded port, and, if none of them answers within a second, also a direct internet path that both sides punch through their routers, found through public servers and a public peer-to-peer directory that holds only encrypted notes (see Privacy). Connect once at home or through a VPN so the PC can give this device its key. At home nothing changes: the local network answers first. The host list shows the path in use. Turn it off to never look up or punch a path."
 
 [[android_setting]]
 key = "conntest_auto"
@@ -4060,7 +4060,7 @@ tier = "more"
 kind = "bool"
 xml_default = "true"
 scope = "global"
-advice = "On by default, Nightjar runs its network port test automatically after a connection fails and shows the results. Turn it off to stop those automatic tests; the manual Test the network button still works."
+advice = "On by default, MintRemote runs its network port test automatically after a connection fails and shows the results. Turn it off to stop those automatic tests; the manual Test the network button still works."
 
 [[android_setting]]
 key = "checkbox_wake_on_lan"
@@ -4071,7 +4071,7 @@ kind = "bool"
 xml_default = "true"
 scope = "global"
 desktop_key = "wake_on_lan"
-advice = "On by default. Turn it off to prevent Nightjar from sending any Wake-on-LAN magic packets (manual wake actions, shortcuts, widgets, or launching an offline PC)."
+advice = "On by default. Turn it off to prevent MintRemote from sending any Wake-on-LAN magic packets (manual wake actions, shortcuts, widgets, or launching an offline PC)."
 
 [[android_setting]]
 key = "checkbox_disable_warnings"
@@ -4125,7 +4125,7 @@ kind = "bool"
 xml_default = "false"
 scope = "global"
 desktop_key = "input_only_any_host"
-advice = "Enable to add Input-only to a game's menu on PCs whose host has no Input-only mode of its own (Sunshine, GameStream, Apollo with its input-only mode off). The PC still streams video and audio at 640x360, 30 FPS and 500 kbps, about 0.7 Mbit/s with overhead; Nightjar discards both. Hosts with their own mode keep using their Input-only tile. See [Input-only on any PC](controls.md#input-only-on-any-pc)."
+advice = "Enable to add Input-only to a game's menu on PCs whose host has no Input-only mode of its own (Sunshine, GameStream, Apollo with its input-only mode off). The PC still streams video and audio at 640x360, 30 FPS and 500 kbps, about 0.7 Mbit/s with overhead; MintRemote discards both. Hosts with their own mode keep using their Input-only tile. See [Input-only on any PC](controls.md#input-only-on-any-pc)."
 
 [[android_setting]]
 key = "checkbox_compact_overlay_device_info"
@@ -4204,7 +4204,7 @@ category = "category_ui_settings"
 tier = "more"
 kind = "action"
 scope = "global"
-advice = "Off until a PIN is set. Asks for a PIN to open Nightjar or to start a stream. A forgotten PIN can only be reset by clearing Nightjar's app data in Android's settings, which also removes paired PCs."
+advice = "Off until a PIN is set. Asks for a PIN to open MintRemote or to start a stream. A forgotten PIN can only be reset by clearing MintRemote's app data in Android's settings, which also removes paired PCs."
 
 [[android_setting]]
 key = "checkbox_games_outside"
@@ -4214,7 +4214,7 @@ kind = "bool"
 xml_default = "false"
 scope = "global"
 desktop_key = "games_outside"
-advice = "Off by default. Lets the names of your PCs' games show outside Nightjar: in the search of Android TV, in a Continue playing channel on its home screen, and as the three games played last under Nightjar's icon, which many launchers also search. On an iPhone or iPad the games show in Spotlight. A search result opens the game's page; an entry on the home screen or under the icon starts the game and wakes its PC. Hidden games never show, Nightjar sends the names nowhere, and a PIN lock turns it off. The home screen of Google TV asks no app for search results and shows no channels of apps."
+advice = "Off by default. Lets the names of your PCs' games show outside MintRemote: in the search of Android TV, in a Continue playing channel on its home screen, and as the three games played last under MintRemote's icon, which many launchers also search. On an iPhone or iPad the games show in Spotlight. A search result opens the game's page; an entry on the home screen or under the icon starts the game and wakes its PC. Hidden games never show, MintRemote sends the names nowhere, and a PIN lock turns it off. The home screen of Google TV asks no app for search results and shows no channels of apps."
 
 [[android_setting]]
 key = "backup_and_sync"
@@ -4223,7 +4223,7 @@ category = "category_ui_settings"
 tier = "more"
 kind = "action"
 scope = "global"
-advice = "Exports or restores a password-encrypted AES-256-GCM backup of Nightjar preferences, per-PC/per-game profiles, and custom touch layouts with a pre-apply diff preview. Optionally syncs backups to a user-selected Android Storage Access Framework folder with zero storage permissions; private TLS pairing keys are excluded unless explicitly opted in."
+advice = "Exports or restores a password-encrypted AES-256-GCM backup of MintRemote preferences, per-PC/per-game profiles, and custom touch layouts with a pre-apply diff preview. Optionally syncs backups to a user-selected Android Storage Access Framework folder with zero storage permissions; private TLS pairing keys are excluded unless explicitly opted in."
 
 [[android_setting]]
 key = "help"
@@ -4294,7 +4294,7 @@ kind = "bool"
 xml_default = "true"
 scope = "global"
 desktop_key = "stream_tips"
-advice = "On by default. After several streams on the same PC, network and screen, Home can apply one measured improvement to a setting on Auto. It explains the change and offers Undo. You decide whether to apply other tips. A change applies to this PC only. Nightjar checks whether it helped and avoids repeating a change you undid under the same conditions. The measurements stay on this device, outside backups. Turning tips off clears the history."
+advice = "On by default. After several streams on the same PC, network and screen, Home can apply one measured improvement to a setting on Auto. It explains the change and offers Undo. You decide whether to apply other tips. A change applies to this PC only. MintRemote checks whether it helped and avoids repeating a change you undid under the same conditions. The measurements stay on this device, outside backups. Turning tips off clears the history."
 
 [[android_setting]]
 key = "checkbox_show_debug_settings"
@@ -4442,7 +4442,7 @@ tier = "more"
 kind = "list"
 xml_default = "standard"
 scope = "global"
-advice = "Applies only to Low latency direct output (VRR, Vulkan, PyroWave, and upscaling off). Standard uses Nightjar's default display timing. Follow PC frame timing schedules frames from the host clock onto the display's refresh grid (useful on fixed-refresh TVs where default timing judders). Fast V-Sync paces 1:1 streams in a cooperative loop with up to two frames of delay. Immediate releases frames right away without a vsync timestamp (requires no active Bluetooth A/V sync offset). Follow PC frame timing and Fast V-Sync hold frames, so Ultra low latency leaves them out and shows every frame at once; Immediate works with it."
+advice = "Applies only to Low latency direct output (VRR, Vulkan, PyroWave, and upscaling off). Standard uses MintRemote's default display timing. Follow PC frame timing schedules frames from the host clock onto the display's refresh grid (useful on fixed-refresh TVs where default timing judders). Fast V-Sync paces 1:1 streams in a cooperative loop with up to two frames of delay. Immediate releases frames right away without a vsync timestamp (requires no active Bluetooth A/V sync offset). Follow PC frame timing and Fast V-Sync hold frames, so Ultra low latency leaves them out and shows every frame at once; Immediate works with it."
 
 [[android_setting]]
 key = "reset_vendor_key_hangs"
@@ -4466,7 +4466,7 @@ category = "category_game_info"
 tier = "more"
 kind = "action"
 scope = "global"
-advice = "Optional; empty by default, and then Nightjar sends nothing. Shows SteamGridDB's cover for a game your PC has none for; your PC's own cover wins. Choose picture in a game's options then lists all its covers. Your game names go to SteamGridDB. Stored in its own file, not in presets, profiles or backups."
+advice = "Optional; empty by default, and then MintRemote sends nothing. Shows SteamGridDB's cover for a game your PC has none for; your PC's own cover wins. Choose picture in a game's options then lists all its covers. Your game names go to SteamGridDB. Stored in its own file, not in presets, profiles or backups."
 
 [[android_setting]]
 key = "game_info_igdb_client_id"
@@ -4474,7 +4474,7 @@ category = "category_game_info"
 tier = "more"
 kind = "action"
 scope = "global"
-advice = "Optional; empty by default, and then Nightjar sends nothing. With the client secret, shows genres, themes and time to beat on a game's page and adds Genre and Length filters to All games. Your game names go to IGDB. Needs a Twitch developer app. Stored in its own file, not in presets, profiles or backups."
+advice = "Optional; empty by default, and then MintRemote sends nothing. With the client secret, shows genres, themes and time to beat on a game's page and adds Genre and Length filters to All games. Your game names go to IGDB. Needs a Twitch developer app. Stored in its own file, not in presets, profiles or backups."
 
 [[android_setting]]
 key = "game_info_igdb_client_secret"

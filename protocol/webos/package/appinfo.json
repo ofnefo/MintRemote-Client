@@ -1,10 +1,10 @@
 {
     "id": "com.butterpollo.nightjar",
     "version": "0.0.0",
-    "vendor": "Nightjar",
+    "vendor": "MintRemote",
     "type": "native",
     "main": "nightjar",
-    "title": "Nightjar",
+    "title": "MintRemote",
     "icon": "icon.png",
     "largeIcon": "icon_large.png",
     "splashBackground": "splash.png",
