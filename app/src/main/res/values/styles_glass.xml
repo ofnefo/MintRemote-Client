@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="TextAppearance.Nightjar.Glass.Section" parent="TextAppearance.Nightjar.Title">
+    <style name="TextAppearance.MintRemote.Glass.Section" parent="TextAppearance.MintRemote.Title">
         <item name="android:textSize">@dimen/nj_type_section_size</item>
         <item name="android:lineHeight" tools:targetApi="p">@dimen/nj_type_section_line</item>
         <item name="lineHeight">@dimen/nj_type_section_line</item>
@@ -9,7 +9,7 @@
         <item name="android:fontWeight" tools:targetApi="p">700</item>
         <item name="android:letterSpacing">0</item>
     </style>
-    <style name="TextAppearance.Nightjar.Glass.LargeTitle" parent="TextAppearance.Nightjar.ScreenTitle">
+    <style name="TextAppearance.MintRemote.Glass.LargeTitle" parent="TextAppearance.MintRemote.ScreenTitle">
         <item name="android:textSize">@dimen/nj_type_large_title_size</item>
         <item name="android:lineHeight" tools:targetApi="p">@dimen/nj_type_large_title_line</item>
         <item name="lineHeight">@dimen/nj_type_large_title_line</item>
@@ -19,7 +19,7 @@
         <item name="android:letterSpacing">-0.02</item>
     </style>
     <!-- The stage's ruby action and the quiet ones beside it: 52 high. -->
-    <style name="Widget.Nightjar.Glass.Play" parent="Widget.Nightjar.Glass.Control.Big">
+    <style name="Widget.MintRemote.Glass.Play" parent="Widget.MintRemote.Glass.Control.Big">
         <item name="android:paddingStart">23dp</item>
         <item name="android:paddingLeft">23dp</item>
         <item name="android:paddingEnd">26dp</item>
@@ -28,11 +28,11 @@
         <item name="glassMoon">true</item>
     </style>
     <!-- Words alone until a pointer, a finger or focus is on them. -->
-    <style name="Widget.Nightjar.Glass.Link" parent="Widget.Nightjar.Glass.Control">
+    <style name="Widget.MintRemote.Glass.Link" parent="Widget.MintRemote.Glass.Control">
         <item name="glassLink">true</item>
     </style>
     <!-- Left and right stand beside start and end: without android:supportsRtl the ones Material's button brings would win. -->
-    <style name="Widget.Nightjar.Glass.Control" parent="Widget.Material3.Button">
+    <style name="Widget.MintRemote.Glass.Control" parent="Widget.Material3.Button">
         <item name="android:minHeight">@dimen/touch_target</item>
         <item name="android:minWidth">0dp</item>
         <item name="android:insetTop">0dp</item>
@@ -43,7 +43,7 @@
         <item name="android:paddingLeft">18dp</item>
         <item name="android:paddingEnd">18dp</item>
         <item name="android:paddingRight">18dp</item>
-        <item name="android:textAppearance">@style/TextAppearance.Nightjar.Label</item>
+        <item name="android:textAppearance">@style/TextAppearance.MintRemote.Label</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="iconTint">?attr/colorOnSurface</item>
         <item name="iconSize">20dp</item>
@@ -54,14 +54,14 @@
         <item name="rippleColor">@null</item>
     </style>
     <!-- A square control with an icon, on a GlassSurface: the page's tools, as Search in the frame. -->
-    <style name="Widget.Nightjar.IconControl" parent="">
+    <style name="Widget.MintRemote.IconControl" parent="">
         <item name="android:layout_width">@dimen/touch_target</item>
         <item name="android:layout_height">@dimen/touch_target</item>
         <item name="android:focusable">true</item>
         <item name="android:clickable">true</item>
         <item name="android:defaultFocusHighlightEnabled" tools:targetApi="o">false</item>
     </style>
-    <style name="Widget.Nightjar.IconControl.Icon">
+    <style name="Widget.MintRemote.IconControl.Icon">
         <item name="android:layout_width">22dp</item>
         <item name="android:layout_height">22dp</item>
         <item name="android:layout_gravity">center</item>
@@ -71,7 +71,7 @@
         <item name="tint">?attr/colorOnSurface</item>
     </style>
     <!-- A button that drops a menu (GlassFilterPopover): its word, then the chevron. -->
-    <style name="Widget.Nightjar.Trigger" parent="Widget.Nightjar.Glass.Control">
+    <style name="Widget.MintRemote.Trigger" parent="Widget.MintRemote.Glass.Control">
         <item name="android:paddingEnd">14dp</item>
         <item name="android:paddingRight">14dp</item>
         <item name="android:maxLines">1</item>
@@ -81,8 +81,8 @@
         <item name="iconSize">17dp</item>
         <item name="iconPadding">9dp</item>
     </style>
-    <style name="Widget.Nightjar.Glass.Control.Big">
+    <style name="Widget.MintRemote.Glass.Control.Big">
         <item name="android:minHeight">@dimen/stage_action</item>
-        <item name="android:textAppearance">@style/TextAppearance.Nightjar.Action</item>
+        <item name="android:textAppearance">@style/TextAppearance.MintRemote.Action</item>
     </style>
 </resources>

@@ -785,7 +785,7 @@ pub(crate) fn save_hosts(store: &config::Store, hosts: &Hosts) -> std::io::Resul
 /// check. The folder is the config folder Nightjar could not write to.
 pub(crate) fn save_failed_text(dir: &std::path::Path) -> String {
     trf(
-        "Nightjar could not write to {}. Changes apply until Nightjar closes, then go back to how they were; check that the folder is writable.",
+        "MintRemote could not write to {}. Changes apply until MintRemote closes, then go back to how they were; check that the folder is writable.",
         &[&dir.display()],
     )
 }

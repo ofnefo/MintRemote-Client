@@ -3,11 +3,11 @@
 
     <!--
         Application theme. Colour roles come from colors.xml, which follows the system's night mode
-        (night is the default). Keep the non-colour items in step with Theme.Nightjar.Stream below;
+        (night is the default). Keep the non-colour items in step with Theme.MintRemote.Stream below;
         ThemePaletteTest checks that they match.
     -->
-    <style name="Base.Theme.Nightjar" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="android:editTextStyle">@style/Widget.Nightjar.EditText</item>
+    <style name="Base.Theme.MintRemote" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:editTextStyle">@style/Widget.MintRemote.EditText</item>
         <item name="glassCanvas">@color/glass_canvas</item>
         <item name="glassPlaceholder">@color/glass_placeholder</item>
         <item name="glassSelectedFill">@color/glass_selectedfill</item>
@@ -72,7 +72,7 @@
         <item name="colorOutline">@color/outline</item>
         <item name="colorOutlineVariant">@color/outline_variant</item>
         <item name="android:windowBackground">@color/surface</item>
-        <item name="android:windowAnimationStyle">@style/NightjarWindowAnimation</item>
+        <item name="android:windowAnimationStyle">@style/MintRemoteWindowAnimation</item>
         <item name="android:textColorPrimary">@color/on_surface</item>
         <item name="android:textColorSecondary">@color/on_surface_variant</item>
         <item name="android:textColorHint">@color/on_surface_variant</item>
@@ -95,35 +95,35 @@
         <item name="colorOnTertiaryFixed">@color/on_tertiary_fixed</item>
         <item name="colorOnTertiaryFixedVariant">@color/on_tertiary_fixed_variant</item>
 
-        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Nightjar.ScreenTitle</item>
-        <item name="textAppearanceTitleLarge">@style/TextAppearance.Nightjar.ScreenTitle</item>
-        <item name="textAppearanceTitleMedium">@style/TextAppearance.Nightjar.Title</item>
-        <item name="textAppearanceTitleSmall">@style/TextAppearance.Nightjar.Label</item>
-        <item name="textAppearanceBodyLarge">@style/TextAppearance.Nightjar.Body</item>
-        <item name="textAppearanceBodyMedium">@style/TextAppearance.Nightjar.Supporting</item>
-        <item name="textAppearanceBodySmall">@style/TextAppearance.Nightjar.Caption</item>
-        <item name="textAppearanceLabelLarge">@style/TextAppearance.Nightjar.Label</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.MintRemote.ScreenTitle</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.MintRemote.ScreenTitle</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.MintRemote.Title</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.MintRemote.Label</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.MintRemote.Body</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.MintRemote.Supporting</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.MintRemote.Caption</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.MintRemote.Label</item>
         <item name="android:textAllCaps">false</item>
 
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <!-- No tint on raised surfaces: elevation reads through the surface container tones. -->
         <item name="elevationOverlayEnabled">false</item>
-        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Nightjar.Dialog</item>
-        <item name="toolbarStyle">@style/Widget.Nightjar.Toolbar</item>
-        <item name="extendedFloatingActionButtonStyle">@style/Widget.Nightjar.ExtendedFab</item>
-        <item name="chipStyle">@style/Widget.Nightjar.Chip</item>
-        <item name="materialSwitchStyle">@style/Widget.Nightjar.Switch</item>
-        <item name="sliderStyle">@style/Widget.Nightjar.Slider</item>
-        <item name="seekBarStyle">@style/Widget.Nightjar.SeekBar</item>
-        <item name="materialButtonStyle">@style/Widget.Nightjar.Button</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.MintRemote.Dialog</item>
+        <item name="toolbarStyle">@style/Widget.MintRemote.Toolbar</item>
+        <item name="extendedFloatingActionButtonStyle">@style/Widget.MintRemote.ExtendedFab</item>
+        <item name="chipStyle">@style/Widget.MintRemote.Chip</item>
+        <item name="materialSwitchStyle">@style/Widget.MintRemote.Switch</item>
+        <item name="sliderStyle">@style/Widget.MintRemote.Slider</item>
+        <item name="seekBarStyle">@style/Widget.MintRemote.SeekBar</item>
+        <item name="materialButtonStyle">@style/Widget.MintRemote.Button</item>
         <!-- Toolbar actions resolve the platform attribute; set both so focus shows the ring. -->
         <item name="actionBarItemBackground">@drawable/button_quiet</item>
         <item name="android:actionBarItemBackground">@drawable/button_quiet</item>
-        <item name="toolbarNavigationButtonStyle">@style/Widget.Nightjar.Toolbar.Navigation</item>
-        <item name="nightjarButtonTonalStyle">@style/Widget.Nightjar.Button.Tonal</item>
-        <item name="nightjarButtonTextStyle">@style/Widget.Nightjar.Button.Text</item>
-        <item name="nightjarButtonDestructiveStyle">@style/Widget.Nightjar.Button.Destructive</item>
+        <item name="toolbarNavigationButtonStyle">@style/Widget.MintRemote.Toolbar.Navigation</item>
+        <item name="nightjarButtonTonalStyle">@style/Widget.MintRemote.Button.Tonal</item>
+        <item name="nightjarButtonTextStyle">@style/Widget.MintRemote.Button.Text</item>
+        <item name="nightjarButtonDestructiveStyle">@style/Widget.MintRemote.Button.Destructive</item>
         <item name="nightjarFocusRingWidth">@dimen/glass_ring_width</item>
         <item name="nightjarFocusRingOutset">@dimen/focus_ring_outset</item>
         <item name="nightjarButtonRestStroke">@android:color/transparent</item>
@@ -133,12 +133,12 @@
         <item name="nightjarDangerBorder">@color/danger_border</item>
         <item name="nightjarDangerText">@color/danger_text</item>
         <item name="nightjarPressAnimator">@animator/press</item>
-        <item name="nightjarPinKeyStyle">@style/NightjarPinKey</item>
-        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Nightjar</item>
-        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Nightjar</item>
+        <item name="nightjarPinKeyStyle">@style/MintRemotePinKey</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.MintRemote</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MintRemote</item>
     </style>
 
-    <style name="AppTheme" parent="Base.Theme.Nightjar" />
+    <style name="AppTheme" parent="Base.Theme.MintRemote" />
 
     <!-- A window with only a dialog in it, over whatever runs; the overlay keeps it so under the app's other looks. -->
     <style name="PairLinkTheme" parent="AppTheme">
@@ -147,7 +147,7 @@
         <item name="android:windowContentOverlay">@null</item>
     </style>
 
-    <style name="ThemeOverlay.Nightjar.PairLink" parent="">
+    <style name="ThemeOverlay.MintRemote.PairLink" parent="">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowContentOverlay">@null</item>
@@ -157,8 +157,8 @@
         Everything shown over a stream: the stream activity, its sheets and dialogs. Always the night
         palette, whatever the system theme, so nothing light flashes over a game.
     -->
-    <style name="Theme.Nightjar.Stream" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="android:editTextStyle">@style/Widget.Nightjar.EditText</item>
+    <style name="Theme.MintRemote.Stream" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:editTextStyle">@style/Widget.MintRemote.EditText</item>
         <item name="glassCanvas">@color/night_glass_canvas</item>
         <item name="glassPlaceholder">@color/night_glass_placeholder</item>
         <item name="glassSelectedFill">@color/night_glass_selectedfill</item>
@@ -246,34 +246,34 @@
         <item name="colorOnTertiaryFixed">@color/on_tertiary_fixed</item>
         <item name="colorOnTertiaryFixedVariant">@color/on_tertiary_fixed_variant</item>
 
-        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Nightjar.ScreenTitle</item>
-        <item name="textAppearanceTitleLarge">@style/TextAppearance.Nightjar.ScreenTitle</item>
-        <item name="textAppearanceTitleMedium">@style/TextAppearance.Nightjar.Title</item>
-        <item name="textAppearanceTitleSmall">@style/TextAppearance.Nightjar.Label</item>
-        <item name="textAppearanceBodyLarge">@style/TextAppearance.Nightjar.Body</item>
-        <item name="textAppearanceBodyMedium">@style/TextAppearance.Nightjar.Supporting</item>
-        <item name="textAppearanceBodySmall">@style/TextAppearance.Nightjar.Caption</item>
-        <item name="textAppearanceLabelLarge">@style/TextAppearance.Nightjar.Label</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.MintRemote.ScreenTitle</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.MintRemote.ScreenTitle</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.MintRemote.Title</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.MintRemote.Label</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.MintRemote.Body</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.MintRemote.Supporting</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.MintRemote.Caption</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.MintRemote.Label</item>
         <item name="android:textAllCaps">false</item>
 
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="elevationOverlayEnabled">false</item>
-        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Nightjar.Dialog</item>
-        <item name="toolbarStyle">@style/Widget.Nightjar.Toolbar</item>
-        <item name="extendedFloatingActionButtonStyle">@style/Widget.Nightjar.ExtendedFab</item>
-        <item name="chipStyle">@style/Widget.Nightjar.Chip</item>
-        <item name="materialSwitchStyle">@style/Widget.Nightjar.Switch</item>
-        <item name="sliderStyle">@style/Widget.Nightjar.Slider</item>
-        <item name="seekBarStyle">@style/Widget.Nightjar.SeekBar</item>
-        <item name="materialButtonStyle">@style/Widget.Nightjar.Button</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.MintRemote.Dialog</item>
+        <item name="toolbarStyle">@style/Widget.MintRemote.Toolbar</item>
+        <item name="extendedFloatingActionButtonStyle">@style/Widget.MintRemote.ExtendedFab</item>
+        <item name="chipStyle">@style/Widget.MintRemote.Chip</item>
+        <item name="materialSwitchStyle">@style/Widget.MintRemote.Switch</item>
+        <item name="sliderStyle">@style/Widget.MintRemote.Slider</item>
+        <item name="seekBarStyle">@style/Widget.MintRemote.SeekBar</item>
+        <item name="materialButtonStyle">@style/Widget.MintRemote.Button</item>
         <!-- Toolbar actions resolve the platform attribute; set both so focus shows the ring. -->
         <item name="actionBarItemBackground">@drawable/button_quiet</item>
         <item name="android:actionBarItemBackground">@drawable/button_quiet</item>
-        <item name="toolbarNavigationButtonStyle">@style/Widget.Nightjar.Toolbar.Navigation</item>
-        <item name="nightjarButtonTonalStyle">@style/Widget.Nightjar.Button.Tonal</item>
-        <item name="nightjarButtonTextStyle">@style/Widget.Nightjar.Button.Text</item>
-        <item name="nightjarButtonDestructiveStyle">@style/Widget.Nightjar.Button.Destructive</item>
+        <item name="toolbarNavigationButtonStyle">@style/Widget.MintRemote.Toolbar.Navigation</item>
+        <item name="nightjarButtonTonalStyle">@style/Widget.MintRemote.Button.Tonal</item>
+        <item name="nightjarButtonTextStyle">@style/Widget.MintRemote.Button.Text</item>
+        <item name="nightjarButtonDestructiveStyle">@style/Widget.MintRemote.Button.Destructive</item>
         <item name="nightjarFocusRingWidth">@dimen/glass_ring_width</item>
         <item name="nightjarFocusRingOutset">@dimen/focus_ring_outset</item>
         <item name="nightjarButtonRestStroke">@android:color/transparent</item>
@@ -283,13 +283,13 @@
         <item name="nightjarDangerBorder">@color/night_danger_border</item>
         <item name="nightjarDangerText">@color/night_danger_text</item>
         <item name="nightjarPressAnimator">@animator/press</item>
-        <item name="nightjarPinKeyStyle">@style/NightjarPinKey</item>
-        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Nightjar</item>
-        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Nightjar</item>
+        <item name="nightjarPinKeyStyle">@style/MintRemotePinKey</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.MintRemote</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MintRemote</item>
     </style>
 
     <!-- Stream activity theme (Game and the debug stream fixtures). -->
-    <style name="StreamTheme" parent="Theme.Nightjar.Stream">
+    <style name="StreamTheme" parent="Theme.MintRemote.Stream">
         <!-- Black behind the stream so switching apps shows no transparent window. -->
         <item name="android:windowBackground">@android:color/black</item>
         <!-- No black screen of Android's own before the first frame: it came between a held last picture and the same
@@ -328,13 +328,13 @@
     </style>
 
     <!-- The night palette's dark grey surfaces even when the system is light, as on most TVs. -->
-    <style name="DarkTheme" parent="Theme.Nightjar.Stream">
+    <style name="DarkTheme" parent="Theme.MintRemote.Stream">
         <item name="android:windowBackground">@color/night_surface</item>
-        <item name="android:windowAnimationStyle">@style/NightjarWindowAnimation</item>
+        <item name="android:windowAnimationStyle">@style/MintRemoteWindowAnimation</item>
     </style>
 
     <!-- Full black surfaces, with the readable night palette even when the system is light. -->
-    <style name="OledBlackTheme" parent="Theme.Nightjar.Stream">
+    <style name="OledBlackTheme" parent="Theme.MintRemote.Stream">
         <item name="glassCanvas">@color/nj_oled_tint_fade</item>
         <item name="glassPlaceholder">@color/nj_oled_cover_placeholder</item>
         <item name="glassGroupFill">@color/nj_oled_tint_group_fill</item>
@@ -363,23 +363,23 @@
         ContrastTest holds body text to 7:1 and focus rings to 3:1.
     -->
     <!-- Figtree on every screen, dialog and menu, over a stream too, in the languages it covers (AppTheme.applyFace). -->
-    <style name="ThemeOverlay.Nightjar.Figtree" parent="">
+    <style name="ThemeOverlay.MintRemote.Figtree" parent="">
         <item name="nightjarFace">@font/figtree</item>
         <item name="nightjarFaceStrong">@font/figtree_600</item>
         <item name="nightjarFaceBold">@font/figtree_700</item>
         <!-- Not android:fontFamily on the theme: a TextView reads that after its text appearance, and every strong
              heading would come out regular. Text with no appearance of its own gets the face through this one. -->
-        <item name="android:textViewStyle">@style/Widget.Nightjar.FigtreeText</item>
+        <item name="android:textViewStyle">@style/Widget.MintRemote.FigtreeText</item>
     </style>
-    <style name="Widget.Nightjar.FigtreeText" parent="android:Widget.TextView">
-        <item name="android:textAppearance">@style/TextAppearance.Nightjar.FigtreeOnly</item>
+    <style name="Widget.MintRemote.FigtreeText" parent="android:Widget.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.MintRemote.FigtreeOnly</item>
     </style>
-    <style name="TextAppearance.Nightjar.FigtreeOnly" parent="">
+    <style name="TextAppearance.MintRemote.FigtreeOnly" parent="">
         <item name="android:fontFamily">@font/figtree</item>
         <item name="fontFamily">@font/figtree</item>
     </style>
 
-    <style name="ThemeOverlay.Nightjar.HighContrast" parent="">
+    <style name="ThemeOverlay.MintRemote.HighContrast" parent="">
         <item name="glassCanvas">@color/nj_hc_color_night</item>
         <item name="glassSelectedFill">@color/nj_hc_color_night</item>
         <item name="glassSelectedRim">@color/nj_hc_color_label</item>
@@ -417,42 +417,42 @@
     </style>
 
     <!-- The window animation of the app's own screens, for OledBlackTheme, which the stream shares and must not move. -->
-    <style name="ThemeOverlay.Nightjar.WindowAnimation" parent="">
-        <item name="android:windowAnimationStyle">@style/NightjarWindowAnimation</item>
+    <style name="ThemeOverlay.MintRemote.WindowAnimation" parent="">
+        <item name="android:windowAnimationStyle">@style/MintRemoteWindowAnimation</item>
     </style>
 
     <!-- Reduced motion: focus changes only the ring, with no zoom. See Motion. -->
-    <style name="ThemeOverlay.Nightjar.ReducedMotion" parent="">
+    <style name="ThemeOverlay.MintRemote.ReducedMotion" parent="">
         <item name="nightjarPressAnimator">@animator/press_still</item>
-        <item name="android:windowAnimationStyle">@style/NightjarWindowAnimationStill</item>
+        <item name="android:windowAnimationStyle">@style/MintRemoteWindowAnimationStill</item>
     </style>
 
-    <style name="ThemeOverlay.Nightjar.HighContrast.ReducedMotion" parent="ThemeOverlay.Nightjar.HighContrast">
+    <style name="ThemeOverlay.MintRemote.HighContrast.ReducedMotion" parent="ThemeOverlay.MintRemote.HighContrast">
         <item name="nightjarPressAnimator">@animator/press_still</item>
-        <item name="android:windowAnimationStyle">@style/NightjarWindowAnimationStill</item>
+        <item name="android:windowAnimationStyle">@style/MintRemoteWindowAnimationStill</item>
     </style>
 
-    <style name="MaterialAlertDialog.Nightjar" parent="MaterialAlertDialog.Material3">
+    <style name="MaterialAlertDialog.MintRemote" parent="MaterialAlertDialog.Material3">
         <item name="listItemLayout">@layout/dialog_list_item</item>
     </style>
-    <style name="ThemeOverlay.Nightjar.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="alertDialogStyle">@style/MaterialAlertDialog.Nightjar</item>
+    <style name="ThemeOverlay.MintRemote.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="alertDialogStyle">@style/MaterialAlertDialog.MintRemote</item>
         <!-- Dialog messages are read at arm's length or across a room: Body rather than Supporting. -->
-        <item name="textAppearanceBodyMedium">@style/TextAppearance.Nightjar.Body</item>
-        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Nightjar.ScreenTitle</item>
-        <item name="buttonBarPositiveButtonStyle">@style/NightjarDialogButton.Moon</item>
-        <item name="buttonBarNegativeButtonStyle">@style/NightjarDialogButton</item>
-        <item name="buttonBarNeutralButtonStyle">@style/NightjarDialogButton</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.MintRemote.Body</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.MintRemote.ScreenTitle</item>
+        <item name="buttonBarPositiveButtonStyle">@style/MintRemoteDialogButton.Moon</item>
+        <item name="buttonBarNegativeButtonStyle">@style/MintRemoteDialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/MintRemoteDialogButton</item>
     </style>
 
     <!-- Toolbar icons are white vectors; Widget.Material3.Toolbar does not tint the navigation icon, which left it
          invisible on the light surface. Menu item icons are tinted by app:iconTint in res/menu. -->
-    <style name="Widget.Nightjar.Toolbar" parent="Widget.Material3.Toolbar">
+    <style name="Widget.MintRemote.Toolbar" parent="Widget.Material3.Toolbar">
         <item name="navigationIconTint">?attr/colorOnSurface</item>
-        <item name="titleTextAppearance">@style/TextAppearance.Nightjar.ScreenTitle</item>
+        <item name="titleTextAppearance">@style/TextAppearance.MintRemote.ScreenTitle</item>
         <item name="titleTextColor">?attr/colorOnSurface</item>
         <item name="subtitleTextColor">?attr/colorOnSurfaceVariant</item>
-        <item name="subtitleTextAppearance">@style/TextAppearance.Nightjar.Supporting</item>
+        <item name="subtitleTextAppearance">@style/TextAppearance.MintRemote.Supporting</item>
         <item name="android:minHeight">@dimen/top_app_bar_height</item>
         <!-- The 48dp navigation and action buttons centre their 24dp icons on the screen gutter;
              the title starts on the gutter, or 56dp in (phones) after a navigation icon. -->
@@ -471,7 +471,7 @@
         <item name="android:touchscreenBlocksFocus">false</item>
     </style>
 
-    <style name="Widget.Nightjar.Toolbar.Navigation" parent="Widget.AppCompat.Toolbar.Button.Navigation">
+    <style name="Widget.MintRemote.Toolbar.Navigation" parent="Widget.AppCompat.Toolbar.Button.Navigation">
         <item name="android:minWidth">@dimen/touch_target</item>
         <item name="android:minHeight">@dimen/touch_target</item>
         <item name="android:background">@drawable/button_quiet</item>
@@ -482,11 +482,11 @@
         for quiet ones and Destructive for removing things. They are filled, 12 dp round and have no outline. The
         focus ring stands outside the button, so what holds it must not clip its children (FocusRing.letOut).
     -->
-    <style name="Widget.Nightjar.Button" parent="Widget.Material3.Button">
+    <style name="Widget.MintRemote.Button" parent="Widget.Material3.Button">
         <item name="android:background">@drawable/button_moon</item>
         <item name="backgroundTint">@null</item>
         <item name="rippleColor">@null</item>
-        <item name="android:textAppearance">@style/TextAppearance.Nightjar.Label</item>
+        <item name="android:textAppearance">@style/TextAppearance.MintRemote.Label</item>
         <item name="android:textColor">@color/button_moon_text</item>
         <item name="iconTint">@color/button_moon_text</item>
         <item name="iconSize">20dp</item>
@@ -502,50 +502,50 @@
         <item name="android:stateListAnimator">?attr/nightjarPressAnimator</item>
     </style>
 
-    <style name="Widget.Nightjar.Button.Tonal">
+    <style name="Widget.MintRemote.Button.Tonal">
         <item name="android:background">@drawable/button_control</item>
         <item name="android:textColor">@color/text_on_surface</item>
         <item name="iconTint">@color/text_on_surface</item>
     </style>
 
-    <style name="Widget.Nightjar.Button.Text">
+    <style name="Widget.MintRemote.Button.Text">
         <item name="android:background">@drawable/button_quiet</item>
         <item name="android:textColor">@color/text_on_surface</item>
         <item name="iconTint">@color/text_on_surface</item>
     </style>
 
-    <style name="Widget.Nightjar.Button.Destructive">
+    <style name="Widget.MintRemote.Button.Destructive">
         <item name="android:background">@drawable/button_danger</item>
         <item name="android:textColor">@color/button_danger_text</item>
         <item name="iconTint">@color/button_danger_text</item>
     </style>
 
     <!-- The Add PC button is the home screen's main action, so it matches the filled Rubylight Ruby button. -->
-    <style name="Widget.Nightjar.ExtendedFab" parent="Widget.Material3.ExtendedFloatingActionButton.Icon.Primary">
+    <style name="Widget.MintRemote.ExtendedFab" parent="Widget.Material3.ExtendedFloatingActionButton.Icon.Primary">
         <item name="backgroundTint">?attr/nightjarFilledCtaFill</item>
-        <item name="android:textAppearance">@style/TextAppearance.Nightjar.Label</item>
+        <item name="android:textAppearance">@style/TextAppearance.MintRemote.Label</item>
         <item name="android:textColor">?attr/nightjarFilledCtaText</item>
         <item name="iconTint">?attr/nightjarFilledCtaText</item>
         <item name="rippleColor">?attr/nightjarFilledCtaText</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.Nightjar.Control</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.MintRemote.Control</item>
         <item name="elevation">0dp</item>
     </style>
 
     <!-- Filter and preset chips: a control's fill, the neutral selected fill and full ink on the chosen one. -->
-    <style name="Widget.Nightjar.Chip" parent="Widget.Material3.Chip.Filter">
+    <style name="Widget.MintRemote.Chip" parent="Widget.Material3.Chip.Filter">
         <item name="chipBackgroundColor">@color/chip_background</item>
-        <item name="android:textAppearance">@style/TextAppearance.Nightjar.Label</item>
+        <item name="android:textAppearance">@style/TextAppearance.MintRemote.Label</item>
         <item name="android:textColor">@color/chip_text</item>
         <item name="chipStrokeColor">@color/chip_stroke</item>
         <item name="chipStrokeWidth">?attr/glassGroupRimWidth</item>
         <item name="chipMinHeight">@dimen/touch_target</item>
         <item name="checkedIconTint">?attr/glassOnSelected</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.Nightjar.Control</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.MintRemote.Control</item>
         <item name="android:foreground">@drawable/focus_ring_control</item>
     </style>
 
     <!-- A 52 by 32 track with a 24 knob: ruby when on, a quiet track with a grey knob when off. High contrast rims the off one. -->
-    <style name="Widget.Nightjar.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+    <style name="Widget.MintRemote.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
         <item name="android:thumb">@drawable/switch_thumb</item>
         <item name="thumbTint">@color/switch_thumb</item>
         <item name="track">@drawable/switch_track</item>
@@ -553,12 +553,12 @@
         <item name="trackDecoration">@drawable/switch_rim</item>
         <item name="trackDecorationTint">@color/switch_rim</item>
         <item name="android:background">@drawable/focus_ring_control</item>
-        <item name="android:textAppearance">@style/TextAppearance.Nightjar.RowName</item>
+        <item name="android:textAppearance">@style/TextAppearance.MintRemote.RowName</item>
         <item name="android:textColor">@color/text_on_surface</item>
     </style>
 
     <!-- An 8 high track, ruby up to a white 22 knob with a ruby ring inside its edge. -->
-    <style name="Widget.Nightjar.Slider" parent="Widget.Material3.Slider">
+    <style name="Widget.MintRemote.Slider" parent="Widget.Material3.Slider">
         <item name="trackHeight">@dimen/nj_size_slider_track</item>
         <item name="trackColorActive">@color/slider_active</item>
         <item name="trackColorInactive">?attr/glassTrack</item>
@@ -570,20 +570,20 @@
         <item name="thumbColor">@color/slider_knob</item>
         <item name="thumbStrokeColor">@color/slider_active</item>
         <item name="thumbStrokeWidth">3dp</item>
-        <item name="labelStyle">@style/Widget.Nightjar.Slider.Label</item>
+        <item name="labelStyle">@style/Widget.MintRemote.Slider.Label</item>
     </style>
     <!-- The value over the knob while it moves. -->
-    <style name="Widget.Nightjar.Slider.Label" parent="Widget.Material3.Slider.Label">
-        <item name="android:textAppearance">@style/TextAppearance.Nightjar.Name</item>
+    <style name="Widget.MintRemote.Slider.Label" parent="Widget.Material3.Slider.Label">
+        <item name="android:textAppearance">@style/TextAppearance.MintRemote.Name</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="backgroundTint">?attr/glassSelectedFill</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.Nightjar.Segment</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.MintRemote.Segment</item>
     </style>
 
     <!-- A field that code makes: the control fill with its ring, as every other field has it, where Android draws an underline. -->
-    <style name="Widget.Nightjar.EditText" parent="android:Widget.Material.EditText">
+    <style name="Widget.MintRemote.EditText" parent="android:Widget.Material.EditText">
         <item name="android:background">@drawable/field_control</item>
-        <item name="android:textAppearance">@style/TextAppearance.Nightjar.Body</item>
+        <item name="android:textAppearance">@style/TextAppearance.MintRemote.Body</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
         <item name="android:minHeight">@dimen/touch_target</item>
@@ -594,7 +594,7 @@
         <item name="android:defaultFocusHighlightEnabled" tools:targetApi="o">false</item>
     </style>
     <!-- The platform's slider, for the few places that still use it, with the same look. -->
-    <style name="Widget.Nightjar.SeekBar" parent="Widget.AppCompat.SeekBar">
+    <style name="Widget.MintRemote.SeekBar" parent="Widget.AppCompat.SeekBar">
         <item name="android:progressDrawable">@drawable/seek_track</item>
         <item name="android:thumb">@drawable/seek_knob</item>
         <item name="android:background">@null</item>
@@ -602,20 +602,20 @@
     </style>
 
     <!-- The app's buttons on a dialog's bar, which sets its own margins. -->
-    <style name="NightjarDialogButton" parent="Widget.Nightjar.Button.Tonal">
+    <style name="MintRemoteDialogButton" parent="Widget.MintRemote.Button.Tonal">
         <item name="android:textAllCaps">false</item>
         <item name="android:minWidth">88dp</item>
         <item name="android:layout_marginStart">@dimen/space_s</item>
     </style>
 
     <!-- A key of a PIN pad: the control fill, with the dialogs' one focus ring. -->
-    <style name="NightjarPinKey" parent="Widget.Material3.Button">
+    <style name="MintRemotePinKey" parent="Widget.Material3.Button">
         <item name="android:background">@drawable/button_control</item>
         <item name="backgroundTint">@null</item>
         <item name="rippleColor">@null</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="iconTint">?attr/colorOnSurface</item>
-        <item name="android:textAppearance">@style/TextAppearance.Nightjar.PinKey</item>
+        <item name="android:textAppearance">@style/TextAppearance.MintRemote.PinKey</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:padding">0dp</item>
@@ -625,20 +625,20 @@
     </style>
 
     <!-- The dialog's one primary action. -->
-    <style name="NightjarDialogButton.Moon">
+    <style name="MintRemoteDialogButton.Moon">
         <item name="android:background">@drawable/button_moon</item>
         <item name="android:textColor">@color/button_moon_text</item>
         <item name="iconTint">@color/button_moon_text</item>
     </style>
 
-    <style name="ShapeAppearance.Nightjar" parent="ShapeAppearance.Material3.MediumComponent">
+    <style name="ShapeAppearance.MintRemote" parent="ShapeAppearance.Material3.MediumComponent">
         <item name="cornerSize">@dimen/nj_radius_panel</item>
     </style>
-    <style name="ShapeAppearance.Nightjar.Control">
+    <style name="ShapeAppearance.MintRemote.Control">
         <item name="cornerSize">@dimen/nj_radius_control</item>
     </style>
     <!-- One part of a segmented control. -->
-    <style name="ShapeAppearance.Nightjar.Segment">
+    <style name="ShapeAppearance.MintRemote.Segment">
         <item name="cornerSize">@dimen/nj_radius_tab_inset</item>
     </style>
 
@@ -647,7 +647,7 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">@dimen/space_xl</item>
-        <item name="android:textAppearance">@style/TextAppearance.Nightjar.Title</item>
+        <item name="android:textAppearance">@style/TextAppearance.MintRemote.Title</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 
@@ -655,11 +655,11 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">@dimen/space_s</item>
-        <item name="android:textAppearance">@style/TextAppearance.Nightjar.Body</item>
+        <item name="android:textAppearance">@style/TextAppearance.MintRemote.Body</item>
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
     </style>
 
-    <style name="HelpTopic.Link" parent="Widget.Nightjar.Button.Text">
+    <style name="HelpTopic.Link" parent="Widget.MintRemote.Button.Text">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">@dimen/space_xs</item>

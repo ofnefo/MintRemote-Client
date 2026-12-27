@@ -290,7 +290,7 @@ impl Journal {
 
 fn journal_error(e: &dyn std::fmt::Display) -> String {
     trf(
-        "Nightjar’s record of the devices it shared through usbipd-win can’t be used: {}",
+        "MintRemote’s record of the devices it shared through usbipd-win can’t be used: {}",
         &[&e.to_string()],
     )
 }
@@ -512,7 +512,7 @@ pub fn unshare(
             .is_some_and(|g| g.eq_ignore_ascii_case(guid))
     }) {
         Some(device) if device.is_forced => eprintln!(
-            "nightjar: USB: {instance_id} is shared forced now, which Nightjar never does; leaving it"
+            "nightjar: USB: {instance_id} is shared forced now, which MintRemote never does; leaving it"
         ),
         Some(device) if attached_elsewhere(device) => {
             eprintln!(
@@ -547,7 +547,7 @@ fn needs(state: &[StateDevice], entry: &Entry) -> Needs {
     let Some(guid) = entry.guid.as_deref().filter(|guid| valid_guid(guid)) else {
         if find(state, &entry.instance_id).is_some_and(StateDevice::shared) {
             eprintln!(
-                "nightjar: USB: {} is shared, but Nightjar never learnt whether that share is its own; leaving it",
+                "nightjar: USB: {} is shared, but MintRemote never learnt whether that share is its own; leaving it",
                 entry.instance_id
             );
         }
@@ -631,7 +631,7 @@ pub fn recover(usbipd: &dyn Usbipd, journal: &Journal) -> Result<usize, String> 
             Needs::Unbind(guid) => match usbipd.unbind(&guid) {
                 Ok(()) => {
                     eprintln!(
-                        "nightjar: USB: unshared {} ({guid}), left shared by Nightjar before it stopped",
+                        "nightjar: USB: unshared {} ({guid}), left shared by MintRemote before it stopped",
                         entry.instance_id
                     );
                     journal.forget(&entry.instance_id)?;
@@ -723,7 +723,7 @@ pub fn import(
     let mut device = [0; wire::DEVICE_BYTES];
     (&stream).read_exact(&mut device).map_err(failed)?;
     let device = wire::Device::decode(&device).ok_or_else(|| {
-        tr("usbipd-win answered for another device, so Nightjar did not use it.").to_owned()
+        tr("usbipd-win answered for another device, so MintRemote did not use it.").to_owned()
     })?;
     if device.busid != busid || (device.vendor, device.product) != (vid, pid) {
         eprintln!(
@@ -731,7 +731,7 @@ pub fn import(
             device.busid, device.vendor, device.product
         );
         return Err(
-            tr("usbipd-win answered for another device, so Nightjar did not use it.").to_owned(),
+            tr("usbipd-win answered for another device, so MintRemote did not use it.").to_owned(),
         );
     }
     stream.set_read_timeout(None).map_err(failed)?;

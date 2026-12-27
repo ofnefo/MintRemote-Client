@@ -39,9 +39,9 @@ const PART_PREFIX: &str = ".nightjar-update-";
 const STALE_AFTER: Duration = Duration::from_secs(3600);
 /// Exists while any Nightjar streams. The setup's AppMutex names it too (nightjar.iss): Setup stops
 /// before it deletes anything, instead of closing that stream with Restart Manager.
-pub const STREAM_MUTEX: &str = "Local\\NightjarStream";
+pub const STREAM_MUTEX: &str = "Local\\MintRemoteStream";
 /// Exists while the setup runs (SetupMutex in nightjar.iss).
-const SETUP_MUTEX: &str = "Local\\NightjarSetup";
+const SETUP_MUTEX: &str = "Local\\MintRemoteSetup";
 /// What the setup starts Nightjar with when it ends, so that isn't taken for a launch during the install.
 const AFTER_SETUP: &str = "--after-setup";
 /// How long a restarted AppImage gets to fail at once. After this it runs, and Nightjar can go.
@@ -252,7 +252,7 @@ fn detect(exe: &Path) -> CopyKind {
 /// The package manager this copy came from, for About.
 pub fn installed_by() -> Option<package::Package> {
     let exe = std::env::current_exe().ok()?;
-    let recorded = user_registry_string("Software\\Nightjar", "InstalledBy");
+    let recorded = user_registry_string("Software\\MintRemote", "InstalledBy");
     package::package(
         std::env::consts::OS,
         current(),
@@ -558,7 +558,7 @@ fn own_update_dir() -> Option<PathBuf> {
 fn update_dir(config_override: Option<PathBuf>, local_data: Option<PathBuf>) -> Option<PathBuf> {
     match config_override {
         Some(config) => Some(config.join("update")),
-        None => local_data.map(|local| local.join("Nightjar").join("update")),
+        None => local_data.map(|local| local.join("MintRemote").join("update")),
     }
 }
 

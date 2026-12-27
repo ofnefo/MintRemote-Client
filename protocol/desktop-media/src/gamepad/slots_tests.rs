@@ -26,7 +26,7 @@ fn a_controller_that_is_left_out_says_why() {
         desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT.0 as u16;
         desc.button_mask = (1u32 << SDL_GAMEPAD_BUTTON_COUNT.0) - 1;
         desc.axis_mask = (1u32 << SDL_GAMEPAD_AXIS_COUNT.0) - 1;
-        desc.name = c"Nightjar test pad".as_ptr();
+        desc.name = c"MintRemote test pad".as_ptr();
         let ids: Vec<_> = (0..=MAX_PADS)
             .map(|_| SDL_AttachVirtualJoystick(&desc))
             .collect();
@@ -62,7 +62,7 @@ fn every_controller_comes_back_as_split_screen_ends() {
         desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT.0 as u16;
         desc.button_mask = (1u32 << SDL_GAMEPAD_BUTTON_COUNT.0) - 1;
         desc.axis_mask = (1u32 << SDL_GAMEPAD_AXIS_COUNT.0) - 1;
-        desc.name = c"Nightjar test pad".as_ptr();
+        desc.name = c"MintRemote test pad".as_ptr();
         let ids = [0; 3].map(|_| SDL_AttachVirtualJoystick(&desc));
         let settings = Settings::default();
         let mut first = Gamepads::default();
@@ -113,7 +113,7 @@ fn player_one_arrives_with_the_phones_gyro() {
         desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT.0 as u16;
         desc.button_mask = (1u32 << SDL_GAMEPAD_BUTTON_COUNT.0) - 1;
         desc.axis_mask = (1u32 << SDL_GAMEPAD_AXIS_COUNT.0) - 1;
-        desc.name = c"Nightjar test pad".as_ptr();
+        desc.name = c"MintRemote test pad".as_ptr();
         let ids = [0; 2].map(|_| SDL_AttachVirtualJoystick(&desc));
         let mut pads = Gamepads::default();
         pads.configure(&Settings::default());
@@ -182,7 +182,7 @@ fn letting_go_of_the_controllers_ends_a_turn_of_the_gyro() {
         desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT.0 as u16;
         desc.button_mask = (1u32 << SDL_GAMEPAD_BUTTON_COUNT.0) - 1;
         desc.axis_mask = (1u32 << SDL_GAMEPAD_AXIS_COUNT.0) - 1;
-        desc.name = c"Nightjar test pad".as_ptr();
+        desc.name = c"MintRemote test pad".as_ptr();
         let ids = [0; 2].map(|_| SDL_AttachVirtualJoystick(&desc));
         let mut pads = Gamepads::default();
         for id in ids {
@@ -243,7 +243,7 @@ fn a_stream_gives_the_lights_back_that_its_game_set() {
         desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT.0 as u16;
         // A DualShock 4.
         (desc.vendor_id, desc.product_id) = (0x054c, 0x09cc);
-        desc.name = c"Nightjar light pad".as_ptr();
+        desc.name = c"MintRemote light pad".as_ptr();
         desc.SetLED = Some(record);
         let id = SDL_AttachVirtualJoystick(&desc);
         assert!(id.0 != 0, "{}", crate::sdl::error());
@@ -437,7 +437,7 @@ fn a_host_that_takes_four_controllers_gets_four() {
         desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT.0 as u16;
         desc.button_mask = (1u32 << SDL_GAMEPAD_BUTTON_COUNT.0) - 1;
         desc.axis_mask = (1u32 << SDL_GAMEPAD_AXIS_COUNT.0) - 1;
-        desc.name = c"Nightjar test pad".as_ptr();
+        desc.name = c"MintRemote test pad".as_ptr();
         let ids: Vec<_> = (0..5).map(|_| SDL_AttachVirtualJoystick(&desc)).collect();
         assert!(ids.iter().all(|id| id.0 != 0), "{}", crate::sdl::error());
 
@@ -540,7 +540,7 @@ fn a_refused_controller_moves_no_mouse_and_sends_no_shortcut() {
         desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT.0 as u16;
         desc.button_mask = (1u32 << SDL_GAMEPAD_BUTTON_COUNT.0) - 1;
         desc.axis_mask = (1u32 << SDL_GAMEPAD_AXIS_COUNT.0) - 1;
-        desc.name = c"Nightjar test pad".as_ptr();
+        desc.name = c"MintRemote test pad".as_ptr();
         let ids: Vec<_> = (0..5).map(|_| SDL_AttachVirtualJoystick(&desc)).collect();
         assert!(ids.iter().all(|id| id.0 != 0), "{}", crate::sdl::error());
         let mut queue = InputQueue::new(&HostCapabilities {
@@ -680,7 +680,7 @@ fn a_refused_controller_takes_a_freed_slot() {
         desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT.0 as u16;
         desc.button_mask = (1u32 << SDL_GAMEPAD_BUTTON_COUNT.0) - 1;
         desc.axis_mask = (1u32 << SDL_GAMEPAD_AXIS_COUNT.0) - 1;
-        desc.name = c"Nightjar test pad".as_ptr();
+        desc.name = c"MintRemote test pad".as_ptr();
         let ids: Vec<_> = (0..5).map(|_| SDL_AttachVirtualJoystick(&desc)).collect();
         assert!(ids.iter().all(|id| id.0 != 0), "{}", crate::sdl::error());
 
@@ -994,7 +994,7 @@ fn a_games_remaps_last_for_its_stream() {
         desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT.0 as u16;
         desc.button_mask = (1u32 << SDL_GAMEPAD_BUTTON_COUNT.0) - 1;
         desc.axis_mask = (1u32 << SDL_GAMEPAD_AXIS_COUNT.0) - 1;
-        desc.name = c"Nightjar test pad".as_ptr();
+        desc.name = c"MintRemote test pad".as_ptr();
         let ids = [0; 3].map(|_| SDL_AttachVirtualJoystick(&desc));
         let settings = Settings::default();
         let mut pads = Gamepads::default();
@@ -1202,7 +1202,7 @@ fn the_nintendo_layout_counts_for_the_buttons_a_controller_arrives_with() {
         desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT.0 as u16;
         desc.button_mask = (1u32 << SDL_GAMEPAD_BUTTON_COUNT.0) - 1;
         desc.axis_mask = (1u32 << SDL_GAMEPAD_AXIS_COUNT.0) - 1;
-        desc.name = c"Nightjar test pad".as_ptr();
+        desc.name = c"MintRemote test pad".as_ptr();
         let id = SDL_AttachVirtualJoystick(&desc);
         let mut pads = Gamepads::default();
         pads.added(id).unwrap();

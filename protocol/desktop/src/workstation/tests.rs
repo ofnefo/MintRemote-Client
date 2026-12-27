@@ -3878,7 +3878,7 @@ fn lists_that_arrive_before_the_pcs_video_answer_do_not_cancel_the_request() {
     assert_eq!(windows.len(), 1);
     assert_eq!(windows[0].key.window.raw(), 0xA11);
     assert_eq!(placeholders, None, "only the PC's answer makes windows");
-    assert_eq!(runtime.windows().title(), "Nightjar Work · WorkPC");
+    assert_eq!(runtime.windows().title(), "MintRemote Work · WorkPC");
 
     pc.coord.shutdown();
     drop(answer);

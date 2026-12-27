@@ -527,7 +527,7 @@ pub(super) fn draw_video_sections(
             rows,
             &[],
             "3D LUT color calibration",
-            "Apply a per-display Adobe .cube 3D LUT for SDR or HDR10 streams without altering Nightjar's menus or overlays.",
+            "Apply a per-display Adobe .cube 3D LUT for SDR or HDR10 streams without altering MintRemote's menus or overlays.",
             |ui, _| {
                 ui.horizontal(|ui| {
                     // From the row's end: the button stands there, as on every row.
@@ -776,8 +776,8 @@ pub(super) fn draw_video_sections(
             s,
             rows,
             &[],
-            "Restart Nightjar",
-            "Restart Nightjar to apply the Own Space change.",
+            "Restart MintRemote",
+            "Restart MintRemote to apply the Own Space change.",
             |ui, _| {
                 let button = quiet_button(ui, "Restart now");
                 restart = button.clicked();

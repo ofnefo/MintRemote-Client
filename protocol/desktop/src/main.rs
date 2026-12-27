@@ -777,7 +777,7 @@ fn main() {
             // program behind `>`) is no reason to panic.
             let _ = std::io::Write::write_all(
                 &mut std::io::stdout(),
-                format!("Nightjar {VERSION}\n").as_bytes(),
+                format!("MintRemote {VERSION}\n").as_bytes(),
             );
             return;
         }
@@ -865,7 +865,7 @@ fn main() {
         if let Err(e) = gpu_adapters::restart(if replay { &raw } else { &[] }) {
             message_box(
                 SDL_MESSAGEBOX_ERROR,
-                &format!("Nightjar could not start again: {e}"),
+                &format!("MintRemote could not start again: {e}"),
             );
         }
     }
@@ -1183,7 +1183,7 @@ fn init_app_inner(
     let choosing = pictures::Choosing::new();
     // SteamGridDB and IGDB with the player's keys; the demo and the second screen stay offline.
     if !cfg!(feature = "demo-library") && !second_screen::this_process() {
-        let agent = "Nightjar".to_string();
+        let agent = "MintRemote".to_string();
         let keys = game_info::load_keys(store.dir());
         let info = Arc::new(game_info::GameInfo::new(
             store.dir(),

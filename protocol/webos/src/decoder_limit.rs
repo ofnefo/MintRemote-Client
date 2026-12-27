@@ -306,7 +306,7 @@ pub fn refuse(refused: Refused) {
         Refused::Picture(mode) => mode,
         Refused::Bitrate => {
             logf!(
-                "decoder: large pictures get at most {LARGE_PICTURE_KBPS} kbps until Nightjar is closed"
+                "decoder: large pictures get at most {LARGE_PICTURE_KBPS} kbps until MintRemote is closed"
             );
             return BITRATE_REFUSED.store(true, Ordering::Relaxed);
         }

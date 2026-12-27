@@ -434,7 +434,7 @@ fn scan_loop(dir: &std::path::Path, shared: &(Mutex<ScanShared>, Condvar)) {
     }
     if found.is_empty() {
         guard.initial_outcome = Some(Err(if denied {
-            "Nightjar may not read the touchpad. Add your user to the input group, then sign in again.".into()
+            "MintRemote may not read the touchpad. Add your user to the input group, then sign in again.".into()
         } else {
             "no touchpad found".into()
         }));
@@ -520,10 +520,10 @@ impl Evdev {
                 guard.denied_pending = false;
                 guard.denied_noted = true;
                 eprintln!(
-                    "nightjar: touchpad hotplug: Nightjar may not read the touchpad. Add your user to the input group, then sign in again."
+                    "nightjar: touchpad hotplug: MintRemote may not read the touchpad. Add your user to the input group, then sign in again."
                 );
                 Some(
-                    "Nightjar may not read the touchpad. Add your user to the input group, then sign in again.",
+                    "MintRemote may not read the touchpad. Add your user to the input group, then sign in again.",
                 )
             } else {
                 None

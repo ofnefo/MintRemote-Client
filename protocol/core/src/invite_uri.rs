@@ -412,7 +412,7 @@ mod tests {
     fn extract_finds_invite_inside_copied_message_and_chat_text() {
         let uri = invite().to_uri();
         let message = format!(
-            "Join my game with Nightjar: open this link in Nightjar, or copy it and paste it under Add PC.\n{uri}"
+            "Join my game with MintRemote: open this link in MintRemote, or copy it and paste it under Add PC.\n{uri}"
         );
         assert_eq!(InviteUri::extract(&message), Some(uri.as_str()));
         let flattened = format!("Paste under Add PC.{uri}");

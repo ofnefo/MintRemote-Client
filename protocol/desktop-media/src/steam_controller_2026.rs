@@ -86,7 +86,7 @@ const UNASSIGNED_SLOT: u8 = u8::MAX;
 
 fn macos_input_monitoring_notice() -> String {
     crate::strings::tr(
-        "Allow Nightjar in System Settings › Privacy & Security › Input Monitoring, then reopen Nightjar to use your Steam Controller.",
+        "Allow MintRemote in System Settings › Privacy & Security › Input Monitoring, then reopen MintRemote to use your Steam Controller.",
     )
     .to_owned()
 }

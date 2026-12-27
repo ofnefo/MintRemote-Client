@@ -947,18 +947,18 @@ mod tests {
 
     #[test]
     fn the_bundle_keeps_the_loader_in_frameworks_and_the_manifest_in_resources() {
-        let exe = std::path::Path::new("/Applications/Nightjar.app/Contents/MacOS/nightjar");
+        let exe = std::path::Path::new("/Applications/MintRemote.app/Contents/MacOS/nightjar");
         let (loader, icd) = bundle_paths(exe).unwrap();
         assert_eq!(
             loader,
             std::path::Path::new(
-                "/Applications/Nightjar.app/Contents/Frameworks/libvulkan.1.dylib"
+                "/Applications/MintRemote.app/Contents/Frameworks/libvulkan.1.dylib"
             )
         );
         assert_eq!(
             icd,
             std::path::Path::new(
-                "/Applications/Nightjar.app/Contents/Resources/vulkan/icd.d/kosmickrisp_icd.json"
+                "/Applications/MintRemote.app/Contents/Resources/vulkan/icd.d/kosmickrisp_icd.json"
             )
         );
     }

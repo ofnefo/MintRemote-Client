@@ -73,7 +73,7 @@ pub fn of(dir: &Path, error: &str) -> Trouble {
 /// a message of the TV's own. LG doesn't say whether an app like this one may show such a message,
 /// so the TV's answer goes to the log too.
 pub fn without_a_window(error: &str) {
-    logf!("Nightjar could not start: {error}");
+    logf!("MintRemote could not start: {error}");
     crate::log::flush();
     locale::speak();
     let log = paths::data_dir().join("nightjar.log");
@@ -90,7 +90,7 @@ pub fn without_a_window(error: &str) {
 
 fn no_window_message(log: &Path) -> String {
     let text = trf(
-        "Nightjar could not open its window. Restart the TV, then try again. The reason is in {}.",
+        "MintRemote could not open its window. Restart the TV, then try again. The reason is in {}.",
         &[&log.display()],
     );
     serde_json::json!({ "sourceId": APP_ID, "message": text }).to_string()

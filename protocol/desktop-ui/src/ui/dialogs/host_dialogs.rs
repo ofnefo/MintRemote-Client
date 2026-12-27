@@ -819,12 +819,12 @@ impl Launcher {
             Dialog::ConfirmExit => {
                 modal(ctx, "confirm-exit", |ui| {
                     fit_width(ui, if self.power.is_empty() { 440.0 } else { 640.0 });
-                    dialog_title(ui, tr("Close Nightjar?"));
+                    dialog_title(ui, tr("Close MintRemote?"));
                     dialog_buttons(ui, |ui| {
                         // Close Nightjar is the default, one press of A: with a controller it is the
                         // last button the D-pad reaches, and a press of B or Escape still keeps
                         // Nightjar open (`dialog_buttons`).
-                        let close_button = primary_button(ui, "Close Nightjar");
+                        let close_button = primary_button(ui, "Close MintRemote");
                         if focus_first {
                             close_button.request_focus();
                             focused = true;

@@ -35,7 +35,7 @@ pub fn set_app_version(version: &str) {
 
 /// Plain `Nightjar`, whatever version was offered: the version itself is never sent.
 fn user_agent_for(_version: &str) -> String {
-    "Nightjar".into()
+    "MintRemote".into()
 }
 
 pub(super) fn user_agent() -> &'static str {

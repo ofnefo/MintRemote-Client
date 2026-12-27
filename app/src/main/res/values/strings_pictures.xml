@@ -6,7 +6,7 @@
     <string name="picture_only_here">Only on this device</string>
     <string name="picture_chosen">Chosen picture</string>
     <string name="picture_automatic">Automatic</string>
-    <string name="picture_own_tile">Nightjar\'s tile</string>
+    <string name="picture_own_tile">MintRemote\'s tile</string>
     <string name="picture_from_device">From this device</string>
     <!-- Under the game whose covers show. -->
     <string name="picture_search">Search for another game</string>

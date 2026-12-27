@@ -737,7 +737,7 @@ fn perform_leave(
         Ok(Some(lock)) => lock,
         Ok(None) => {
             return Err(tr(
-                "Another Nightjar wake relay is running. Stop nightjar wake-relay first.",
+                "Another MintRemote wake relay is running. Stop nightjar wake-relay first.",
             )
             .to_owned());
         }

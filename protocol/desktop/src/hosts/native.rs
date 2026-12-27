@@ -312,7 +312,7 @@ impl Hosts {
         }
         let Some(identity) = self.identity.clone() else {
             return Err(Error::InvalidIdentity(
-                en("Nightjar is not ready to contact PCs yet.").into(),
+                en("MintRemote is not ready to contact PCs yet.").into(),
             ));
         };
         let record = host.connect_record();

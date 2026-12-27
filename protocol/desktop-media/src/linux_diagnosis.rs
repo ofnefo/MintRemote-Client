@@ -107,10 +107,10 @@ impl Diagnosis {
         use crate::strings::{tr, trf};
         Some(match self {
             Self::MesaWithoutCodecs { fedora: true } => {
-                tr("Fedora’s Mesa leaves out H.264 and HEVC decoding. Install mesa-va-drivers-freeworld from RPM Fusion, or use the Nightjar Flatpak.").to_owned()
+                tr("Fedora’s Mesa leaves out H.264 and HEVC decoding. Install mesa-va-drivers-freeworld from RPM Fusion, or use the MintRemote Flatpak.").to_owned()
             }
             Self::MesaWithoutCodecs { fedora: false } => {
-                tr("This system’s VA-API driver decodes neither H.264 nor HEVC. Install your distribution’s full Mesa VA drivers, or use the Nightjar Flatpak.").to_owned()
+                tr("This system’s VA-API driver decodes neither H.264 nor HEVC. Install your distribution’s full Mesa VA drivers, or use the MintRemote Flatpak.").to_owned()
             }
             Self::NvidiaWithoutVulkanVideo => return None,
             Self::FlatpakWithoutNvidiaGl { extension } => trf("The Flatpak lacks {}, the NVIDIA driver it needs. Run flatpak update to install it.", &[extension]),

@@ -103,7 +103,7 @@ pub extern "system" fn Java_com_limelight_nvstream_jni_NightjarJni_rustBridgeIni
         Ok(()) => JNI_TRUE,
         Err(e) => {
             let _ = env.exception_clear();
-            platform::error(&format!("NightjarJni.rustBridgeInit failed: {e}"));
+            platform::error(&format!("MintRemoteJni.rustBridgeInit failed: {e}"));
             JNI_FALSE
         }
     }

@@ -263,7 +263,7 @@ impl Bench {
         let results = json!({
             "format": "nightjar-device-results",
             "version": 1,
-            "app": { "name": "Nightjar", "version": version, "build": Value::Null },
+            "app": { "name": "MintRemote", "version": version, "build": Value::Null },
             "device": {
                 "manufacturer": Value::Null, "model": Value::Null, "codename": Value::Null,
                 "socManufacturer": Value::Null, "socModel": Value::Null, "hardware": Value::Null, "board": Value::Null,

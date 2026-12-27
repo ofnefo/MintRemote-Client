@@ -30,7 +30,7 @@ public class LauncherLabelTest {
         PackageManager pm = context.getPackageManager();
         String expectedLabel = context.getString(R.string.app_label);
 
-        assertEquals("Nightjar", context.getString(R.string.app_name));
+        assertEquals("MintRemote", context.getString(R.string.app_name));
         assertTrue("app_label should start with Nightjar, got: " + expectedLabel,
                 expectedLabel.startsWith("Nightjar"));
 

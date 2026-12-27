@@ -33,7 +33,7 @@ fn pad_desc() -> SDL_VirtualJoystickDesc {
     desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT.0 as u16;
     desc.button_mask = (1u32 << SDL_GAMEPAD_BUTTON_COUNT.0) - 1;
     desc.axis_mask = (1u32 << SDL_GAMEPAD_AXIS_COUNT.0) - 1;
-    desc.name = c"Nightjar test pad".as_ptr();
+    desc.name = c"MintRemote test pad".as_ptr();
     desc
 }
 
@@ -366,7 +366,7 @@ fn the_chosen_quit_combo_leaves_the_stream() {
                     assert_eq!(
                         pads.pads[0].buttons & button::BACK,
                         0,
-                        "Back stays Nightjar's"
+                        "Back stays MintRemote's"
                     );
                 }
                 for button in &buttons {

@@ -74,7 +74,7 @@
     <string name="stream_menu_settings">Control Center</string>
     <string name="title_floating_menu_button">Floating menu button</string>
     <string name="summary_floating_menu_button">Show a draggable on-screen button that opens the Control Center with one tap.</string>
-    <!-- A stream menu tile's short name, the same on desktop Nightjar (nightjar-policy's stream_menu::label); two lines at most in a compact tile. -->
+    <!-- A stream menu tile's short name, the same on desktop MintRemote (nightjar-policy's stream_menu::label); two lines at most in a compact tile. -->
     <string name="stream_tile_keyboard">Keyboard</string>
     <string name="stream_tile_pc_keyboard">PC keyboard</string>
     <string name="stream_tile_mouse">Mouse</string>
@@ -140,7 +140,7 @@
 
     <!-- In-stream pure video surface screenshot capture. -->
     <string name="stream_screenshot">Screenshot</string>
-    <string name="stream_screenshot_saved">Screenshot saved to Pictures/Nightjar</string>
+    <string name="stream_screenshot_saved">Screenshot saved to Pictures/MintRemote</string>
     <string name="stream_screenshot_failed">Could not save screenshot.</string>
 
     <!-- Saved DVR clips browser on paired hosts. -->
@@ -152,7 +152,7 @@
     <string name="dvr_clips_downloading">Downloading %1$s…</string>
     <string name="dvr_clips_save">Save to Movies</string>
     <string name="dvr_clips_save_and_share">Save &amp; share</string>
-    <string name="dvr_clips_saved">Saved to Movies/Nightjar: %1$s</string>
+    <string name="dvr_clips_saved">Saved to Movies/MintRemote: %1$s</string>
     <string name="dvr_clips_share_title">Share clip</string>
     <string name="dvr_clips_delete">Delete clip</string>
     <string name="dvr_clips_delete_confirm">Delete %1$s from %2$s? This cannot be undone.</string>

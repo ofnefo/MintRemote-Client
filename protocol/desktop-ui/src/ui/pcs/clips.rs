@@ -492,7 +492,7 @@ mod tests {
         assert_eq!(format_clip_duration(30_000), "00:30");
         assert_eq!(format_clip_duration(3_734_000), "1:02:14");
         assert_eq!(format_clip_timestamp(1_764_158_400_000), "2025-11-26 12:00");
-        let dest = clip_destination_path(std::path::Path::new("/tmp/Nightjar Clips"), &clip);
+        let dest = clip_destination_path(std::path::Path::new("/tmp/MintRemote Clips"), &clip);
         assert_eq!(
             dest.file_name().and_then(|n| n.to_str()),
             Some("Cyber_ Drift _ 2099-20261126-120000-replay-ab12.mp4")
@@ -512,7 +512,7 @@ mod tests {
         browser.open(
             7,
             src.clone(),
-            Ok(std::path::PathBuf::from("/tmp/Nightjar Clips")),
+            Ok(std::path::PathBuf::from("/tmp/MintRemote Clips")),
             std::sync::Arc::new(|| {}),
         );
         for _ in 0..100 {

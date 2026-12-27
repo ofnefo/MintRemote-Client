@@ -12,7 +12,7 @@ pub const SOURCE: &str = "https://github.com/RamazanKara/nightjar";
 pub const SUPPORT: &str = "https://buymeacoffee.com/RamazanKara";
 
 /// The app's name, a name in every language.
-const NAME: &str = "Nightjar";
+const NAME: &str = "MintRemote";
 
 /// The copyright line: a legal notice, the same in every language.
 const COPYRIGHT: &str = "Copyright © 2026 RamazanKara · GPL-3.0-only";
@@ -220,7 +220,7 @@ pub(super) fn update_status_line(status: &UpdateCheckStatus) -> Option<(String, 
         UpdateCheckStatus::Checking => Some((tr("Checking for updates…").to_owned(), false)),
         UpdateCheckStatus::UpToDate => Some((tr("You have the latest version").to_owned(), false)),
         UpdateCheckStatus::Available(version) => {
-            Some((trf("Nightjar {} is available.", &[version]), false))
+            Some((trf("MintRemote {} is available.", &[version]), false))
         }
         UpdateCheckStatus::Failed => Some((
             tr("Couldn’t check for updates. Check your internet connection, or try again later.")

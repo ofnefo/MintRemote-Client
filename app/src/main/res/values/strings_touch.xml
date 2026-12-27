@@ -63,7 +63,7 @@
         <item>none</item>
         <item>pc_keyboard</item>
     </string-array>
-    <string name="stream_cursor_shape_rejected">Nightjar can’t draw the PC’s cursor shape, so it shows the default arrow.</string>
+    <string name="stream_cursor_shape_rejected">MintRemote can’t draw the PC’s cursor shape, so it shows the default arrow.</string>
     <string name="title_four_finger_tap">Four-finger tap</string>
     <string name="summary_four_finger_tap">Action for a quick four-finger tap: System keyboard, PC keyboard (with F-keys/Ctrl/Win), Keyboard &amp; mouse, Middle click, or Off.</string>
     <string name="title_multi_touch_finger_taps">Finger taps in Multi-touch mode</string>

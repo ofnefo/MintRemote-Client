@@ -26,7 +26,7 @@
     <string name="folders_up">Up one level</string>
     <string name="folders_upload">Upload a file here</string>
     <string name="folders_empty">This folder is empty.</string>
-    <string name="folders_unsupported_entry">Not supported by Nightjar</string>
+    <string name="folders_unsupported_entry">Not supported by MintRemote</string>
     <string name="folders_retry">Retry</string>
     <string name="folders_no_picker">This device has no file picker for this.</string>
     <string name="folders_downloading">Downloading %1$s: %2$s of %3$s</string>
@@ -52,5 +52,5 @@
     <string name="folders_unsupported">This PC offers no shared folders: its streaming app is too old for them, or it shares none yet. Share one in the PC’s web UI.</string>
     <string name="folders_save_lost">The file to save was lost while the save dialog was open. Nothing was saved.</string>
     <string name="folders_partial_left">%1$s A partial file is left at %2$s.</string>
-    <string name="folders_bad_path">Not a path Nightjar can open: %1$s</string>
+    <string name="folders_bad_path">Not a path MintRemote can open: %1$s</string>
 </resources>

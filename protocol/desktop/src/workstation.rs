@@ -4514,7 +4514,7 @@ impl WorkCoordinator {
                     if !self.pending_request_is_current(host_id, &pending, was_latest_attach) {
                         return;
                     }
-                    let msg = en("The PC sent a reply that Nightjar couldn’t read.");
+                    let msg = en("The PC sent a reply that MintRemote couldn’t read.");
                     if let Some(work) = hosts.get_mut(host_id).and_then(|h| h.native.work.as_mut())
                     {
                         apply_error(work, msg);
@@ -6636,7 +6636,7 @@ impl WorkCoordinator {
                 && !app.name.is_empty()
             {
                 rt.windows_mut()
-                    .set_surface_title(key, format!("Nightjar Work · {}", app.name));
+                    .set_surface_title(key, format!("MintRemote Work · {}", app.name));
             }
         }
     }

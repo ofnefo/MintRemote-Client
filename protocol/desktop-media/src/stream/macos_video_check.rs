@@ -333,7 +333,7 @@ pub fn run() {
     unsafe {
         assert!(SDL_Init(SDL_INIT_VIDEO), "{}", crate::sdl::error());
         let window = SDL_CreateWindow(
-            c"Nightjar Metal check".as_ptr(),
+            c"MintRemote Metal check".as_ptr(),
             256,
             256,
             SDL_WINDOW_HIDDEN,

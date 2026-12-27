@@ -112,7 +112,7 @@ fn the_library_page_opens_a_games_menu_with_play_and_its_settings() {
     assert!(
         shows(&f, "Play")
             && shows(&f, "Game settings")
-            && shows(&f, "Open this when Nightjar starts"),
+            && shows(&f, "Open this when MintRemote starts"),
         "{:?}",
         f.drawn
     );
@@ -419,7 +419,7 @@ fn b_where_back_ends_asks_to_close_nightjar_with_focus_on_close_nightjar() {
     // and pressing Escape again dismisses the dialog without quitting.
     assert!(f.press(Key::Escape).is_empty());
     assert!(
-        matches!(f.l.dialog, Dialog::ConfirmExit) && shows(&f, "Close Nightjar?"),
+        matches!(f.l.dialog, Dialog::ConfirmExit) && shows(&f, "Close MintRemote?"),
         "{:?}",
         f.drawn
     );
@@ -431,11 +431,11 @@ fn b_where_back_ends_asks_to_close_nightjar_with_focus_on_close_nightjar() {
     assert!(f.no_dialog(), "a second Escape closes the question");
     pad_press(&mut f, Key::Escape);
     assert!(
-        matches!(f.l.dialog, Dialog::ConfirmExit) && shows(&f, "Close Nightjar?"),
+        matches!(f.l.dialog, Dialog::ConfirmExit) && shows(&f, "Close MintRemote?"),
         "{:?}",
         f.drawn
     );
-    assert_eq!(focused_text(&f).as_deref(), Some("Close Nightjar"));
+    assert_eq!(focused_text(&f).as_deref(), Some("Close MintRemote"));
     // A right away closes Nightjar.
     assert!(
         f.press(Key::Enter)
@@ -494,7 +494,7 @@ fn b_offers_this_pcs_power_each_asked_once_more_with_focus_on_close_nightjar() {
     let walk_right = |f: &mut Frames, label: &str| walk(f, label, Key::ArrowRight);
     pad_press(&mut f, Key::Escape);
     assert!(matches!(f.l.dialog, Dialog::ConfirmExit));
-    for label in ["Shut down", "Restart", "Sleep", "Close Nightjar", "Cancel"] {
+    for label in ["Shut down", "Restart", "Sleep", "Close MintRemote", "Cancel"] {
         assert!(shows(&f, label), "{label}: {:?}", f.drawn);
     }
     for (label, action) in [
@@ -505,7 +505,7 @@ fn b_offers_this_pcs_power_each_asked_once_more_with_focus_on_close_nightjar() {
         if !matches!(f.l.dialog, Dialog::ConfirmExit) {
             pad_press(&mut f, Key::Escape);
         }
-        assert_eq!(focused_text(&f).as_deref(), Some("Close Nightjar"));
+        assert_eq!(focused_text(&f).as_deref(), Some("Close MintRemote"));
         walk_to(&mut f, label);
         // Choosing it only asks.
         assert!(
@@ -551,7 +551,7 @@ fn b_offers_this_pcs_power_each_asked_once_more_with_focus_on_close_nightjar() {
     );
     assert!(
         commands.iter().all(|c| !matches!(c, Command::Quit)),
-        "Nightjar is left to the system to close"
+        "MintRemote is left to the system to close"
     );
     assert!(f.no_dialog());
 }

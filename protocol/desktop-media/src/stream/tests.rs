@@ -435,7 +435,7 @@ fn ctrl_alt_backspace_goes_to_the_pc_and_only_ctrl_alt_shift_stays_local() {
     let ctrl_alt = SDL_Keymod(SDL_KMOD_LCTRL.0 | SDL_KMOD_LALT.0);
     assert!(
         !local_chord(ctrl_alt),
-        "a host's menu chord is not Nightjar's"
+        "a host's menu chord is not MintRemote's"
     );
     for (system_keys, right_alt_as_meta) in
         [(false, false), (true, false), (false, true), (true, true)]

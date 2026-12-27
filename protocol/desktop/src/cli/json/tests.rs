@@ -341,7 +341,7 @@ fn a_game_carries_the_players_marks_and_its_kept_cover() {
     };
     assert_eq!(show()["cover"], pictures.path(&name).to_str().unwrap());
     pictures.choose(mark("u1").into(), None).unwrap();
-    assert_eq!(show()["cover"], Value::Null, "Nightjar's own tile");
+    assert_eq!(show()["cover"], Value::Null, "MintRemote's own tile");
     pictures.automatic(&mark("u1").into()).unwrap();
     assert_eq!(show()["cover"], path.to_str().unwrap());
 }

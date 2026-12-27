@@ -454,7 +454,7 @@ fn a_host_that_explains_adds_its_next_step_and_detail() {
     assert_eq!(
         rejected.text(),
         "The graphics driver rejected this change.\n\nWhat to do: Host step.\n\nTechnical details: ADLX_FAIL",
-        "Nightjar's words lead; the host's title would repeat them"
+        "MintRemote's words lead; the host's title would repeat them"
     );
     let generic = Failure::of(&explained(ErrorCode::Internal), None);
     assert_eq!(

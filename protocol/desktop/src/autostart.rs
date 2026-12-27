@@ -314,7 +314,7 @@ pub(crate) fn try_exec_field(exe: &Path) -> String {
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 fn desktop_entry(exec: &str, try_exec: &str) -> String {
     format!(
-        "[Desktop Entry]\nType=Application\nName=Nightjar\nExec={exec}\nTryExec={try_exec}\nIcon={APP_ID}\nTerminal=false\nX-GNOME-Autostart-enabled=true\n"
+        "[Desktop Entry]\nType=Application\nName=MintRemote\nExec={exec}\nTryExec={try_exec}\nIcon={APP_ID}\nTerminal=false\nX-GNOME-Autostart-enabled=true\n"
     )
 }
 
@@ -509,7 +509,7 @@ mod run_key {
     use super::{compare, run_program, settle};
 
     const RUN: PCWSTR = w!(r"Software\Microsoft\Windows\CurrentVersion\Run");
-    const VALUE: PCWSTR = w!("Nightjar");
+    const VALUE: PCWSTR = w!("MintRemote");
 
     pub struct RunKey {
         pub command: String,
@@ -670,7 +670,7 @@ pub(crate) mod portal {
         let (_, code, results) = ask(interface, "sign_in", |background, token| {
             let mut options: HashMap<&str, Value> = HashMap::new();
             options.insert("handle_token", Value::from(token));
-            options.insert("reason", Value::from(tr("Start Nightjar when you sign in")));
+            options.insert("reason", Value::from(tr("Start MintRemote when you sign in")));
             options.insert("autostart", Value::from(on));
             options.insert(
                 "commandline",
@@ -699,8 +699,8 @@ mod tests {
     #[test]
     fn the_run_value_quotes_a_path_with_spaces_and_marks_the_sign_in() {
         assert_eq!(
-            run_command(Path::new(r"C:\Program Files\Nightjar\nightjar.exe")),
-            r#""C:\Program Files\Nightjar\nightjar.exe" --autostart"#
+            run_command(Path::new(r"C:\Program Files\MintRemote\nightjar.exe")),
+            r#""C:\Program Files\MintRemote\nightjar.exe" --autostart"#
         );
     }
 
@@ -761,14 +761,14 @@ mod tests {
     fn a_macs_launch_agent_opens_this_app_until_it_is_turned_off() {
         let home = folder("mac");
         let agent = home.join("Library/LaunchAgents/io.github.ramazankara.nightjar.macos.plist");
-        let app = Path::new("/Applications/Games & <more>/Nightjar.app");
+        let app = Path::new("/Applications/Games & <more>/MintRemote.app");
         let writer = mac_writer(Some(home.clone()), app).unwrap();
         assert_eq!(writer.is_on(), Ok(false));
         writer.set(true).unwrap();
         assert_eq!(writer.is_on(), Ok(true));
         let text = std::fs::read_to_string(&agent).unwrap();
         assert!(
-            text.contains("<string>/Applications/Games &amp; &lt;more&gt;/Nightjar.app</string>")
+            text.contains("<string>/Applications/Games &amp; &lt;more&gt;/MintRemote.app</string>")
         );
         assert!(text.contains("<string>--autostart</string>"));
         assert_eq!(agent_bundle(&text).as_deref(), app.to_str());
@@ -778,7 +778,7 @@ mod tests {
         std::fs::write(&agent, &older).unwrap();
         assert_eq!(writer.is_on(), Ok(true));
         assert_eq!(std::fs::read_to_string(&agent).unwrap(), text);
-        let other = mac_writer(Some(home.clone()), Path::new("/Users/u/Nightjar.app")).unwrap();
+        let other = mac_writer(Some(home.clone()), Path::new("/Users/u/MintRemote.app")).unwrap();
         assert_eq!(other.is_on(), Ok(false));
         assert_eq!(std::fs::read_to_string(&agent).unwrap(), text);
 
@@ -791,9 +791,9 @@ mod tests {
     #[test]
     fn a_mac_copy_that_will_not_be_there_again_is_not_started_at_sign_in() {
         let translocated =
-            Path::new("/private/var/folders/x/T/AppTranslocation/0A1B/d/Nightjar.app");
+            Path::new("/private/var/folders/x/T/AppTranslocation/0A1B/d/MintRemote.app");
         assert!(mac_writer(Some("/Users/u".into()), translocated).is_none());
-        assert!(mac_writer(None, Path::new("/Applications/Nightjar.app")).is_none());
+        assert!(mac_writer(None, Path::new("/Applications/MintRemote.app")).is_none());
     }
 
     #[test]
@@ -874,7 +874,7 @@ mod tests {
             .join("autostart")
             .join("io.github.ramazankara.nightjar.desktop");
         std::fs::create_dir_all(file.parent().unwrap()).unwrap();
-        let entry = "[Desktop Entry]\nType=Application\nName=Nightjar\nExec=flatpak run --command=nightjar io.github.ramazankara.nightjar --autostart\nX-Flatpak=io.github.ramazankara.nightjar\n";
+        let entry = "[Desktop Entry]\nType=Application\nName=MintRemote\nExec=flatpak run --command=nightjar io.github.ramazankara.nightjar --autostart\nX-Flatpak=io.github.ramazankara.nightjar\n";
         std::fs::write(&file, entry).unwrap();
         assert!(!xdg_writer(&config, "/usr/bin/nightjar").is_on().unwrap());
         assert_eq!(std::fs::read_to_string(&file).unwrap(), entry);
@@ -1033,7 +1033,7 @@ mod tests {
         let appdir = root.join("mount");
         let inside_exe = appdir.join("usr").join("bin").join("nightjar");
         let outside_exe = root.join("other").join("nightjar");
-        let appimage = root.join("Nightjar.AppImage");
+        let appimage = root.join("MintRemote.AppImage");
         std::fs::create_dir_all(inside_exe.parent().unwrap()).unwrap();
         std::fs::create_dir_all(outside_exe.parent().unwrap()).unwrap();
         std::fs::write(&inside_exe, b"exe").unwrap();

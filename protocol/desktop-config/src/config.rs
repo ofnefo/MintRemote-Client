@@ -684,7 +684,7 @@ pub(super) mod labels {
     pub const SMOOTHEST_VIDEO: &str = en("Smoothest video (more delay)");
     pub const ON: &str = en("On");
     pub const OFF: &str = en("Off");
-    pub const NIGHTJARS_OWN: &str = en("Nightjar’s own");
+    pub const NIGHTJARS_OWN: &str = en("MintRemote’s own");
     pub const GRAPHICS_CHIPS_OWN: &str = en("Graphics chip’s own");
     pub const SYSTEM: &str = en("System");
     pub const DARK: &str = en("Dark");

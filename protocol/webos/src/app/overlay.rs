@@ -885,7 +885,7 @@ impl<'a> App<'a> {
 
 /// Shown for as long as the TV takes no frames (`MediaShared::stalled`).
 pub(super) const DECODER_BUSY: &str = en(
-    "The TV isn’t taking the picture. Another app may be using its video decoder. Nightjar keeps trying; Reconnect in the Control Center starts the stream anew.",
+    "The TV isn’t taking the picture. Another app may be using its video decoder. MintRemote keeps trying; Reconnect in the Control Center starts the stream anew.",
 );
 
 /// Whether the live `"Poor connection"` HUD toast should be drawn; suppressed by default while

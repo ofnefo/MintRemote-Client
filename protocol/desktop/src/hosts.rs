@@ -615,7 +615,7 @@ impl Hosts {
         let Some(identity) = self.identity.clone() else {
             let _ = self.sender.send(Event::Invited {
                 result: Err(tr(
-                    "Nightjar has no client identity yet. Restart Nightjar and try again.",
+                    "MintRemote has no client identity yet. Restart MintRemote and try again.",
                 )
                 .to_owned()),
                 id: None,

@@ -713,7 +713,7 @@ impl App {
                     Hardware::Cuda => "NVDEC",
                     Hardware::V4l2m2m => "V4L2",
                 };
-                let header = format!("Nightjar {VERSION} / {} {}
+                let header = format!("MintRemote {VERSION} / {} {}
 Renderer {}, decoder {decoder} (setting {:?})
 Redacted logs, oldest line first; addresses, PC names, user folders, PINs and credentials are removed.",
                     std::env::consts::OS, std::env::consts::ARCH, sdl::renderer_name(self.renderer),
@@ -889,7 +889,7 @@ Redacted logs, oldest line first; addresses, PC names, user folders, PINs and cr
                     } else {
                         match crate::startup::relaunch_when_closed() {
                             Ok(()) => self.running = false,
-                            Err(e) => self.launcher.message(tr("Nightjar could not restart itself. Quit Nightjar and open it again."), e),
+                            Err(e) => self.launcher.message(tr("MintRemote could not restart itself. Quit MintRemote and open it again."), e),
                         }
                     }
                 }

@@ -657,7 +657,7 @@ pub fn spawn_background_checked(work: impl FnOnce() -> bool + Send + 'static) ->
             eprintln!(
                 "nightjar: SEVERE: the teardown thread cannot start: {e}; leaking the \
                  session it owns instead of stopping it on the UI thread — restart \
-                 Nightjar so the wedged session ends with the process"
+                 MintRemote so the wedged session ends with the process"
             );
             let work = work
                 .lock()

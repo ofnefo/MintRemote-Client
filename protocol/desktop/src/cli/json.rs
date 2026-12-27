@@ -213,7 +213,7 @@ fn ask(question: &Question) -> Result<Vec<Heard>, Refusal> {
         || {
             refuse(
                 "no_channel",
-                "Nightjar's windows cannot be asked from here; on Linux that needs XDG_RUNTIME_DIR",
+                "MintRemote's windows cannot be asked from here; on Linux that needs XDG_RUNTIME_DIR",
             )
         },
         Ok,
@@ -267,7 +267,7 @@ fn answer(request: &Request) -> Result<Value, Refusal> {
             if !record.can_wake() {
                 return refuse(
                     "cannot_wake",
-                    "Nightjar knows no network card to wake this PC by",
+                    "MintRemote knows no network card to wake this PC by",
                 );
             }
             match crate::wol::wake(record) {
@@ -287,7 +287,7 @@ fn answer(request: &Request) -> Result<Value, Refusal> {
 fn locked<T>() -> Result<T, Refusal> {
     refuse(
         "locked",
-        "not available while the PIN locks the whole of Nightjar (Settings, PIN lock)",
+        "not available while the PIN locks the whole of MintRemote (Settings, PIN lock)",
     )
 }
 
@@ -493,7 +493,7 @@ fn games(store: &Store, host: &str, covers: bool) -> Result<Value, Refusal> {
         return refuse(
             "unpaired",
             format!(
-                "{} no longer knows this device; pair it again in Nightjar",
+                "{} no longer knows this device; pair it again in MintRemote",
                 name_of(record)
             ),
         );
@@ -679,10 +679,10 @@ fn only_stream(windows: Vec<Heard>) -> Result<Box<StreamState>, Refusal> {
     });
     match (streams.next(), streams.next()) {
         (Some(stream), None) => Ok(stream),
-        (None, _) => refuse("no_stream", "Nightjar is not streaming"),
+        (None, _) => refuse("no_stream", "MintRemote is not streaming"),
         _ => refuse(
             "several_streams",
-            "more than one Nightjar window streams; name the PC and its game",
+            "more than one MintRemote window streams; name the PC and its game",
         ),
     }
 }
@@ -794,19 +794,19 @@ fn left(windows: Vec<Heard>) -> Result<Value, Refusal> {
     } else if windows.contains(&Heard::Silent) {
         busy()
     } else {
-        refuse("no_stream", "Nightjar is not streaming")
+        refuse("no_stream", "MintRemote is not streaming")
     }
 }
 
 fn busy<T>() -> Result<T, Refusal> {
-    refuse("busy", "Nightjar's window did not answer; try again")
+    refuse("busy", "MintRemote's window did not answer; try again")
 }
 
 /// Nightjar's window asks for its PIN right now.
 fn window_locked<T>() -> Result<T, Refusal> {
     refuse(
         "locked",
-        "Nightjar asks for its PIN; unlock it in its window",
+        "MintRemote asks for its PIN; unlock it in its window",
     )
 }
 

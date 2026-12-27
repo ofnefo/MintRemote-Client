@@ -225,7 +225,7 @@ fn main() {
             let status = std::process::Command::new(toolchain.join("swiftc"))
                 .args(["-target", &target, "-sdk", &sysroot])
                 .args(["-parse-as-library", "-O", "-swift-version", "5"])
-                .args(["-module-name", "NightjarPlay", "-emit-object"])
+                .args(["-module-name", "MintRemotePlay", "-emit-object"])
                 // The binary supplies the weak link, so iOS 16.0 can load the app.
                 .args(["-Xfrontend", "-disable-autolink-framework"])
                 .args(["-Xfrontend", "ActivityKit"])
@@ -233,8 +233,8 @@ fn main() {
                 .arg("-o")
                 .arg(&obj)
                 .status()
-                .expect("compile Nightjar Live Activity");
-            assert!(status.success(), "compile Nightjar Live Activity for {sdk}");
+                .expect("compile MintRemote Live Activity");
+            assert!(status.success(), "compile MintRemote Live Activity for {sdk}");
             objects.push(obj);
             let swift_lib = toolchain.join("../lib/swift").join(sdk);
             println!("cargo:rustc-link-search=native={}", swift_lib.display());

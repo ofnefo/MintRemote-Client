@@ -150,7 +150,7 @@ fn a_stream_from_outside_keeps_to_small_datagrams_both_ways() {
         host.until("disconnect", |h| h.disconnected);
         assert_eq!(running.join().unwrap(), Outcome::Stopped);
         let Measured { sent, received, .. } = host.host.socket();
-        for (side, size) in [("the PC", *sent), ("Nightjar", *received)] {
+        for (side, size) in [("the PC", *sent), ("MintRemote", *received)] {
             assert_eq!(size <= 1200, outside, "{side} sent {size} bytes at once");
         }
     }

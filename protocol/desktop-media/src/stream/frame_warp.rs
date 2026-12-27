@@ -868,10 +868,10 @@ pub fn frame_warp_notice(
             );
         }
         Refusal::NotOffered => {
-            tr("This PC doesn’t offer Frame Warp, so Nightjar streams without it.")
+            tr("This PC doesn’t offer Frame Warp, so MintRemote streams without it.")
         }
         Refusal::UpdateHost => tr(
-            "Frame Warp needs the current version of Nightjar and of the PC’s streaming app, so this stream runs without it.",
+            "Frame Warp needs the current version of MintRemote and of the PC’s streaming app, so this stream runs without it.",
         ),
     };
     let first = record.claim_notice(NOTICE_FRAME_WARP_UNAVAILABLE);

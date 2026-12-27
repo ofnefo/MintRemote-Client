@@ -402,10 +402,10 @@ pub fn config_dir() -> std::io::Result<PathBuf> {
                     return Ok(PathBuf::from(home)
                         .join("Library")
                         .join(library)
-                        .join("Nightjar"));
+                        .join("MintRemote"));
                 }
             }
-            directories::ProjectDirs::from("", "", "Nightjar")
+            directories::ProjectDirs::from("", "", "MintRemote")
                 .map(|d| d.config_dir().to_path_buf())
                 .ok_or_else(|| std::io::Error::other("no config directory"))
         }
@@ -1095,7 +1095,7 @@ impl Store {
             Ok(Some(file)) => {
                 if file.version > HOTKEYS_VERSION {
                     eprintln!(
-                        "nightjar: {} is from a newer Nightjar (version {}); reading the entries this one knows",
+                        "nightjar: {} is from a newer MintRemote (version {}); reading the entries this one knows",
                         path.display(),
                         file.version
                     );
@@ -1710,7 +1710,7 @@ mod tests {
             .unwrap();
         assert!(
             read_text(&path).is_err(),
-            "one that keeps it does not hang Nightjar"
+            "one that keeps it does not hang MintRemote"
         );
         drop(held);
         assert_eq!(read_text(&path).unwrap(), "text");

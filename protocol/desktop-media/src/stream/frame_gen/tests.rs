@@ -302,7 +302,7 @@ fn another_search_than_the_chosen_one_is_said_once() {
     own.tried(shader(1_500));
     assert_eq!(own.choose(refresh), Some(Search::Shader));
     let said = own.take_notice().unwrap();
-    assert!(said.contains("uses Nightjar’s own search"), "{said}");
+    assert!(said.contains("uses MintRemote’s own search"), "{said}");
     assert!(own.take_notice().is_none());
 
     // It fails later: said then, once.
@@ -497,7 +497,7 @@ fn a_start_near_the_limit_does_not_turn_itself_off() {
     assert!(gen_.on());
     gen_.shown.predicted = 60;
     let line = said(&mut gen_);
-    assert!(line.contains("(Nightjar’s own, 1280x720, "), "{line}");
+    assert!(line.contains("(MintRemote’s own, 1280x720, "), "{line}");
     for n in 1_000..1_400 {
         gen_.cost(n * 16_667, 6_500, refresh_us);
     }

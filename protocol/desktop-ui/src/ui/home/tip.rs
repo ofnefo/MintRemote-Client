@@ -352,7 +352,7 @@ impl Launcher {
             ui.label(RichText::new(source).color(ON_SURFACE_VARIANT));
             if !finding.missed && finding.change != Change::Router {
                 let promise = trf(
-                    "The change applies to {} from the next stream. Nightjar then checks whether it helped.",
+                    "The change applies to {} from the next stream. MintRemote then checks whether it helped.",
                     &[pc],
                 );
                 ui.label(RichText::new(promise).color(ON_SURFACE_VARIANT));

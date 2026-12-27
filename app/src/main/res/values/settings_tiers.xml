@@ -3,7 +3,7 @@
     The main rows of each Settings section (StreamSettings.SECTIONS), at most eight, in the order
     preferences.xml shows them in the section's untitled first group. Every other row of the
     section folds behind its "More settings" row. Quick settings also borrows the live bitrate,
-    sound and controls rows from the other sections. Desktop Nightjar
+    sound and controls rows from the other sections. Desktop MintRemote
     mirrors this list (MAIN_KEYS, mapped through ANDROID_KEYS), and scripts/generate-settings.py
     writes the Tier column of docs/settings.md from it.
 -->

@@ -395,7 +395,7 @@ fn open_usbipd(local: &Local, by_hand: bool) -> Result<Arc<dyn UsbDevice>, Strin
     let instance_id = match crate::usb_winusb::instance_ids(&nodes, local.vid, local.pid, &ports_of(&local.busid)).as_slice() {
         [] => return Err(tr("The device was unplugged.").to_owned()),
         [id] => id.clone(),
-        _ => return Err(tr("Two identical devices are on the same port number of different USB controllers, so Nightjar can’t tell them apart for usbipd-win. Plug one into another port, then press Refresh.").to_owned()),
+        _ => return Err(tr("Two identical devices are on the same port number of different USB controllers, so MintRemote can’t tell them apart for usbipd-win. Plug one into another port, then press Refresh.").to_owned()),
     };
     let picked = crate::usb_windows::Picked { busid: local.busid.clone(), vid: local.vid, pid: local.pid, instance_id, class: device_class(local) };
     crate::usb_windows::open_with_for(Arc::new(cli), journal, crate::usb_windows::LOOPBACK, &picked, by_hand).map(|device| device as Arc<dyn UsbDevice>)
@@ -632,7 +632,7 @@ fn pre_share_usbipd(local: &Local, by_hand: bool) -> Result<Option<PreShared>, S
     let instance_id = match crate::usb_winusb::instance_ids(&nodes, local.vid, local.pid, &ports_of(&local.busid)).as_slice() {
         [] => return Err(tr("The device was unplugged.").to_owned()),
         [id] => id.clone(),
-        _ => return Err(tr("Two identical devices are on the same port number of different USB controllers, so Nightjar can’t tell them apart for usbipd-win. Plug one into another port, then press Refresh.").to_owned()),
+        _ => return Err(tr("Two identical devices are on the same port number of different USB controllers, so MintRemote can’t tell them apart for usbipd-win. Plug one into another port, then press Refresh.").to_owned()),
     };
     let state = cli.state()?;
     let device = crate::usb_windows::find(&state, &instance_id)

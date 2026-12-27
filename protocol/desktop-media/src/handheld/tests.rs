@@ -430,7 +430,7 @@ fn a_desktops_scrgb_is_drawn_with_sdr_white_at_one_whatever_the_compositor_repor
     // scRGB, where 1.0 already is the compositor's SDR white, the launcher came out that much too bright.
     assert_eq!(renderer_sdr_white(false, false), Some(1.0), "the launcher and SDR streams on a desktop's scRGB");
     assert_eq!(renderer_sdr_white(false, true), None, "PQ's present keeps the window's level: an HDR stream's peak comes from it");
-    assert_eq!(renderer_sdr_white(true, false), None, "gamescope's scRGB keeps the HDR state Nightjar sets on the window");
+    assert_eq!(renderer_sdr_white(true, false), None, "gamescope's scRGB keeps the HDR state MintRemote sets on the window");
     assert_eq!(renderer_sdr_white(true, true), None);
     // The property SDL's renderer reads is the one the patch adds.
     let patch = include_str!("../../../vendor/sdl3-src/patches/renderer-sdr-white.patch");

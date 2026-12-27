@@ -1010,7 +1010,7 @@ impl App {
         let Some(info) = self.hosts.get(host_id).and_then(|host| host.info.clone()) else {
             self.launcher.message(
                 tr("The PC is offline"),
-                tr("Nightjar has not reached this PC yet."),
+                tr("MintRemote has not reached this PC yet."),
             );
             return;
         };
@@ -1186,7 +1186,7 @@ impl App {
                         })
                     }
                     handheld::HdrRefusal::ReopenHere => tr(
-                        "HDR is on for this display, but Nightjar only sees that when it opens there. Close Nightjar here, open it again, then start the stream.",
+                        "HDR is on for this display, but MintRemote only sees that when it opens there. Close MintRemote here, open it again, then start the stream.",
                     )
                     .to_owned(),
                     handheld::HdrRefusal::MoveWindow => tr(

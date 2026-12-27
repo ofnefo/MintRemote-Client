@@ -9,7 +9,7 @@
     <string name="touch_layout_move_help">Drag buttons to place them. Touch input is paused while moving. Return here and choose Save layout and play when finished.</string>
     <string name="touch_layout_import">Import layout</string>
     <string name="touch_layout_export">Export or share layout</string>
-    <string name="touch_layout_import_help">Paste a shared Nightjar layout, or an Artemis keyboard layout or Custom Keys file. Replace changes only this game on this PC. Invalid layouts leave your controls unchanged.</string>
+    <string name="touch_layout_import_help">Paste a shared MintRemote layout, or an Artemis keyboard layout or Custom Keys file. Replace changes only this game on this PC. Invalid layouts leave your controls unchanged.</string>
     <string name="touch_layout_paste">Paste layout JSON</string>
     <string name="touch_layout_copy">Copy JSON</string>
     <string name="touch_layout_share">Share JSON file</string>

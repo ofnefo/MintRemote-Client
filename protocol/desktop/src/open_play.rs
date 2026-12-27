@@ -197,7 +197,7 @@ impl Run {
     pub fn game_running(&self) -> Option<String> {
         matches!(self.phase, Phase::Launched).then(|| {
             trf(
-                "A game is already running on {}, so Nightjar opened as usual.",
+                "A game is already running on {}, so MintRemote opened as usual.",
                 &[&self.target.pc],
             )
         })
@@ -225,7 +225,7 @@ impl Run {
                         return Step::Wait;
                     }
                     return Step::Stopped(
-                        tr("No network, so Nightjar opened as usual.").to_owned(),
+                        tr("No network, so MintRemote opened as usual.").to_owned(),
                     );
                 }
                 if self.network_down_since.take().is_some() {
@@ -387,7 +387,7 @@ impl Run {
                 in_time(if asked { Step::Wait } else { Step::ReadSession })
             }
             Reach::Online if host.session == SessionSeen::Elsewhere => Step::Stopped(trf(
-                "A game on {} is playing on another device, so Nightjar opened as usual.",
+                "A game on {} is playing on another device, so MintRemote opened as usual.",
                 &[&pc],
             )),
             Reach::Online if !shown => {
@@ -496,7 +496,7 @@ pub fn at_start(
                 Some((
                     tr("Automatic start skipped").to_owned(),
                     trf(
-                        "{} didn’t start last time, so Nightjar opened as usual.",
+                        "{} didn’t start last time, so MintRemote opened as usual.",
                         &[&title],
                     ),
                 )),
@@ -629,7 +629,7 @@ fn claim_failed(would_start: bool, why: &std::io::Error) -> Option<(String, Stri
         (
             tr("Automatic start skipped").to_owned(),
             trf(
-                "Nightjar could not check for another open window, so it opened as usual. {}",
+                "MintRemote could not check for another open window, so it opened as usual. {}",
                 &[why],
             ),
         )
@@ -735,7 +735,7 @@ impl crate::App {
             Some(game) => {
                 self.launcher.settings.open_on_start = OpenOnStart::Chosen;
                 self.launcher
-                    .toast(trf("{} opens when Nightjar starts", &[&game.title]));
+                    .toast(trf("{} opens when MintRemote starts", &[&game.title]));
             }
             None if self.launcher.settings.open_on_start == OpenOnStart::Chosen => {
                 self.launcher.settings.open_on_start = OpenOnStart::Pcs

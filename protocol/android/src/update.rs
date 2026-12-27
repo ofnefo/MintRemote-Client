@@ -20,7 +20,7 @@ use serde_json::json;
 use crate::http::{CANCELS, jbool, new_jstring, ok_json};
 use crate::http_folders::call_folder_progress;
 
-const USER_AGENT: &str = "Nightjar (Android)";
+const USER_AGENT: &str = "MintRemote (Android)";
 
 fn jstr(env: &mut JNIEnv, value: &JString) -> Option<String> {
     if value.is_null() {

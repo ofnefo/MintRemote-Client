@@ -235,7 +235,7 @@ fn a_start_with_no_network_opens_as_usual_and_never_arms() {
     );
     assert_eq!(
         step,
-        Step::Stopped("No network, so Nightjar opened as usual.".into())
+        Step::Stopped("No network, so MintRemote opened as usual.".into())
     );
     assert!(!run.armed());
 }

@@ -100,7 +100,7 @@ impl Launcher {
                     fit_width(ui, 460.0);
                     dialog_title(ui, tr("Restore this backup?"));
                     ui.label(
-                        RichText::new(tr("It replaces this device’s settings, PCs, profiles, shortcuts and controller buttons. Nightjar closes, and has them when you open it again."))
+                        RichText::new(tr("It replaces this device’s settings, PCs, profiles, shortcuts and controller buttons. MintRemote closes, and has them when you open it again."))
                             .color(ON_SURFACE_VARIANT),
                     );
                     ui.add_space(space::S);

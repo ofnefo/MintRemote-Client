@@ -229,7 +229,7 @@ fn without_session(pc: &Host) -> (&'static str, &'static str) {
     } else {
         (
             tr("No active Work session"),
-            tr("This version of Nightjar can’t start a Work session."),
+            tr("This version of MintRemote can’t start a Work session."),
         )
     }
 }

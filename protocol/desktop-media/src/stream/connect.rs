@@ -103,7 +103,7 @@ pub use nightjar_desktop_config::failure_text::{jumbo_untested_text, termination
 pub use nightjar_policy::launch::host_ended_stream;
 
 pub fn connect_timeout_text() -> String {
-    tr("Nightjar timed out waiting for video on this device. The graphics driver or video decoder stopped responding.").to_owned()
+    tr("MintRemote timed out waiting for video on this device. The graphics driver or video decoder stopped responding.").to_owned()
 }
 
 fn http_cause(error: &nightjar_core::http::Error) -> Option<&'static str> {

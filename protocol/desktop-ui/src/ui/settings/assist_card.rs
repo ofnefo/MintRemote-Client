@@ -75,7 +75,7 @@ pub(super) fn draw(
     row(ui, &mut |ui| {
         words(
             ui,
-            tr(en("The assistant needs the program rubylight-mcp. It comes with Rubylight’s installer, not with Nightjar.")).to_owned(),
+            tr(en("The assistant needs the program rubylight-mcp. It comes with Rubylight’s installer, not with MintRemote.")).to_owned(),
             false,
         );
     });
@@ -141,7 +141,7 @@ fn access(ui: &mut Ui, view: &AssistView, status: &McpBridgeStatus, commands: &m
 /// What the access covers beyond reading measurements and settings, each with its own button.
 fn rights(ui: &mut Ui, grant: &AssistGrant, commands: &mut Vec<Command>) {
     if grant.rights.log {
-        words(ui, tr(en("It may read the log. Names and addresses Nightjar knows are removed, but a filter can miss one.")).to_owned(), false);
+        words(ui, tr(en("It may read the log. Names and addresses MintRemote knows are removed, but a filter can miss one.")).to_owned(), false);
     }
     if grant.rights.suggest {
         words(

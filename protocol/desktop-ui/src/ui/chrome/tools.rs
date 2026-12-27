@@ -233,7 +233,7 @@ impl Launcher {
 
     /// Quit: asks first, and offers sleep and shutdown where the system does.
     pub(super) fn quit_button(&mut self, ui: &mut Ui, rect: Rect) {
-        let said = tr("Close Nightjar");
+        let said = tr("Close MintRemote");
         let face = Face::new(Some(Icon::Power), "", Tone::Bare, Size::CONTROL).said(said);
         let id = Id::unique("top-power");
         let response = button_in(ui, rect, id, face, true).on_hover_text(said);

@@ -139,7 +139,7 @@ pub fn hold(stream: UnixStream, says: &Says, stop: &AtomicBool, held: &AtomicI32
         Ok(writer) => writer,
         Err(e) => {
             device.close();
-            says.say(format_args!("Nightjar went away: {e}"));
+            says.say(format_args!("MintRemote went away: {e}"));
             return EXIT_BROKE;
         }
     };
@@ -406,7 +406,7 @@ pub(super) fn serve(layout: &Layout) -> i32 {
     // SAFETY: both pointers are to locals, and getpeereid only fails on what is no connected
     // socket.
     if unsafe { libc::getpeereid(libc::STDIN_FILENO, &mut uid, &mut gid) } != 0 {
-        eprintln!("{SAYS} launchd starts it, with Nightjar's connection as its stdin");
+        eprintln!("{SAYS} launchd starts it, with MintRemote's connection as its stdin");
         return EXIT_USAGE;
     }
     let Ok(stream) = take_stdin() else { return EXIT_BROKE };

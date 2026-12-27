@@ -53,21 +53,21 @@
     <dimen name="stream_hud_text">13sp</dimen>
 
     <!-- The stats. No fontFeatureSettings here: with any, Android shapes the whole text anew in every pass (StatsPanel.face). -->
-    <style name="TextAppearance.Nightjar.Hud" parent="TextAppearance.Nightjar.Supporting">
+    <style name="TextAppearance.MintRemote.Hud" parent="TextAppearance.MintRemote.Supporting">
         <item name="android:textSize">@dimen/stream_hud_text</item>
         <item name="android:fontFamily">?attr/nightjarFaceStrong</item>
         <item name="fontFamily">?attr/nightjarFaceStrong</item>
     </style>
 
     <!-- A tile's state, or a shortcut's keys, under its name. -->
-    <style name="TextAppearance.Nightjar.TileState" parent="TextAppearance.Nightjar.Supporting">
+    <style name="TextAppearance.MintRemote.TileState" parent="TextAppearance.MintRemote.Supporting">
         <item name="android:textSize">@dimen/control_center_state_size</item>
         <item name="android:lineHeight" tools:targetApi="p">@dimen/control_center_state_line</item>
         <item name="lineHeight">@dimen/control_center_state_line</item>
     </style>
 
     <!-- Connecting's window over the app's own look (AppTheme.wrapped): the whole screen, no animation in front of the stream. -->
-    <style name="ThemeOverlay.Nightjar.ConnectingWindow" parent="">
+    <style name="ThemeOverlay.MintRemote.ConnectingWindow" parent="">
         <item name="android:windowIsFloating">false</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowFullscreen">true</item>

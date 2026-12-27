@@ -69,7 +69,7 @@ impl std::fmt::Debug for HostClientPool {
 impl HostClientPool {
     /// Creates a new pool authenticated with `identity`.
     pub fn new(identity: Arc<ClientIdentity>) -> Self {
-        Self::with_device_name(identity, "Nightjar")
+        Self::with_device_name(identity, "MintRemote")
     }
 
     /// Creates a new pool authenticated with `identity` and advertising `device_name` on pair.

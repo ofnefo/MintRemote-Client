@@ -267,7 +267,7 @@ pub fn others_decoding_hevc444(device: *mut c_void, ten_bit: bool) -> Option<(St
 pub fn hint(renderer: &str, other: &str) -> String {
     if choice() == GraphicsCard::Automatic {
         trf(
-            "{} can’t play this video, so Nightjar will use {} next time it starts",
+            "{} can’t play this video, so MintRemote will use {} next time it starts",
             &[&renderer, &other],
         )
     } else {
@@ -543,7 +543,7 @@ pub fn choose_at_start(choice: GraphicsCard, wants444: bool, dir: &Path) -> bool
     restart
 }
 
-/// A Graphics card setting changed with nothing streaming: sets the preference. True when Nightjar
+/// A Graphics card setting changed with nothing streaming: sets the preference. True when MintRemote
 /// should close and start again ([`restart_requested`]) because the renderer is on the other GPU,
 /// or because a previously forced preference was cleared back to Windows' choice (`Automatic`).
 pub fn choose_now(choice: GraphicsCard, wants444: bool, dir: &Path) -> bool {
@@ -556,13 +556,13 @@ pub fn choose_now(choice: GraphicsCard, wants444: bool, dir: &Path) -> bool {
     restart
 }
 
-/// Whether Nightjar is to start again on another GPU once it has closed, and then whether with
+/// Whether MintRemote is to start again on another GPU once it has closed, and then whether with
 /// this start's command line.
 pub fn restart_requested() -> Option<bool> {
     match RESTART.load(Ordering::Relaxed) { 1 => Some(true), 2 => Some(false), _ => None }
 }
 
-/// Starts Nightjar again with `args` and [`RESTARTED`].
+/// Starts MintRemote again with `args` and [`RESTARTED`].
 pub fn restart(args: &[OsString]) -> Result<(), String> {
     let program = std::env::current_exe().map_err(|e| e.to_string())?;
     crate::amd_decode::for_child(&mut std::process::Command::new(program))

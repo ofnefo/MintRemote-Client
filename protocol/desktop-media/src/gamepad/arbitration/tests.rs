@@ -28,7 +28,7 @@ unsafe fn virtual_pad_with_buttons((vid, pid): (u16, u16), count: u16) -> SDL_Jo
         desc.nbuttons = count;
         desc.button_mask = (1u32 << count) - 1;
         desc.axis_mask = (1u32 << SDL_GAMEPAD_AXIS_COUNT.0) - 1;
-        desc.name = c"Nightjar arbitration pad".as_ptr();
+        desc.name = c"MintRemote arbitration pad".as_ptr();
         let id = SDL_AttachVirtualJoystick(&desc);
         assert!(id.0 != 0, "{}", crate::sdl::error());
         id
@@ -1287,7 +1287,7 @@ fn sc26_suppresses_steam_virtual_gamepad_and_reports_connected_names() {
         assert_eq!(pads.connected_count(), 2);
         let names = pads.connected_names();
         assert!(names.contains(&"Steam Controller (Bluetooth)"));
-        assert!(names.contains(&"Nightjar arbitration pad"));
+        assert!(names.contains(&"MintRemote arbitration pad"));
         #[cfg(target_os = "linux")]
         {
             assert_eq!(pads.launcher_pad_source(xbox), "SDL gamepad");

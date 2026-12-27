@@ -75,7 +75,7 @@ fn it_opens_on_what_shows_now_and_lists_the_games_covers() {
     until(&mut f, |c| c.listing == Listing::Covers);
     for text in [
         "Open World \u{b7} Only on this device",
-        "Nightjar’s tile",
+        "MintRemote’s tile",
         "From this device",
         "SteamGridDB",
         "Open World (2020)",
@@ -112,7 +112,7 @@ fn it_opens_on_what_shows_now_and_lists_the_games_covers() {
 fn a_pick_goes_out_once_and_the_dialog_stays_until_it_shows() {
     let mut f = opened(page(PLAYED_GAME, Some(&found())));
     f.press(Key::ArrowRight);
-    assert!(focus_shows(&f, "Nightjar’s tile"));
+    assert!(focus_shows(&f, "MintRemote’s tile"));
     let mut sent = picks(f.press(Key::Enter));
     let (ask, copies, picked) = sent.remove(0);
     assert_eq!((sent.len(), picked), (0, Picked::OwnTile));
@@ -173,11 +173,11 @@ fn the_picture_chosen_before_comes_first_and_automatic_says_what_it_brings() {
             if (h, app, version.as_str()) == (host, PLAYED_GAME as i32, "1"))
     });
     assert!(asked);
-    assert!(!shows(&f, "Nightjar’s tile"), "not known yet");
+    assert!(!shows(&f, "MintRemote’s tile"), "not known yet");
     let cover = f.hosts.list[0].art[&(PLAYED_GAME as i32)].clone();
     f.hosts.automatic_art = Some((host, PLAYED_GAME as i32, cover));
     f.settle();
-    assert!(shows(&f, "Nightjar’s tile"));
+    assert!(shows(&f, "MintRemote’s tile"));
     assert!(picks(f.press(Key::Enter)).is_empty() && f.no_dialog());
 
     // Nightjar's own tile, chosen: it has the focus, although Automatic is unknown again, and keeps it
@@ -189,11 +189,11 @@ fn the_picture_chosen_before_comes_first_and_automatic_says_what_it_brings() {
     f.hosts.automatic_art = None;
     let mut f = opened(f);
     assert_eq!(choice(&f).listing, Listing::Searching);
-    assert!(focus_shows(&f, "Nightjar’s tile"));
+    assert!(focus_shows(&f, "MintRemote’s tile"));
     assert!(!shows(&f, "Chosen picture"));
     answer.send(()).unwrap();
     until(&mut f, |c| c.listing == Listing::Covers);
-    assert!(focus_shows(&f, "Nightjar’s tile"));
+    assert!(focus_shows(&f, "MintRemote’s tile"));
 }
 
 /// Where Automatic shows Nightjar's own tile, that is no second choice, and an entry that is no game
@@ -205,7 +205,7 @@ fn an_entry_without_a_cover_has_one_tile() {
     Arc::make_mut(&mut f.hosts.list[0].art).insert(1000, Art::Missing);
     let mut f = opened(f);
     until(&mut f, |c| c.listing != Listing::Searching);
-    assert!(shows(&f, "Automatic") && !shows(&f, "Nightjar’s tile"));
+    assert!(shows(&f, "Automatic") && !shows(&f, "MintRemote’s tile"));
     assert!(shows(&f, "Search for a game"));
     assert_eq!(fake.asked(), ["/search/autocomplete/Desktop"]);
 }

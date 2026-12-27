@@ -676,7 +676,7 @@ impl BridgeShared {
                     req.id,
                     McpErrorCode::Unsupported,
                     format!(
-                        "{} is not supported on Nightjar Desktop",
+                        "{} is not supported on MintRemote Desktop",
                         req.op.tool_name()
                     ),
                 ))
@@ -752,21 +752,21 @@ impl BridgeShared {
             AgentControlAction::ApproveSession => (
                 Err(McpIpcError::new(
                     McpErrorCode::Invalid,
-                    "permission denied: approve_session is human-only and cannot be invoked over IPC; approve from the Nightjar UI",
+                    "permission denied: approve_session is human-only and cannot be invoked over IPC; approve from the MintRemote UI",
                 )),
                 HeldRelease::default(),
             ),
             AgentControlAction::DenySession => (
                 Err(McpIpcError::new(
                     McpErrorCode::Invalid,
-                    "permission denied: deny_session is human-only and cannot be invoked over IPC; deny from the Nightjar UI",
+                    "permission denied: deny_session is human-only and cannot be invoked over IPC; deny from the MintRemote UI",
                 )),
                 HeldRelease::default(),
             ),
             AgentControlAction::ResetKillSwitch => (
                 Err(McpIpcError::new(
                     McpErrorCode::Invalid,
-                    "permission denied: reset_kill_switch is human-only and cannot be invoked over IPC; reset from the Nightjar UI",
+                    "permission denied: reset_kill_switch is human-only and cannot be invoked over IPC; reset from the MintRemote UI",
                 )),
                 HeldRelease::default(),
             ),
@@ -912,9 +912,9 @@ impl BridgeShared {
             cancelled: cancelled.clone(),
         };
         let timed_out = if matches!(queued.cmd, BridgeCommand::CaptureFrame(_)) {
-            "Nightjar drew no picture in time. If its window is minimized or hidden, show it and capture again."
+            "MintRemote drew no picture in time. If its window is minimized or hidden, show it and capture again."
         } else {
-            "timed out waiting for Nightjar main thread"
+            "timed out waiting for MintRemote main thread"
         };
         let give_up = |code, message: &str| {
             cancelled.store(true, Ordering::Release);
@@ -937,7 +937,7 @@ impl BridgeShared {
                 Err(mpsc::RecvTimeoutError::Disconnected) => {
                     return give_up(
                         McpErrorCode::NoSession,
-                        "Nightjar main thread dropped the pending request",
+                        "MintRemote main thread dropped the pending request",
                     );
                 }
             }

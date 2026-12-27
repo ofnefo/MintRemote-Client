@@ -127,7 +127,7 @@ impl Launcher {
             && let Some(chosen) = open_game_of(host, this, &self.favourites)
         {
             let note = tr(
-                "Opens this game’s page in Nightjar, from a note or another app. One press on Play then starts it.",
+                "Opens this game’s page in MintRemote, from a note or another app. One press on Play then starts it.",
             );
             rows.push(GameRow {
                 key: "copy-link".into(),

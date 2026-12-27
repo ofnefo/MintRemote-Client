@@ -6,14 +6,14 @@ use std::net::Ipv4Addr;
 use serde::{Deserialize, Serialize};
 
 /// Canonical engine error string for a link that is not a Nightjar invite.
-pub const NOT_AN_INVITE: &str = "This is not a Nightjar invite link";
+pub const NOT_AN_INVITE: &str = "This is not a MintRemote invite link";
 /// Canonical engine error string for an expired invite.
 pub const EXPIRED: &str = "This invite has expired. Ask for a new one.";
 /// Canonical engine error string for an invite refused by the host.
 pub const REFUSED: &str = "The PC did not accept this invite: it was already used, taken back or has expired. Ask for a new one.";
 /// Canonical engine error string when internet play is disabled on the client.
 pub const INTERNET_OFF: &str =
-    "Turn on Play over the internet in Nightjar's settings, then open the invite again.";
+    "Turn on Play over the internet in MintRemote's settings, then open the invite again.";
 /// Canonical error string when an invite names a known PC paired with another certificate.
 pub const KNOWN_PC: &str =
     "This invite is for a PC that is already on your list with another certificate.";

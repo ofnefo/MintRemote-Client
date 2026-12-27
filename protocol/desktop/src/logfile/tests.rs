@@ -661,12 +661,12 @@ fn a_problem_report_holds_both_logs_scrubbed_after_the_header() {
     )
     .unwrap();
     nightjar_core::report::redact::add_secret("Report test PC");
-    let path = write_report(&dir, "Nightjar 9.9.9 / windows x86_64").unwrap();
+    let path = write_report(&dir, "MintRemote 9.9.9 / windows x86_64").unwrap();
     assert_eq!(path, dir.join(REPORT));
     let text = std::fs::read_to_string(&path).unwrap();
     assert!(
         text.starts_with(
-            "Nightjar 9.9.9 / windows x86_64
+            "MintRemote 9.9.9 / windows x86_64
 
 This run's log (nightjar.log):
 now: streaming to "
@@ -688,8 +688,8 @@ before: crashed
 #[test]
 fn a_problem_report_without_logs_is_its_header() {
     let dir = temp("report-empty");
-    let text = std::fs::read_to_string(write_report(&dir, "Nightjar 9.9.9").unwrap()).unwrap();
-    assert_eq!(text, "Nightjar 9.9.9");
+    let text = std::fs::read_to_string(write_report(&dir, "MintRemote 9.9.9").unwrap()).unwrap();
+    assert_eq!(text, "MintRemote 9.9.9");
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -742,13 +742,13 @@ fn a_problem_report_hides_user_folders_and_names_crash_dumps_without_their_conte
     let dir = temp("report-dump");
     std::fs::write(
         dir.join(CURRENT),
-        "dump C:\\Users\\alice\\AppData\\Roaming\\Nightjar\\logs\\nightjar-crash-17.dmp written\n",
+        "dump C:\\Users\\alice\\AppData\\Roaming\\MintRemote\\logs\\nightjar-crash-17.dmp written\n",
     )
     .unwrap();
     std::fs::write(dir.join("nightjar-crash-17.dmp"), vec![b'M'; 3000]).unwrap();
     std::fs::write(dir.join("other.dmp"), b"MDMP").unwrap();
     let text =
-        std::fs::read_to_string(write_report(&dir, "Nightjar 9.9.9 / home /home/alice").unwrap())
+        std::fs::read_to_string(write_report(&dir, "MintRemote 9.9.9 / home /home/alice").unwrap())
             .unwrap();
     assert!(!text.contains("alice"), "{text}");
     assert!(text.contains("C:\\Users\\[user]\\AppData"), "{text}");

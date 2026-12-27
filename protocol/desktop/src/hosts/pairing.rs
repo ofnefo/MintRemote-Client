@@ -317,7 +317,7 @@ impl Hosts {
         self.spawn("approve-device", move || {
             let result = identity
                 .ok_or_else(|| {
-                    en("Nightjar has no client identity yet. Restart Nightjar and try again.")
+                    en("MintRemote has no client identity yet. Restart MintRemote and try again.")
                         .to_owned()
                 })
                 .and_then(|identity| client_for(&identity, &record, &record.address))
@@ -336,7 +336,7 @@ impl Hosts {
     pub fn unpair(&mut self, id: u64) -> Result<(), String> {
         let Some(identity) = self.identity.clone() else {
             return Err(en(
-                "Nightjar has no client identity yet, so it cannot unpair. Restart Nightjar and try again.",
+                "MintRemote has no client identity yet, so it cannot unpair. Restart MintRemote and try again.",
             )
             .into());
         };

@@ -8,7 +8,7 @@
     <dimen name="card_chip_height">24dp</dimen>
     <dimen name="card_chip_height_small">20dp</dimen>
 
-    <style name="TextAppearance.Nightjar.CardChip" parent="TextAppearance.Nightjar.Caption">
+    <style name="TextAppearance.MintRemote.CardChip" parent="TextAppearance.MintRemote.Caption">
         <item name="android:textSize">13sp</item>
         <item name="android:lineHeight" tools:targetApi="p">16sp</item>
         <item name="lineHeight">16sp</item>
@@ -17,20 +17,20 @@
         <item name="android:textColor">@color/card_chip_text</item>
     </style>
 
-    <style name="TextAppearance.Nightjar.CardChip.Compact">
+    <style name="TextAppearance.MintRemote.CardChip.Compact">
         <item name="android:textSize">11.5sp</item>
         <item name="android:lineHeight" tools:targetApi="p">14sp</item>
         <item name="lineHeight">14sp</item>
     </style>
 
-    <style name="TextAppearance.Nightjar.CardChip.Small">
+    <style name="TextAppearance.MintRemote.CardChip.Small">
         <item name="android:textSize">10sp</item>
         <item name="android:lineHeight" tools:targetApi="p">12sp</item>
         <item name="lineHeight">12sp</item>
     </style>
 
     <!-- One chip over a poster: a pill, its text or glyph white. -->
-    <style name="Widget.Nightjar.CardChip" parent="">
+    <style name="Widget.MintRemote.CardChip" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">@dimen/card_chip_height</item>
         <item name="android:minWidth">@dimen/card_chip_height</item>
@@ -38,32 +38,32 @@
         <item name="android:paddingStart">6dp</item>
         <item name="android:paddingEnd">6dp</item>
         <item name="android:background">@drawable/bg_card_chip</item>
-        <item name="android:textAppearance">@style/TextAppearance.Nightjar.CardChip</item>
+        <item name="android:textAppearance">@style/TextAppearance.MintRemote.CardChip</item>
         <item name="android:maxLines">1</item>
         <item name="android:ellipsize">end</item>
         <item name="android:drawablePadding">6dp</item>
         <item name="android:importantForAccessibility">no</item>
     </style>
 
-    <style name="Widget.Nightjar.CardChip.Compact">
+    <style name="Widget.MintRemote.CardChip.Compact">
         <item name="android:paddingStart">4dp</item>
         <item name="android:paddingEnd">5dp</item>
         <item name="android:drawablePadding">2dp</item>
-        <item name="android:textAppearance">@style/TextAppearance.Nightjar.CardChip.Compact</item>
+        <item name="android:textAppearance">@style/TextAppearance.MintRemote.CardChip.Compact</item>
     </style>
 
-    <style name="Widget.Nightjar.CardChip.Small">
+    <style name="Widget.MintRemote.CardChip.Small">
         <item name="android:layout_height">@dimen/card_chip_height_small</item>
         <item name="android:minWidth">@dimen/card_chip_height_small</item>
         <item name="android:paddingStart">3dp</item>
         <item name="android:paddingEnd">4dp</item>
         <item name="android:drawablePadding">2dp</item>
-        <item name="android:textAppearance">@style/TextAppearance.Nightjar.CardChip.Small</item>
+        <item name="android:textAppearance">@style/TextAppearance.MintRemote.CardChip.Small</item>
     </style>
 
     <!-- A filter over the search's covers: the shell bar's words with the store's glyph. No GlassTabs stands behind the row, so
          the chosen one's neutral fill and the focus ring are its own. -->
-    <style name="Widget.Nightjar.FilterChip" parent="Widget.Nightjar.ShellItem">
+    <style name="Widget.MintRemote.FilterChip" parent="Widget.MintRemote.ShellItem">
         <item name="android:background">@drawable/work_segment</item>
         <item name="iconSize">16dp</item>
         <item name="iconPadding">8dp</item>

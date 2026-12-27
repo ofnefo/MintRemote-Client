@@ -65,7 +65,7 @@ fn a_portable_copy_has_no_asset_and_nothing_to_run() {
 /// Sideloaded copies get no update by themselves: they look for one and link to its page.
 #[test]
 fn an_iphone_ipad_or_apple_tv_says_when_there_is_a_new_version() {
-    let exe = Path::new("/var/containers/Bundle/Application/x/Nightjar.app/Nightjar");
+    let exe = Path::new("/var/containers/Bundle/Application/x/MintRemote.app/MintRemote");
     for os in ["ios", "tvos"] {
         let copy = detect_for_os(os, exe, None, None, None);
         assert!(copy.checks(), "{os}");
@@ -89,7 +89,7 @@ fn an_iphone_ipad_or_apple_tv_says_when_there_is_a_new_version() {
 #[test]
 fn a_mac_copy_always_checks_and_is_never_managed() {
     // No bundle is there, so none can be replaced: the link, on every platform this test runs on.
-    let exe = Path::new("/nowhere/Nightjar.app/Contents/MacOS/nightjar");
+    let exe = Path::new("/nowhere/MintRemote.app/Contents/MacOS/nightjar");
     let copy = detect_for_os("macos", exe, None, None, None);
     assert_eq!(copy, CopyKind::Portable);
     assert!(copy.checks(), "macOS .app bundles must check for updates");
@@ -97,7 +97,7 @@ fn a_mac_copy_always_checks_and_is_never_managed() {
         detect_for_os("linux", exe, None, None, None),
         CopyKind::Managed
     );
-    let replaceable = CopyKind::MacApp("/Applications/Nightjar.app".into());
+    let replaceable = CopyKind::MacApp("/Applications/MintRemote.app".into());
     assert!(replaceable.checks());
     let net: Arc<dyn Transport> = Arc::new(crate::update_net::Native::new("test".into()));
     let steps = Steps::for_copy(&replaceable, net);
@@ -121,7 +121,7 @@ fn a_mac_copy_always_checks_and_is_never_managed() {
 #[test]
 fn an_appimage_is_its_runtimes_word_and_where_this_program_runs() {
     let dir = folder("appimage");
-    let image = dir.join("Nightjar.AppImage");
+    let image = dir.join("MintRemote.AppImage");
     let appdir = dir.join("mount");
     std::fs::create_dir_all(&appdir).unwrap();
     std::fs::write(&image, b"").unwrap();
@@ -296,7 +296,7 @@ fn the_setup_keeps_what_the_update_relies_on() {
     );
     assert!(
         iss.contains("procedure DeinitializeSetup") && iss.contains("'/RELAUNCH'"),
-        "Nightjar comes back"
+        "MintRemote comes back"
     );
     assert!(
         iss.contains(&format!("AppMutex={STREAM_MUTEX}\n")),
@@ -304,7 +304,7 @@ fn the_setup_keeps_what_the_update_relies_on() {
     );
     assert!(
         iss.contains(
-            "RegDeleteValue(HKCU, 'Software\\Microsoft\\Windows\\CurrentVersion\\Run', 'Nightjar')"
+            "RegDeleteValue(HKCU, 'Software\\Microsoft\\Windows\\CurrentVersion\\Run', 'MintRemote')"
         ),
         "the uninstaller takes the sign-in start along"
     );
@@ -340,13 +340,13 @@ fn the_setup_keeps_what_the_update_relies_on() {
     );
     assert!(iss.contains("if CurStep = ssInstall then begin\n    WasUpgrade := IsUpgradeOfThisFolder();\n    if WasUpgrade then\n      BackUpDlls();"), "the libraries [Files] replaces are kept first");
     assert!(
-        iss.contains(r#"Subkey: "Software\Nightjar"; ValueType: string; ValueName: "InstalledBy"; ValueData: "{param:INSTALLEDBY}"; Flags: uninsdeletevalue uninsdeletekeyifempty; Check: HasInstalledBy"#),
+        iss.contains(r#"Subkey: "Software\MintRemote"; ValueType: string; ValueName: "InstalledBy"; ValueData: "{param:INSTALLEDBY}"; Flags: uninsdeletevalue uninsdeletekeyifempty; Check: HasInstalledBy"#),
         "a package manager's name is kept by later updates and goes with the uninstall"
     );
     let closing = iss.split("procedure DeinitializeSetup").nth(1).unwrap();
     assert!(
         closing.find("RestoreDlls()").unwrap() < closing.find("nightjar.exe").unwrap(),
-        "an aborted install gets them back before Nightjar starts"
+        "an aborted install gets them back before MintRemote starts"
     );
     assert!(
         iss.contains("if not InstallFinished and FindFirst(DllBackup"),
@@ -397,7 +397,7 @@ fn the_installer_smoke_runs_what_update_now_runs() {
 #[cfg(windows)]
 #[test]
 fn a_mark_is_seen_from_outside_until_it_goes() {
-    let name = format!("Local\\NightjarTest-{}", std::process::id());
+    let name = format!("Local\\MintRemoteTest-{}", std::process::id());
     assert!(!mutex_exists(&name));
     let (first, second) = (Mark::new(&name).unwrap(), Mark::new(&name).unwrap());
     assert!(mutex_exists(&name));
@@ -583,7 +583,7 @@ fn the_setup_waits_in_the_users_own_folder() {
     let (config, local) = (PathBuf::from("config"), PathBuf::from("local"));
     assert_eq!(
         update_dir(None, Some(local.clone())),
-        Some(local.join("Nightjar").join("update"))
+        Some(local.join("MintRemote").join("update"))
     );
     assert_eq!(
         update_dir(Some(config.clone()), Some(local)),
@@ -593,7 +593,7 @@ fn the_setup_waits_in_the_users_own_folder() {
     assert_eq!(update_dir(None, None), None);
     let iss = include_str!("../../packaging/windows/nightjar.iss");
     assert!(
-        iss.contains(r#"Name: "{localappdata}\Nightjar\update""#),
+        iss.contains(r#"Name: "{localappdata}\MintRemote\update""#),
         "and it goes with the uninstall"
     );
 }
@@ -632,7 +632,7 @@ fn a_setup_that_cannot_start_keeps_nightjar_open() {
 #[test]
 fn the_replacement_is_whole_and_runnable_or_not_at_all() {
     let dir = folder("replace");
-    let target = dir.join("Nightjar.AppImage");
+    let target = dir.join("MintRemote.AppImage");
     std::fs::write(&target, b"old").unwrap();
     // POSIX (Linux and macOS): set non-default executable mode bits to verify preservation.
     #[cfg(unix)]
@@ -690,7 +690,7 @@ fn an_old_folder_of_ours_goes_with_what_is_in_it() {
     for name in [
         ".nightjar-update-7-0",
         ".nightjar-update-8-0",
-        "Nightjar.app",
+        "MintRemote.app",
     ] {
         std::fs::create_dir_all(dir.join(name).join("old").join("Contents")).unwrap();
         std::fs::write(
@@ -703,7 +703,7 @@ fn an_old_folder_of_ours_goes_with_what_is_in_it() {
         .unwrap();
     }
     let long_ago = std::time::SystemTime::now() - Duration::from_secs(7200);
-    for name in [".nightjar-update-7-0", "Nightjar.app"] {
+    for name in [".nightjar-update-7-0", "MintRemote.app"] {
         File::open(dir.join(name))
             .unwrap()
             .set_modified(long_ago)
@@ -712,7 +712,7 @@ fn an_old_folder_of_ours_goes_with_what_is_in_it() {
     remove_stale(&dir, false);
     assert_eq!(
         left_in(&dir),
-        [".nightjar-update-8-0", "Nightjar.app"],
+        [".nightjar-update-8-0", "MintRemote.app"],
         "a young one may be an update that is running, and the app is never ours to remove"
     );
 }
@@ -746,7 +746,7 @@ fn old_files(name: &str) -> PathBuf {
     assert_eq!(
         std::fs::read_dir(&dir).unwrap().count(),
         4,
-        "young ones may be another Nightjar's"
+        "young ones may be another MintRemote's"
     );
     let long_ago = std::time::SystemTime::now() - Duration::from_secs(7200);
     for entry in std::fs::read_dir(&dir).unwrap().flatten() {

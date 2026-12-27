@@ -64,7 +64,7 @@ pub fn find_host<'a>(
     };
     if !found.paired {
         return Err(format!(
-            "the PC {wanted} is not paired; pair it in Nightjar first"
+            "the PC {wanted} is not paired; pair it in MintRemote first"
         ));
     }
     Ok(found.id)
@@ -341,7 +341,7 @@ impl CliLaunch {
         }
         if !host.paired {
             return Step::Fail(format!(
-                "the PC {} is not paired; pair it in Nightjar first",
+                "the PC {} is not paired; pair it in MintRemote first",
                 self.launch.host
             ));
         }

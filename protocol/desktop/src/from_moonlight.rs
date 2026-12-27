@@ -342,7 +342,7 @@ fn notice_of(key: KeyUse, added: usize) -> Notice {
         KeyUse::KeptOwn => Notice::Toast(tr("Moonlight’s PCs were added. Pair each of them once.")),
         KeyUse::Unusable => Notice::Message(
             tr("Moonlight’s PCs were added"),
-            tr("Nightjar can’t use Moonlight’s pairing key, so pair each PC once.").to_owned(),
+            tr("MintRemote can’t use Moonlight’s pairing key, so pair each PC once.").to_owned(),
         ),
     }
 }
@@ -505,7 +505,7 @@ impl App {
         if self.hosts.identity().is_none() {
             return Notice::Message(
                 tr(NOT_READ),
-                tr("Nightjar has no client identity yet. Restart Nightjar and try again.")
+                tr("MintRemote has no client identity yet. Restart MintRemote and try again.")
                     .to_owned(),
             );
         };

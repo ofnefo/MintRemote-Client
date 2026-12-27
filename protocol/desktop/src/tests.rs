@@ -781,7 +781,7 @@ fn the_color_probe_runs_once_per_decoder() {
 
 #[test]
 fn pyrowave_fallback_stays_visible_with_connection_warnings_hidden() {
-    let fallback = "This PC doesn’t offer PyroWave, so Nightjar uses HEVC Main10.";
+    let fallback = "This PC doesn’t offer PyroWave, so MintRemote uses HEVC Main10.";
     let toast = |hide, hdr| {
         stream_start_toast(
             hide,
@@ -1566,7 +1566,7 @@ fn a_remade_renderer_keeps_its_kind_and_colorspace_until_the_wait_is_over() {
     );
     assert!(
         sdl::remake_keeps(None, false, "direct3d11", true),
-        "and none at all ends Nightjar"
+        "and none at all ends MintRemote"
     );
 }
 
@@ -1903,10 +1903,10 @@ fn macos_relaunch_detects_app_bundle_and_bounds_wait() {
     use std::path::Path;
     assert_eq!(
         startup::app_bundle_for(Path::new(
-            "/Applications/Nightjar.app/Contents/MacOS/nightjar"
+            "/Applications/MintRemote.app/Contents/MacOS/nightjar"
         ))
         .as_deref(),
-        Some(Path::new("/Applications/Nightjar.app")),
+        Some(Path::new("/Applications/MintRemote.app")),
     );
     assert_eq!(
         startup::app_bundle_for(Path::new(

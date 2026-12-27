@@ -102,7 +102,7 @@ fn add_pc_reads_invites_and_refuses_a_broken_one_as_an_invite() {
     );
     // Pasting the full two-line message from "Copy invite" (or single-line flattened paste) works.
     let copy_message = format!(
-        "Join my game with Nightjar: open this link in Nightjar, or copy it and paste it under Add PC.\n{}",
+        "Join my game with MintRemote: open this link in MintRemote, or copy it and paste it under Add PC.\n{}",
         invite.to_uri()
     );
     assert_eq!(
@@ -110,7 +110,7 @@ fn add_pc_reads_invites_and_refuses_a_broken_one_as_an_invite() {
         Ok(Entry::Invite(Box::new(invite.clone())))
     );
     let flattened = format!(
-        "Join my game with Nightjar: open this link in Nightjar, or copy it and paste it under Add PC.{}",
+        "Join my game with MintRemote: open this link in MintRemote, or copy it and paste it under Add PC.{}",
         invite.to_uri()
     );
     assert_eq!(
@@ -1070,7 +1070,7 @@ fn a_paired_pc_at_a_new_address_keeps_its_pairing() {
             .contains(&"192.0.2.1".to_owned()),
         "the old one is kept among its others"
     );
-    assert!(host.paired(), "Nightjar does not ask for a PIN");
+    assert!(host.paired(), "MintRemote does not ask for a PIN");
 
     // The poll over pinned HTTPS at the new address confirms it.
     info_lands(&mut hosts, id, native_info());

@@ -5773,7 +5773,7 @@ fn a_refused_picture_requests_a_keyframe_at_most_once_a_second_and_only_for_a_vi
     assert!(requests[1] - requests[0] >= Duration::from_millis(900));
 }
 
-/// nightjar #443: Nightjar gave up for good after an answer it couldn't use.
+/// nightjar #443: MintRemote gave up for good after an answer it couldn't use.
 #[test]
 fn an_answer_of_no_use_is_asked_for_again_with_a_new_number() {
     let (server, ticket, record, client_id) = loopback_pc();

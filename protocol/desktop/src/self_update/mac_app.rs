@@ -44,7 +44,7 @@ use super::{Asset, Failure};
 const BUNDLE_ID: &str = "io.github.ramazankara.nightjar.macos";
 /// The bundle in the disk image (package-macos-universal.py).
 #[cfg(any(target_os = "macos", test))]
-const IMAGE_APP: &str = "Nightjar.app";
+const IMAGE_APP: &str = "MintRemote.app";
 /// How long `open` gets to say that the new version does not start. It ends as soon as macOS has
 /// started the app; after this long it is taken to be on its way.
 #[cfg(target_os = "macos")]
@@ -225,7 +225,7 @@ fn stage(
         return Err("cancelled".into());
     }
     let version = asset_version(asset_name)
-        .ok_or_else(|| format!("{asset_name} is not Nightjar's disk image"))?;
+        .ok_or_else(|| format!("{asset_name} is not MintRemote's disk image"))?;
     let work = work_dir(part, bundle).ok_or("no folder beside the app")?;
     create_private_dir(&work).map_err(|e| format!("{}: {e}", work.display()))?;
     *work_created = true;
@@ -462,7 +462,7 @@ fn check(new: &Path, version: &str, cancel: Option<&AtomicBool>) -> Result<(), S
     );
     if id != BUNDLE_ID || found != version {
         return Err(format!(
-            "the disk image holds {id} {found}, not Nightjar {version}"
+            "the disk image holds {id} {found}, not MintRemote {version}"
         ));
     }
     run(

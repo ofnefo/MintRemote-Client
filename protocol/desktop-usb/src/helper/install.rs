@@ -19,7 +19,7 @@ use std::time::{Duration, Instant};
 use super::{ids_text, parse_ids, APPROVED, INSTALLED, LABEL, NOT_LOADED, PLIST, SOCKET};
 
 /// What the approved list starts with, for whoever opens it.
-const APPROVED_HEAD: &str = "# The USB devices Nightjar's helper takes from macOS without asking, by user id and\n# vendor:product. An administrator approved each; Nightjar's stream controls remove them all.\n";
+const APPROVED_HEAD: &str = "# The USB devices MintRemote's helper takes from macOS without asking, by user id and\n# vendor:product. An administrator approved each; MintRemote's stream controls remove them all.\n";
 /// How often launchd is asked again to take the helper, and how long apart: it refuses while
 /// the job it had is still on its way out.
 const LOAD_TRIES: u32 = 40;

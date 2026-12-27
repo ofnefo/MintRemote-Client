@@ -47,7 +47,7 @@ impl Gfx {
             (sdl.gl_set_attribute)(sdl::GL_BLUE_SIZE, 8);
             (sdl.gl_set_attribute)(sdl::GL_ALPHA_SIZE, 8);
             (sdl.gl_set_attribute)(sdl::GL_DOUBLEBUFFER, 1);
-            let title = CString::new("Nightjar").unwrap_or_default();
+            let title = CString::new("MintRemote").unwrap_or_default();
             let window = (sdl.create_window)(
                 title.as_ptr(),
                 0,

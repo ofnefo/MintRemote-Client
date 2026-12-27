@@ -392,7 +392,7 @@ fn the_next_start_unshares_what_a_crash_left_and_nothing_else() {
     );
     assert!(
         find(&state, pending).unwrap().shared(),
-        "a share Nightjar can't prove is its own stays"
+        "a share MintRemote can't prove is its own stays"
     );
     assert_eq!(recover(&fake, &journal).unwrap(), 0, "nothing left");
 

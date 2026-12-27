@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- The title of a sheet that hangs under its button. A TV's is a size up, for the distance. -->
-    <style name="TextAppearance.Nightjar.StreamMenuTitle" parent="TextAppearance.Nightjar.Title">
+    <style name="TextAppearance.MintRemote.StreamMenuTitle" parent="TextAppearance.MintRemote.Title">
         <item name="android:textSize">@dimen/stream_menu_title</item>
         <item name="android:lineHeight" tools:targetApi="p">@dimen/stream_menu_title_line</item>
         <item name="lineHeight">@dimen/stream_menu_title_line</item>

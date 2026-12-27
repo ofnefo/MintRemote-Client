@@ -392,11 +392,11 @@ pub fn show_guests(
                 menu_style::note(
                     ui,
                     tr(
-                        "Send this invite to one person. It pairs their Nightjar as a guest once, and works for a day.",
+                        "Send this invite to one person. It pairs their MintRemote as a guest once, and works for a day.",
                     ),
                 );
                 let message = trf(
-                    "Join my game with Nightjar: open this link in Nightjar, or copy it and paste it under Add PC.\n{}",
+                    "Join my game with MintRemote: open this link in MintRemote, or copy it and paste it under Add PC.\n{}",
                     &[&made.link],
                 );
                 menu_style::buttons(ui, |ui| {
@@ -550,7 +550,7 @@ pub fn usb_leftover_notice(ui: &mut egui::Ui, left: usize, giving_back: bool) ->
     crate::ui::control_center_cards::notice_row(
         ui,
         &trf(
-            "Still shared through usbipd-win since Nightjar closed: {}",
+            "Still shared through usbipd-win since MintRemote closed: {}",
             &[&left],
         ),
     );
@@ -614,7 +614,7 @@ pub fn usb_show(ui: &mut egui::Ui, view: &UsbPanelView) -> Vec<UsbUiAction> {
     } else if view.helper_installed {
         menu_style::buttons(ui, |ui| {
             if menu_style::button(ui, tr("Remove the USB helper"))
-                .on_hover_text(tr("Nightjar’s USB helper takes the devices you allowed from macOS without asking for your password. Removing it forgets them, and takes your password."))
+                .on_hover_text(tr("MintRemote’s USB helper takes the devices you allowed from macOS without asking for your password. Removing it forgets them, and takes your password."))
                 .clicked()
             {
                 actions.push(UsbUiAction::RemoveHelper);

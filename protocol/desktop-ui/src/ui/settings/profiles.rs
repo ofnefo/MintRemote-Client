@@ -261,7 +261,7 @@ impl Launcher {
                 let display = if screen.name.chars().all(|c| c.is_ascii_digit()) {
                     trf("Display: {}", &[&screen.name])
                 } else {
-                    trf("Nightjar is on {}.", &[&screen.name])
+                    trf("MintRemote is on {}.", &[&screen.name])
                 };
                 profile_section(ui, en("This screen"), &display);
                 let kept = self.profiles.for_screen();

@@ -578,7 +578,7 @@ impl PinLock {
             pad.locked_until = None;
         }
         let (title, subtitle) = match &pad.purpose {
-            Purpose::App => (tr("Nightjar is locked").to_owned(), None),
+            Purpose::App => (tr("MintRemote is locked").to_owned(), None),
             Purpose::Stream { pc, .. } if !pc.is_empty() => (pc.clone(), Some(tr("PIN"))),
             Purpose::Stream { .. } | Purpose::Verify(_) => (tr("Enter your PIN").to_owned(), None),
             Purpose::Choose => (tr("Choose a PIN").to_owned(), Some(tr("Use 4 to 8 digits"))),
@@ -815,7 +815,7 @@ impl PinLock {
         let said = if can_cancel {
             tr("Cancel")
         } else {
-            tr("Close Nightjar")
+            tr("Close MintRemote")
         };
         if round_button(ui, close, Icon::Close, said).clicked() {
             if can_cancel {
@@ -874,7 +874,7 @@ impl PinLock {
                 if view.has_pin {
                     self.lock_rows(ui, &view, pcs);
                     ui.add_space(space::M);
-                    ui.label(RichText::new(tr("If you forget the PIN, the only way to reset it is to delete pin_lock.json in Nightjar’s settings folder, next to settings.json.")).font(regular(text::CAPTION)).color(ON_SURFACE_VARIANT));
+                    ui.label(RichText::new(tr("If you forget the PIN, the only way to reset it is to delete pin_lock.json in MintRemote’s settings folder, next to settings.json.")).font(regular(text::CAPTION)).color(ON_SURFACE_VARIANT));
                 }
             });
         });
@@ -1032,7 +1032,7 @@ fn problem_text(problem: &Problem, path: &Path) -> String {
             &[&path],
         ),
         Problem::Unreadable(why) => trf(
-            "The PIN lock file cannot be read right now ({}): {}. Nightjar tries again; delete this file to remove the PIN lock.",
+            "The PIN lock file cannot be read right now ({}): {}. MintRemote tries again; delete this file to remove the PIN lock.",
             &[why, &path],
         ),
     }
@@ -1041,7 +1041,7 @@ fn problem_text(problem: &Problem, path: &Path) -> String {
 fn mode_label(mode: Mode) -> &'static str {
     match mode {
         Mode::Off => en("Off"),
-        Mode::App => en("Opening Nightjar"),
+        Mode::App => en("Opening MintRemote"),
         Mode::Streams => en("Starting any stream"),
         Mode::Selected => en("Starting a stream on selected PCs"),
     }
@@ -1049,7 +1049,7 @@ fn mode_label(mode: Mode) -> &'static str {
 
 fn grace_label(minutes: u32) -> String {
     match minutes {
-        0 => tr("Every time Nightjar is left").to_owned(),
+        0 => tr("Every time MintRemote is left").to_owned(),
         60 => tr("1 hour").to_owned(),
         m => trf("{} minutes", &[&m]),
     }

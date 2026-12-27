@@ -280,7 +280,7 @@ fn page_client(
     match identity {
         Some(identity) => HostClientPage::new(identity, &host.record, host.connect_address()),
         None => Err(
-            tr("Nightjar has no client identity yet. Restart Nightjar and try again.").to_owned(),
+            tr("MintRemote has no client identity yet. Restart MintRemote and try again.").to_owned(),
         ),
     }
 }
@@ -348,7 +348,7 @@ fn clips_folder(ios: bool, user: Option<PathBuf>, downloads: Option<PathBuf>) ->
     if ios {
         return downloads.map(|folder| folder.join("Clips"));
     }
-    user.or(downloads).map(|base| base.join("Nightjar Clips"))
+    user.or(downloads).map(|base| base.join("MintRemote Clips"))
 }
 
 /// Command::DvrClips: opens the Host Details Clips browser for `host`, reporting why if it cannot.
@@ -800,11 +800,11 @@ mod tests {
         );
         assert_eq!(
             clips_folder(false, folder("Videos"), folder("Downloads")),
-            Some(PathBuf::from("Videos").join("Nightjar Clips"))
+            Some(PathBuf::from("Videos").join("MintRemote Clips"))
         );
         assert_eq!(
             clips_folder(false, None, folder("Downloads")),
-            Some(PathBuf::from("Downloads").join("Nightjar Clips"))
+            Some(PathBuf::from("Downloads").join("MintRemote Clips"))
         );
         assert_eq!(clips_folder(false, None, None), None);
     }
@@ -896,7 +896,7 @@ mod tests {
         };
         assert_eq!(
             r.error.as_deref(),
-            Some("Nightjar has no client identity yet. Restart Nightjar and try again.")
+            Some("MintRemote has no client identity yet. Restart MintRemote and try again.")
         );
 
         let identity = Arc::new(ClientIdentity::generate().expect("an identity"));

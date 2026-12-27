@@ -251,7 +251,7 @@ mod tests {
         for kind in [SDL_EVENT_RENDER_DEVICE_RESET, SDL_EVENT_RENDER_DEVICE_LOST] {
             let reason = ended_reason(kind).expect("ends the stream");
             assert!(
-                !reason.contains("Restart Nightjar"),
+                !reason.contains("Restart MintRemote"),
                 "recovery remakes the renderer without restarting: {reason}"
             );
         }

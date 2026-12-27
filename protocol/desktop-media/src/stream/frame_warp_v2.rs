@@ -159,7 +159,7 @@ impl Refusal {
             Self::NotOffered => Some(super::frame_warp::status_line(say, None)),
             Self::UpdateHost => Some(
                 say.word(en(
-                    "needs the current version of Nightjar and of the PC’s streaming app",
+                    "needs the current version of MintRemote and of the PC’s streaming app",
                 ))
                 .to_owned(),
             ),

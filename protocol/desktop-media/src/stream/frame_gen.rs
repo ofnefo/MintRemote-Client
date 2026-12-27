@@ -68,11 +68,11 @@ impl Off {
 fn instead(method: Method) -> &'static str {
     if method == Method::Chip {
         en(
-            "Frame generation uses Nightjar’s own search: the graphics chip’s own does not work here or takes too long",
+            "Frame generation uses MintRemote’s own search: the graphics chip’s own does not work here or takes too long",
         )
     } else {
         en(
-            "Frame generation uses the graphics chip’s own search: Nightjar’s own does not work here or takes too long",
+            "Frame generation uses the graphics chip’s own search: MintRemote’s own does not work here or takes too long",
         )
     }
 }
@@ -80,7 +80,7 @@ fn instead(method: Method) -> &'static str {
 /// The search in use and the size it searches at.
 fn searching(say: Wording, trial: Trial) -> String {
     let search = match trial.search {
-        Search::Shader => say.word(en("Nightjar’s own")),
+        Search::Shader => say.word(en("MintRemote’s own")),
         chip => chip.name(),
     };
     format!("{search}, {}x{}", trial.size.0, trial.size.1)

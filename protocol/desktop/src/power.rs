@@ -222,7 +222,7 @@ fn offers() -> Vec<Offer> {
 #[cfg(target_os = "macos")]
 fn perform(offer: Offer) -> Result<(), String> {
     if offer.action != PowerAction::Sleep {
-        return Err(crate::strings::tr("This Mac only offers sleep from Nightjar.").into());
+        return Err(crate::strings::tr("This Mac only offers sleep from MintRemote.").into());
     }
     let output = std::process::Command::new("/usr/bin/pmset")
         .arg("sleepnow")
@@ -338,7 +338,7 @@ mod tests {
         }
         assert!(
             !manifest.contains("--socket=system-bus"),
-            "only the names Nightjar calls"
+            "only the names MintRemote calls"
         );
     }
 

@@ -182,7 +182,7 @@ pub fn description_refused(
     }
 }
 
-/// color-management-v1's enum values Nightjar uses.
+/// color-management-v1's enum values MintRemote uses.
 pub mod cm {
     pub const INTENT_PERCEPTUAL: u32 = 0;
     pub const FEATURE_PARAMETRIC: u32 = 1;
@@ -337,7 +337,7 @@ impl DescriptionInfo {
     }
 }
 
-/// The luminances of Nightjar's PQ description: set_luminances' minimum (× 10 000), maximum
+/// The luminances of MintRemote's PQ description: set_luminances' minimum (× 10 000), maximum
 /// (ignored for PQ, which takes minimum + 10 000) and reference white, and MaxCLL, which the
 /// compositor takes for the content's peak (0: not sent).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -348,7 +348,7 @@ pub struct PqParams {
     pub max_cll: u32,
 }
 
-/// How Nightjar describes its BT.2020 surface, and so what its present writes ([`HdrLabel::encoding`]).
+/// How MintRemote describes its BT.2020 surface, and so what its present writes ([`HdrLabel::encoding`]).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum HdrLabel {
     /// The compositor's preferred description itself, where that is its gamma 2.2 blending space
@@ -478,7 +478,7 @@ pub fn hdr_label(
     }))
 }
 
-/// The log's words for Nightjar's description.
+/// The log's words for MintRemote's description.
 pub fn describe_label(label: HdrLabel, preferred: &DescriptionInfo) -> String {
     match label {
         HdrLabel::Preferred => format!(
@@ -507,7 +507,7 @@ pub fn describe_label(label: HdrLabel, preferred: &DescriptionInfo) -> String {
 /// Who describes the PQ renderer's surface, for the end-of-stream line.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Label {
-    /// Nightjar, on a pass-through swapchain ([`describe_label`]): drawn in the compositor's
+    /// MintRemote, on a pass-through swapchain ([`describe_label`]): drawn in the compositor's
     /// blending space or not, and the reference white it declares (nits).
     Ours {
         text: String,
@@ -537,11 +537,11 @@ pub const PQ_DEFAULT_REFERENCE_NITS: f32 = 203.0;
 /// renderer draws SDR white at the window's level (`renderer_white`, in 80-nit units), the
 /// compositor's reference white. The surface's description declares a reference white
 /// (`described_reference`, nits): the driver's (Mesa's) is the protocol's default of 203 nits, as
-/// is Nightjar's when the brightness follows the desktop, and the compositor maps it to its own,
+/// is MintRemote's when the brightness follows the desktop, and the compositor maps it to its own,
 /// so what the launcher drew comes out scaled by reference/203, right only at 203 nits. The
 /// launcher (`launcher`: no stream on screen, or an HDR stream whose output stopped showing HDR,
 /// drawn in SDR) therefore draws its white at the described reference, which the compositor shows
-/// as its own; where Nightjar's description declares the output's own reference that is 1.0. Any
+/// as its own; where MintRemote's description declares the output's own reference that is 1.0. Any
 /// other stream keeps 1.0 and looks as its description says.
 /// Gamescope sets its levels itself. 1.0 for an unknown white, at most a factor of 10 either way.
 pub fn launcher_color_scale(
@@ -869,7 +869,7 @@ impl Report<'_> {
                 blending,
                 reference,
                 ..
-            }) => (!blending, Some(("Nightjar's", *reference))),
+            }) => (!blending, Some(("MintRemote's", *reference))),
             None => (false, None),
         };
         if let Ok(preferred) = &self.seen.preferred {

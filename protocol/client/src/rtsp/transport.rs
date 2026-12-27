@@ -527,7 +527,7 @@ mod tests {
             )
             .unwrap();
             let (theirs, _) = listener.accept().unwrap();
-            for (side, stream) in [("Nightjar", ours), ("the PC", theirs)] {
+            for (side, stream) in [("MintRemote", ours), ("the PC", theirs)] {
                 let size = Socket::from(stream).tcp_mss().unwrap();
                 assert!(size <= most, "{side} sends {size} bytes at once ({listen})");
             }

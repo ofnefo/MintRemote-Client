@@ -1,19 +1,8 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- Generated from site/assets/nightjar.svg by scripts/make_icons.py. -->
-    <group android:scaleX="0.7955" android:scaleY="0.7955" android:translateX="30.9306" android:translateY="29.3397">
-        <path android:fillColor="#FFFFFF" android:fillAlpha="0.62" android:pathData="M1 3 39 24 48 16 54 18 63 25 52 24 46 41 36 45 4 61 24 39Z" />
-        <path android:fillColor="#FFFFFF" android:fillAlpha="0.71" android:pathData="M1 3 39 24 25 23Z" />
-        <path android:fillColor="#FFFFFF" android:fillAlpha="0.41" android:pathData="M1 3 25 23 24 39Z" />
-        <path android:fillColor="#FFFFFF" android:fillAlpha="0.12" android:pathData="M25 23 46 41 24 39Z" />
-        <path android:fillColor="#FFFFFF" android:fillAlpha="0.62" android:pathData="M25 23 39 24 46 41Z" />
-        <path android:fillColor="#FFFFFF" android:fillAlpha="0.06" android:pathData="M24 39 46 41 36 45Z" />
-        <path android:fillColor="#FFFFFF" android:fillAlpha="0.52" android:pathData="M24 39 36 45 4 61 25 45Z" />
-        <path android:fillColor="#FFFFFF" android:fillAlpha="0.12" android:pathData="M4 61 24 39 25 45Z" />
-        <path android:fillColor="#FFFFFF" android:fillAlpha="0.57" android:pathData="M39 24 48 16 52 24Z" />
-        <path android:fillColor="#FFFFFF" android:fillAlpha="1" android:pathData="M48 16 54 18 52 24Z" />
-        <path android:fillColor="#FFFFFF" android:fillAlpha="0.28" android:pathData="M52 24 54 18 63 25Z" />
-        <path android:fillColor="#FFFFFF" android:fillAlpha="0.29" android:pathData="M39 24 52 24 46 30Z" />
-    </group>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="8"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:fillColor="#00000000" android:pathData="M32,74 L32,39 L54,59 L76,39 L76,74" />
+    <path android:fillColor="#FFFFFF" android:pathData="M79,25 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
 </vector>

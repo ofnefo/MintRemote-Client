@@ -82,7 +82,7 @@ fn the_language_setting_follows_the_system_only_on_auto() {
     assert_eq!(
         resolve(Language::System, &system),
         Lang::De,
-        "the first language Nightjar has"
+        "the first language MintRemote has"
     );
     assert_eq!(
         resolve(Language::System, &["nl".to_owned()]),
@@ -480,7 +480,7 @@ const SAME_IN_ENGLISH: &[&str] = &[
     "Radeon Super Resolution",
     "Rubylight {}",
     "NVIDIA GameStream",
-    "Nightjar {}",
+    "MintRemote {}",
     "{} %",
     "Ctrl",
     "Num Lock",
@@ -892,7 +892,7 @@ const STREAM_CALLS: [(&str, usize); 1] = [("show_toast(", 0)];
 
 /// Literals that are the same in every language: names, key chords, codec names.
 const SAME_EVERYWHERE: [&str; 10] = [
-    "Nightjar",
+    "MintRemote",
     "Steam Deck",
     "CTRL + ALT + DELETE",
     "H.264",
@@ -1027,7 +1027,7 @@ const TV_IN_ENGLISH: [&str; 13] = [
     "Frame size",
     "Measured delay",
     "Frames lost",
-    "LG TV (Nightjar)",
+    "LG TV (MintRemote)",
     "NDL stayed in {other:?} after requesting PCM fallback",
     "SDL is shutting down",
     "SDL2 lacks {}: {e}",

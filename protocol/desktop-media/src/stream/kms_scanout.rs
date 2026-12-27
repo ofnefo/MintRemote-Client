@@ -59,7 +59,7 @@ pub struct Wishes {
 /// takes it). Err says why not, for the log.
 pub fn possible(video_planes: bool, renderer_name: &str) -> Result<(), String> {
     if !crate::kms::active() {
-        return Err("Nightjar is not drawing straight to the display".into());
+        return Err("MintRemote is not drawing straight to the display".into());
     }
     if !video_planes {
         return Err("the Video planes setting is off".into());

@@ -478,7 +478,7 @@ pub mod native {
                 })
             }
             None => Err(format!(
-                "it answers in a format Nightjar does not read ({}, {width}x{height}, {row_bytes} bytes a row)",
+                "it answers in a format MintRemote does not read ({}, {width}x{height}, {row_bytes} bytes a row)",
                 super::format_name(format)
             )),
         });

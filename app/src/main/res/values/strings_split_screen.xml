@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Split screen: two games from two PCs on one screen (docs/split-screen.md). Worded as desktop Nightjar's. -->
+<!-- Split screen: two games from two PCs on one screen (docs/split-screen.md). Worded as desktop MintRemote's. -->
 <resources>
     <string name="split_screen">Split screen</string>
     <string name="split_screen_summary">Two games from two PCs on one screen. Each side streams half of the resolution chosen here and a share of the bitrate.</string>

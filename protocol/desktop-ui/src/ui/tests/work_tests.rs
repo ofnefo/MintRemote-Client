@@ -467,11 +467,11 @@ fn work_summarizes_the_live_ticket_and_hides_connection_details_until_requested(
     work.local_role = WorkRole::Viewer;
     let detail = "Work TLS 1.3 connection failed";
     work.status_notice = Some(format!(
-        "Nightjar couldn’t connect securely to Work.\n\n{detail}"
+        "MintRemote couldn’t connect securely to Work.\n\n{detail}"
     ));
     let generation = work.generation;
     let mut f = work_frames(Some(work));
-    assert!(says(&f, "Nightjar couldn’t connect securely to Work."));
+    assert!(says(&f, "MintRemote couldn’t connect securely to Work."));
     assert!(!says(&f, detail));
     assert!(shows(&f, "Your device") && shows(&f, "View") && !shows(&f, "Full access"));
     let id = Id::unique(("work-error-details", f.hosts.list[0].id, generation, detail));

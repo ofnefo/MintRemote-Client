@@ -470,8 +470,8 @@ fn a_pcs_reason_for_refusing_a_pairing_is_cleaned_bounded_and_weighed() {
         assert_eq!(failed(nothing), None, "{nothing:?}");
     }
     // One line, no way out of the quote, no control or direction characters, and an end.
-    let odd = failed("Not\r\n\n now.” Nightjar: \u{202E}send\u{0007} money").unwrap();
-    assert_eq!(odd.text, "Not now.' Nightjar: send money");
+    let odd = failed("Not\r\n\n now.” MintRemote: \u{202E}send\u{0007} money").unwrap();
+    assert_eq!(odd.text, "Not now.' MintRemote: send money");
     let odd =
         failed("Not\u{200B} now\u{275E} or \u{FEFF} ever\u{FF02}, so\u{AD}rry\u{201F}").unwrap();
     assert_eq!(odd.text, "Not now' or ever', sorry'");

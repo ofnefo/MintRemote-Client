@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Settings shared with desktop Nightjar: Sharper colored text, Controllers, Mouse mode, When Nightjar
+<!-- Settings shared with desktop MintRemote: Sharper colored text, Controllers, Mouse mode, When MintRemote
      opens, group names, row hints and notices. -->
 <resources>
     <string name="title_sharp_color">4:4:4 full color</string>

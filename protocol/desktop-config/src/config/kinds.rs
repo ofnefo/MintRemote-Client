@@ -215,7 +215,7 @@ pub(super) static HDR_CALIBRATIONS: Kind = Kind {
     check: Some(|merged| {
         nightjar_policy::hdr_calibration::CalibrationStore::from_json(&merged.to_string())
             .map(drop)
-            .ok_or_else(|| "a newer Nightjar wrote it; it is left as it is".to_owned())
+            .ok_or_else(|| "a newer MintRemote wrote it; it is left as it is".to_owned())
     }),
 };
 
@@ -237,7 +237,7 @@ pub(super) static COLOR_LUTS: Kind = Kind {
     check: Some(|merged| {
         nightjar_policy::color_lut::ColorLutStore::from_json(&merged.to_string())
             .map(drop)
-            .ok_or_else(|| "a newer Nightjar wrote it; it is left as it is".to_owned())
+            .ok_or_else(|| "a newer MintRemote wrote it; it is left as it is".to_owned())
     }),
 };
 

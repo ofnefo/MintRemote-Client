@@ -344,7 +344,7 @@ fn back_returns_to_the_screen_and_the_item_it_left() {
     l.back(&mut commands, false);
     assert!(
         matches!(l.dialog, Dialog::None) && commands.is_empty(),
-        "a second Escape keeps Nightjar open"
+        "a second Escape keeps MintRemote open"
     );
     l.back(&mut commands, true);
     assert_eq!(l.screen, Screen::Home);
@@ -352,7 +352,7 @@ fn back_returns_to_the_screen_and_the_item_it_left() {
     l.back(&mut commands, true);
     assert!(
         matches!(l.dialog, Dialog::None) && commands.is_empty(),
-        "a second Back keeps Nightjar open"
+        "a second Back keeps MintRemote open"
     );
 }
 
@@ -746,7 +746,7 @@ fn screen_readers_hear_a_name_for_everything_on_the_main_screens() {
         "0",
         "Delete",
         "Confirm",
-        "Close Nightjar",
+        "Close MintRemote",
         "0 of 4 digits entered",
     ] {
         assert!(labels.iter().any(|l| l == wanted), "{wanted} in {labels:?}");

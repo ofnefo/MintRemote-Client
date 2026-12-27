@@ -747,7 +747,7 @@ fn an_empty_request_list_says_what_to_do_on_the_new_device() {
     assert!(
         f.placed
             .iter()
-            .any(|(t, ..)| t.contains("Nightjar or Moonlight")),
+            .any(|(t, ..)| t.contains("MintRemote or Moonlight")),
         "{:?}",
         f.placed.iter().map(|p| &p.0).collect::<Vec<_>>()
     );
@@ -756,7 +756,7 @@ fn an_empty_request_list_says_what_to_do_on_the_new_device() {
     assert!(
         f.placed
             .iter()
-            .any(|(t, ..)| t.contains("select this PC in Nightjar or Moonlight")),
+            .any(|(t, ..)| t.contains("select this PC in MintRemote or Moonlight")),
         "{:?}",
         f.drawn
     );
@@ -2285,7 +2285,7 @@ fn top_bar_power_button_opens_confirm_exit_across_desktop_screens_and_hides_on_i
             "{screen:?}: opens ConfirmExit"
         );
         assert!(
-            shows(&f, "Close Nightjar?") && shows(&f, "Close Nightjar"),
+            shows(&f, "Close MintRemote?") && shows(&f, "Close MintRemote"),
             "{:?}",
             f.drawn
         );

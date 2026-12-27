@@ -122,7 +122,7 @@ fn platform_hooks() -> nightjar_desktop_ui::platform_hooks::PlatformHooks {
 fn run() -> i32 {
     register_platform_hooks();
     logf!(
-        "Nightjar {} for webOS starting, data in {}{}",
+        "MintRemote {} for webOS starting, data in {}{}",
         nightjar_desktop_config::VERSION,
         paths::data_dir().display(),
         if paths::data_dir_persistent() {

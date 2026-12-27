@@ -545,7 +545,7 @@ fn home_destination_respects_startup_and_saves_only_explicit_pc_choices() {
     assert!(shows(&f, "No active Work session"));
     assert!(shows(
         &f,
-        "This version of Nightjar can’t start a Work session."
+        "This version of MintRemote can’t start a Work session."
     ));
     let games = f
         .ctx

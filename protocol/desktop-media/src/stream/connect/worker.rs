@@ -597,7 +597,7 @@ mod tests {
             Instant::now() + Duration::from_millis(50),
         );
         let message = refused_again.expect_err("the launch is refused again");
-        assert!(message.contains("Close Nightjar"), "{message}");
+        assert!(message.contains("Close MintRemote"), "{message}");
         let mut kept = std::mem::take(&mut *lock(&shared.teardowns));
         release.send(()).expect("release the teardown");
         assert!(kept[0].join_until(Instant::now() + Duration::from_secs(10)));

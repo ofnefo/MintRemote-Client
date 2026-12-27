@@ -178,7 +178,7 @@ pub extern "system" fn Java_com_limelight_nvstream_jni_NightjarHostsJni_hostFlow
         let uid = jstr(&mut env, &unique_id).ok_or_else(|| "missing uniqueId".to_owned())?;
         let cert = jstr(&mut env, &cert_pem).ok_or_else(|| "missing certificate".to_owned())?;
         let key = jstr(&mut env, &key_pem).ok_or_else(|| "missing key".to_owned())?;
-        let name = jstr(&mut env, &device_name).unwrap_or_else(|| "Nightjar".into());
+        let name = jstr(&mut env, &device_name).unwrap_or_else(|| "MintRemote".into());
         let id = ClientIdentity::from_pem(&uid, &cert, &key).map_err(|e| e.to_string())?;
         let redeemed =
             nightjar_core::invite::redeem(&parsed, Arc::new(id), &name, now_sec.max(0) as u64)?;

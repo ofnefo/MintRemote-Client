@@ -74,7 +74,7 @@ pub(super) struct Busy;
 
 impl From<Busy> for io::Error {
     fn from(_: Busy) -> Self {
-        io::Error::new(io::ErrorKind::TimedOut, "another Nightjar window is saving")
+        io::Error::new(io::ErrorKind::TimedOut, "another MintRemote window is saving")
     }
 }
 

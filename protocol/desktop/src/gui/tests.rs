@@ -15,7 +15,7 @@ fn font_atlas_fits_the_current_renderer_after_a_switch() {
         let mut delta = gui
             .ctx
             .run_ui(input, |ui| {
-                ui.label("Nightjar");
+                ui.label("MintRemote");
             })
             .textures_delta;
         let atlas = &delta.set[&TextureId::default()][0];
@@ -33,7 +33,7 @@ fn a_new_renderer_gets_the_font_atlas_whole() {
     let ctx = egui::Context::default();
     let frame = |ctx: &egui::Context| {
         ctx.run_ui(egui::RawInput::default(), |ui| {
-            ui.label("Nightjar");
+            ui.label("MintRemote");
         })
         .textures_delta
     };

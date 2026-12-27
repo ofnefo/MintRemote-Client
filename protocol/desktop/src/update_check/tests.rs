@@ -89,7 +89,7 @@ fn desktop_release_offer_and_asset_mapping_smoke() {
 #[test]
 fn an_apple_device_waits_for_its_package_that_follows_the_release() {
     for copy in [
-        CopyKind::MacApp(PathBuf::from("/Applications/Nightjar.app")),
+        CopyKind::MacApp(PathBuf::from("/Applications/MintRemote.app")),
         CopyKind::Sideloaded("ios"),
         CopyKind::Sideloaded("tvos"),
     ] {
@@ -114,7 +114,7 @@ fn an_apple_device_waits_for_its_package_that_follows_the_release() {
 #[test]
 #[ignore = "asks GitHub over the network"]
 fn asks_github() {
-    let net = Native::new("Nightjar/test".into());
+    let net = Native::new("MintRemote/test".into());
     let json = check(&net, &CopyKind::Installed, "0.0.1", || true, None)
         .unwrap()
         .unwrap();
@@ -140,7 +140,7 @@ fn asks_github() {
 #[test]
 #[ignore = "downloads from GitHub over the network"]
 fn downloads_the_real_setup() {
-    let net = Native::new("Nightjar/test".into());
+    let net = Native::new("MintRemote/test".into());
     let asset = check(&net, &CopyKind::Installed, "0.0.1", || true, None)
         .unwrap()
         .unwrap()
@@ -323,9 +323,9 @@ fn a_managed_copy_has_no_check_now() {
 
 #[test]
 fn user_agent_is_plain_nightjar_for_every_os() {
-    assert_eq!(user_agent("7.0.0", "macos"), "Nightjar");
-    assert_eq!(user_agent("7.0.0", "windows"), "Nightjar");
-    assert_eq!(user_agent("7.0.0", "linux"), "Nightjar");
+    assert_eq!(user_agent("7.0.0", "macos"), "MintRemote");
+    assert_eq!(user_agent("7.0.0", "windows"), "MintRemote");
+    assert_eq!(user_agent("7.0.0", "linux"), "MintRemote");
 }
 
 // A local server stands in for GitHub; the real WinHTTP or ureq talks to it.
@@ -499,7 +499,7 @@ impl Installer {
 }
 
 fn native() -> Arc<dyn Transport> {
-    Arc::new(Native::new("Nightjar/test".into()))
+    Arc::new(Native::new("MintRemote/test".into()))
 }
 
 fn notice(asset: Result<Asset, Failure>, steps: Option<Steps>) -> Updates {
@@ -554,7 +554,7 @@ fn update_now_downloads_checks_hands_over_and_exits() {
         Some(installer.steps(native(), local)),
     );
     updates.update_now();
-    assert!(finish(&mut updates), "Nightjar exits for the installer");
+    assert!(finish(&mut updates), "MintRemote exits for the installer");
     assert_eq!(installer.ran(), [bytes]);
     assert_eq!(fixture.hits(), ["/setup", "/storage?sig=1"]);
     assert_eq!(installer.parts(), 0);
@@ -567,7 +567,7 @@ fn refused(reply: Reply, asset: impl FnOnce(&Fixture) -> Asset) -> Failure {
     let installer = Installer::new("refused");
     let mut updates = notice(Ok(asset(&fixture)), Some(installer.steps(native(), local)));
     updates.update_now();
-    assert!(!finish(&mut updates), "Nightjar stays open");
+    assert!(!finish(&mut updates), "MintRemote stays open");
     assert!(installer.ran().is_empty(), "nothing ran");
     assert_eq!(installer.parts(), 0, "nothing stays behind");
     assert!(!installer.marker().exists());
@@ -718,7 +718,7 @@ fn a_server_that_goes_silent_fails_the_download() {
     let fixture = Fixture::start(move |_, _| reply.clone());
     let installer = Installer::new("silent");
     let net: Arc<dyn Transport> = Arc::new(Native::with_read_timeout(
-        "Nightjar/test".into(),
+        "MintRemote/test".into(),
         Duration::from_millis(300),
     ));
     let mut updates = notice(
@@ -726,7 +726,7 @@ fn a_server_that_goes_silent_fails_the_download() {
         Some(installer.steps(net, local)),
     );
     updates.update_now();
-    assert!(!finish(&mut updates), "Nightjar stays open");
+    assert!(!finish(&mut updates), "MintRemote stays open");
     assert!(
         matches!(updates.failure, Some(Failure::Network(_))),
         "{:?}",
@@ -867,7 +867,7 @@ fn a_stream_in_another_process_stops_the_update() {
         Arc::strong_count(&progress) == 2
     });
     STREAMING.store(true, Ordering::SeqCst);
-    assert!(updates.step().is_none(), "Nightjar stays open");
+    assert!(updates.step().is_none(), "MintRemote stays open");
     assert_eq!(updates.failure, Some(Failure::StreamElsewhere));
     assert!(installer.ran().is_empty() && !installer.marker().exists());
     assert_eq!(installer.parts(), 0);
@@ -883,7 +883,7 @@ fn a_setup_already_running_stops_the_hand_over() {
     steps.setup_running = || true;
     let mut updates = notice(Ok(asset_at(fixture.url("/setup"), &bytes)), Some(steps));
     updates.update_now();
-    assert!(!finish(&mut updates), "Nightjar stays open");
+    assert!(!finish(&mut updates), "MintRemote stays open");
     assert!(
         matches!(updates.failure, Some(Failure::Apply(_))),
         "it says why: {:?}",
@@ -1208,7 +1208,7 @@ fn the_appimage_flow_replaces_the_file_with_the_verified_download() {
     let served = bytes.clone();
     let fixture = Fixture::start(move |_, _| Reply::Body(served.clone()));
     let dir = folder("appimage");
-    let target = dir.join("Nightjar.AppImage");
+    let target = dir.join("MintRemote.AppImage");
     std::fs::write(&target, b"old").unwrap();
     let started = Arc::new(AtomicBool::new(false));
     let (copy, flag) = (target.clone(), started.clone());
@@ -1283,7 +1283,7 @@ fn a_download_that_cannot_be_prepared_is_not_handed_over() {
     }));
     let mut updates = notice(Ok(asset_at(fixture.url("/image"), &bytes)), Some(steps));
     updates.update_now();
-    assert!(!finish(&mut updates), "Nightjar stays open");
+    assert!(!finish(&mut updates), "MintRemote stays open");
     assert_eq!(updates.failure, Some(Failure::Apply("no bundle".into())));
     assert!(installer.ran().is_empty() && installer.parts() == 0 && !installer.marker().exists());
 }

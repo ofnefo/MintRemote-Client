@@ -1137,7 +1137,7 @@ fn update_check_status_shows_live_feedback_in_settings_and_about() {
 
     f.l.update_status = UpdateCheckStatus::Available("7.5.0".into());
     f.settle();
-    assert!(shows(&f, "Nightjar 7.5.0 is available."));
+    assert!(shows(&f, "MintRemote 7.5.0 is available."));
 
     f.l.update_status = UpdateCheckStatus::Failed;
     f.settle();

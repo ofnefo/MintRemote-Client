@@ -181,11 +181,11 @@ fn terminations_read_well() {
     // The renderer's and decoder's own failures name the device part that failed, decimal.
     assert_eq!(
         termination_text(-106, 47989).unwrap(),
-        "Nightjar couldn’t show the video on this device.\n\nVideo display error (-106)."
+        "MintRemote couldn’t show the video on this device.\n\nVideo display error (-106)."
     );
     assert_eq!(
         termination_text(-107, 47989).unwrap(),
-        "Nightjar couldn’t show the video on this device.\n\nVideo decoding error (-107)."
+        "MintRemote couldn’t show the video on this device.\n\nVideo decoding error (-107)."
     );
 }
 

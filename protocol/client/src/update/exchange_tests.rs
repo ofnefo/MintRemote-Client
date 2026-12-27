@@ -29,7 +29,7 @@ fn exchange_enforces_24_mib_body_cap_exact_and_plus_one() {
     });
 
     let trusted =
-        WebPkiTransport::with_roots_for_test("Nightjar/test".into(), fixture.roots.clone());
+        WebPkiTransport::with_roots_for_test("MintRemote/test".into(), fixture.roots.clone());
     let exact_url = Url::parse(&fixture.url("/exact")).unwrap();
     let res = trusted.exchange("GET", &exact_url, &[], None, false).unwrap();
     assert_eq!(res.status, 200);
@@ -74,7 +74,7 @@ fn exchange_follows_five_redirects_and_rejects_six() {
     });
 
     let trusted =
-        WebPkiTransport::with_roots_for_test("Nightjar/test".into(), fixture.roots.clone());
+        WebPkiTransport::with_roots_for_test("MintRemote/test".into(), fixture.roots.clone());
     let five_url = Url::parse(&fixture.url("/r0")).unwrap();
     let ok = trusted.exchange("GET", &five_url, &[], None, true).unwrap();
     assert_eq!(ok.status, 200);
@@ -110,7 +110,7 @@ fn exchange_rejects_https_downgrade_converts_post_302_and_parses_retry_after() {
     });
 
     let trusted =
-        WebPkiTransport::with_roots_for_test("Nightjar/test".into(), fixture.roots.clone());
+        WebPkiTransport::with_roots_for_test("MintRemote/test".into(), fixture.roots.clone());
 
     let downgrade_url = Url::parse(&fixture.url("/downgrade")).unwrap();
     assert_eq!(
@@ -163,7 +163,7 @@ fn url_strips_fragments_and_post_without_body_sets_content_length_zero() {
     assert!(Url::parse("https://example.com#only-frag").unwrap().path == "/");
 
     let trusted =
-        WebPkiTransport::with_roots_for_test("Nightjar/test".into(), fixture.roots.clone());
+        WebPkiTransport::with_roots_for_test("MintRemote/test".into(), fixture.roots.clone());
     let post_url = Url::parse(&fixture.url("/items#ignore")).unwrap();
     let post_res = trusted.exchange("POST", &post_url, &[], None, false).unwrap();
     assert_eq!(post_res.status, 200);
@@ -204,7 +204,7 @@ fn exchange_rejects_cross_origin_307_with_body_and_strips_unlisted_headers() {
     let mut roots = rustls::RootCertStore::empty();
     roots.add(first.ca_cert.clone()).unwrap();
     roots.add(second.ca_cert.clone()).unwrap();
-    let trusted = WebPkiTransport::with_roots_for_test("Nightjar/test".into(), roots);
+    let trusted = WebPkiTransport::with_roots_for_test("MintRemote/test".into(), roots);
 
     let ok = trusted
         .exchange(
@@ -250,7 +250,7 @@ fn download_to_path_uses_distinct_part_files_and_get_skips_100_continue() {
         _ => TlsReply::Raw(b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\n\r\n".to_vec()),
     });
     let trusted =
-        WebPkiTransport::with_roots_for_test("Nightjar/test".into(), fixture.roots.clone());
+        WebPkiTransport::with_roots_for_test("MintRemote/test".into(), fixture.roots.clone());
     let resp = trusted
         .get(&Url::parse(&fixture.url("/a.png")).unwrap(), false)
         .unwrap();

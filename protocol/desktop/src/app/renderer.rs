@@ -185,7 +185,7 @@ pub(crate) fn any_yuv444_asked(
 /// Ends Nightjar, loudly, when it has no renderer to draw with: `why` goes to the log and a
 /// message box.
 pub(super) fn no_renderer(why: &str) -> ! {
-    let why = format!("Nightjar has no renderer any more: {why}");
+    let why = format!("MintRemote has no renderer any more: {why}");
     eprintln!("nightjar: {why}");
     message_box(SDL_MESSAGEBOX_ERROR, &why);
     logpipe::shutdown();
@@ -342,7 +342,7 @@ impl App {
     pub(crate) fn gpu_missing(&self, need: &'static str) -> Option<String> {
         if let Some(why) = &self.gpu_failure {
             return Some(trf(
-                "Nightjar couldn’t start the graphics renderer. {}",
+                "MintRemote couldn’t start the graphics renderer. {}",
                 &[why],
             ));
         }
@@ -862,7 +862,7 @@ impl App {
                 self.graphics_card_blocked = Some(choice);
                 self.launcher.notify(
                     tr("Graphics card not changed"),
-                    tr("A start that has ended is still using the graphics card, so it cannot be switched yet. The change is kept and applied when that start stops; if it does not stop, restart Nightjar."),
+                    tr("A start that has ended is still using the graphics card, so it cannot be switched yet. The change is kept and applied when that start stops; if it does not stop, restart MintRemote."),
                 );
             }
             return;
@@ -986,7 +986,7 @@ impl App {
                 self.renderer_choice_blocked = Some(choice);
                 self.launcher.notify(
                     tr("Renderer not changed"),
-                    tr("A start that has ended is still using the graphics card, so it cannot be switched yet. The change is kept and applied when that start stops; if it does not stop, restart Nightjar."),
+                    tr("A start that has ended is still using the graphics card, so it cannot be switched yet. The change is kept and applied when that start stops; if it does not stop, restart MintRemote."),
                 );
             }
             return;
@@ -1033,7 +1033,7 @@ impl App {
                     self.renderer_choice_blocked = Some(choice);
                     self.launcher.notify(
                         tr("Renderer not changed"),
-                        tr("A start that has ended is still using the graphics card, so it cannot be switched yet. The change is kept and applied when that start stops; if it does not stop, restart Nightjar."),
+                        tr("A start that has ended is still using the graphics card, so it cannot be switched yet. The change is kept and applied when that start stops; if it does not stop, restart MintRemote."),
                     );
                 }
             }
@@ -1071,12 +1071,12 @@ impl App {
         // A session still stopping on this renderer's GPU device keeps it: the caller says the
         // change waits, with the message a start that has ended gets.
         if self.teardowns_busy() {
-            return Err(Rebuild::Busy(tr("A start that has ended is still using the graphics card, so it cannot be switched yet. The change is kept and applied when that start stops; if it does not stop, restart Nightjar.").to_owned()));
+            return Err(Rebuild::Busy(tr("A start that has ended is still using the graphics card, so it cannot be switched yet. The change is kept and applied when that start stops; if it does not stop, restart MintRemote.").to_owned()));
         }
         // A decoder kept for a reconnect may borrow or hold this device: it goes first, within the
         // leaving deadline; one that does not let go keeps the renderer, as a stuck teardown does.
         if !stream::decoder_cache::clear(Instant::now() + stream::LEAVE_WAIT) {
-            return Err(Rebuild::Busy(tr("A start that has ended is still using the graphics card, so it cannot be switched yet. The change is kept and applied when that start stops; if it does not stop, restart Nightjar.").to_owned()));
+            return Err(Rebuild::Busy(tr("A start that has ended is still using the graphics card, so it cannot be switched yet. The change is kept and applied when that start stops; if it does not stop, restart MintRemote.").to_owned()));
         }
         let from = sdl::renderer_name(self.renderer);
         let wanted = if gpu {
@@ -1098,7 +1098,7 @@ impl App {
             .finish_until(Instant::now() + stream::LEAVE_WAIT)
         {
             self.launcher.latency_bench = self.latency_bench.state();
-            return Err(Rebuild::Busy(tr("A start that has ended is still using the graphics card, so it cannot be switched yet. The change is kept and applied when that start stops; if it does not stop, restart Nightjar.").to_owned()));
+            return Err(Rebuild::Busy(tr("A start that has ended is still using the graphics card, so it cannot be switched yet. The change is kept and applied when that start stops; if it does not stop, restart MintRemote.").to_owned()));
         }
         self.launcher.latency_bench = self.latency_bench.state();
         // Reclaim any timed-out native Vulkan decode sessions parked on this renderer's device
@@ -1106,7 +1106,7 @@ impl App {
         // keep the existing renderer intact and defer the switch.
         // SAFETY: `self.renderer` is live on the main thread.
         if !unsafe { crate::sdl::reclaim_renderer_device(self.renderer) } {
-            return Err(Rebuild::Busy(tr("A start that has ended is still using the graphics card, so it cannot be switched yet. The change is kept and applied when that start stops; if it does not stop, restart Nightjar.").to_owned()));
+            return Err(Rebuild::Busy(tr("A start that has ended is still using the graphics card, so it cannot be switched yet. The change is kept and applied when that start stops; if it does not stop, restart MintRemote.").to_owned()));
         }
         let _ = self.teardown_kms_hdr_calibration();
         self.hdr_cal_painter.release();
@@ -1116,7 +1116,7 @@ impl App {
             // The renderer was preserved; restore released GUI state so it keeps drawing.
             self.gui.renderer_changed();
             reset_launcher_textures(&mut self.hosts, &mut self.launcher, &self.gui.ctx);
-            return Err(Rebuild::Busy(tr("A start that has ended is still using the graphics card, so it cannot be switched yet. The change is kept and applied when that start stops; if it does not stop, restart Nightjar.").to_owned()));
+            return Err(Rebuild::Busy(tr("A start that has ended is still using the graphics card, so it cannot be switched yet. The change is kept and applied when that start stops; if it does not stop, restart MintRemote.").to_owned()));
         }
         if hdr {
             sdl::set_hdr_asked(true);
@@ -1502,7 +1502,7 @@ impl App {
                         }
                         self.launcher.notify(
                             tr("Renderer"),
-                            trf("Nightjar couldn’t start the graphics renderer. {}", &[&why]),
+                            trf("MintRemote couldn’t start the graphics renderer. {}", &[&why]),
                         );
                     } else {
                         no_renderer(&format!(

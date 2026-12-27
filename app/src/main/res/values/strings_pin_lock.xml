@@ -2,7 +2,7 @@
 <resources>
     <!-- The row in Settings that opens the PIN lock page -->
     <string name="pin_lock_title">PIN lock</string>
-    <string name="pin_lock_summary">Require a PIN to open Nightjar or start a stream.</string>
+    <string name="pin_lock_summary">Require a PIN to open MintRemote or start a stream.</string>
 
     <!-- The PIN lock page -->
     <string name="pin_set">Set PIN</string>
@@ -12,7 +12,7 @@
     <string name="pin_is_set_summary">A PIN is set. Changing or removing it asks for the current one.</string>
     <string name="pin_mode_title">Lock</string>
     <string name="pin_mode_off">Off</string>
-    <string name="pin_mode_app">Opening Nightjar</string>
+    <string name="pin_mode_app">Opening MintRemote</string>
     <string name="pin_mode_streams">Starting any stream</string>
     <string name="pin_mode_selected">Starting a stream on selected PCs</string>
     <string name="pin_pcs_title">Selected PCs</string>
@@ -24,19 +24,19 @@
     <string name="pin_pcs_empty">No PCs added yet.</string>
     <string name="pin_pcs_none_off">No PCs selected; lock turned off.</string>
     <string name="pin_grace_title">Ask again after</string>
-    <string name="pin_grace_always">Every time Nightjar is left</string>
+    <string name="pin_grace_always">Every time MintRemote is left</string>
     <plurals name="pin_grace_minutes">
         <item quantity="one">%d minute</item>
         <item quantity="other">%d minutes</item>
     </plurals>
     <string name="pin_grace_hour">1 hour</string>
     <string name="pin_remove_title">Remove the PIN?</string>
-    <string name="pin_remove_message">Nightjar will stop asking for a PIN.</string>
-    <string name="pin_footer">If you forget the PIN, the only way to reset it is to clear Nightjar’s app data in Android’s settings. That also removes your paired PCs, so you have to pair them again.</string>
+    <string name="pin_remove_message">MintRemote will stop asking for a PIN.</string>
+    <string name="pin_footer">If you forget the PIN, the only way to reset it is to clear MintRemote’s app data in Android’s settings. That also removes your paired PCs, so you have to pair them again.</string>
     <string name="pin_save_failed">Could not save the PIN. Try again.</string>
 
     <!-- The PIN screen -->
-    <string name="pin_title_app">Nightjar is locked</string>
+    <string name="pin_title_app">MintRemote is locked</string>
     <string name="pin_title_enter">Enter your PIN</string>
     <string name="pin_title_choose">Choose a PIN</string>
     <string name="pin_title_confirm">Confirm your PIN</string>
@@ -53,7 +53,7 @@
     <string name="pin_checking">Checking…</string>
     <string name="pin_saving">Saving…</string>
     <string name="pin_cancel">Cancel</string>
-    <string name="pin_close_app">Close Nightjar</string>
+    <string name="pin_close_app">Close MintRemote</string>
     <string name="pin_key_delete">Delete</string>
     <string name="pin_key_confirm">Confirm</string>
     <string name="pin_dots_description">%1$d of %2$d digits entered</string>

@@ -142,7 +142,7 @@ pub fn renderer_for(choice: crate::config::Renderer, video_planes: bool) -> Opti
 /// desktop was asked for (flag or setting), so SDL does not fall back to the display on its own.
 pub fn desktop_failure(error: &str) -> String {
     format!(
-        "Nightjar found no Wayland or X11 session to show its window in ({error}). Start it in a desktop session, or choose Straight to the display (Settings, Display output, or {KMS_ARG}) to draw on the display from a text console."
+        "MintRemote found no Wayland or X11 session to show its window in ({error}). Start it in a desktop session, or choose Straight to the display (Settings, Display output, or {KMS_ARG}) to draw on the display from a text console."
     )
 }
 
@@ -151,11 +151,11 @@ pub fn desktop_failure(error: &str) -> String {
 pub fn start_failure(error: &str, connected: Option<usize>) -> String {
     if connected == Some(0) {
         return format!(
-            "Nightjar could not open the display through KMS ({error}): no connected display was found on the graphics card. Connect a display and turn it on, or choose another card with SDL_KMSDRM_DEVICE_INDEX."
+            "MintRemote could not open the display through KMS ({error}): no connected display was found on the graphics card. Connect a display and turn it on, or choose another card with SDL_KMSDRM_DEVICE_INDEX."
         );
     }
     format!(
-        "Nightjar could not open the display through KMS ({error}). It needs read and write access to /dev/dri/card* and /dev/input/event* \
+        "MintRemote could not open the display through KMS ({error}). It needs read and write access to /dev/dri/card* and /dev/input/event* \
          (the video and input groups, or a seat from logind), and no other program showing on that display. Run it from a text console, or pass {NO_KMS_ARG} in a desktop session."
     )
 }

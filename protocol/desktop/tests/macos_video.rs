@@ -7,7 +7,7 @@ fn metal_shaders_draw_the_reference_fixtures() {
     let status = std::process::Command::new(env!("CARGO_BIN_EXE_nightjar"))
         .arg("--check-metal")
         .status()
-        .expect("start Nightjar");
+        .expect("start MintRemote");
     assert!(status.success(), "Metal check exited with {status}");
 }
 
@@ -24,7 +24,7 @@ fn launcher_can_select_a_host_without_an_audio_driver() {
         .args(["--host", "missing-test-pc"])
         .output();
     std::fs::remove_dir_all(config).unwrap();
-    let output = result.expect("start Nightjar");
+    let output = result.expect("start MintRemote");
     let stderr = String::from_utf8_lossy(&output.stderr);
     assert_eq!(output.status.code(), Some(1), "{stderr}");
     assert!(

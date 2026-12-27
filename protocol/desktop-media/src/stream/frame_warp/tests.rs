@@ -1303,7 +1303,7 @@ fn the_overlay_line_says_what_locked_and_how_far_it_shifts() {
 #[test]
 fn the_notice_is_said_once_per_pc_until_frame_warp_runs_there() {
     let mut pc = HostRecord::default();
-    let text = "This PC doesn’t offer Frame Warp, so Nightjar streams without it.";
+    let text = "This PC doesn’t offer Frame Warp, so MintRemote streams without it.";
     assert_eq!(
         frame_warp_notice(&mut pc, false, Refusal::NotOffered),
         (Some(text.to_owned()), true),

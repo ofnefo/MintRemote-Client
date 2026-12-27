@@ -1006,7 +1006,7 @@ fn a_cover_menu_opens_by_the_cover_and_gives_focus_back() {
     for row in [
         "Game details",
         "Add to favourites",
-        "Open this when Nightjar starts",
+        "Open this when MintRemote starts",
         "Open library",
     ] {
         assert!(shows(&f, row), "{row}: {:?}", f.drawn);

@@ -42,7 +42,7 @@ fn shown(section: &str, source: crate::input_source::InputSource, tv: bool) -> b
 
 /// Why an iPhone or iPad finds no PC: without this permission iOS keeps the search empty.
 pub(super) const LOCAL_NETWORK_IOS: &str = en(
-    "Can’t find a PC. Allow Nightjar in Settings › Privacy & Security › Local Network, and check that this device and the PC are on the same network.",
+    "Can’t find a PC. Allow MintRemote in Settings › Privacy & Security › Local Network, and check that this device and the PC are on the same network.",
 );
 
 /// The common problems on Windows and Linux and their one-line fixes (`docs/TROUBLESHOOTING.md`).
@@ -52,11 +52,11 @@ const PROBLEMS: [(&str, &str); 8] = [
         en("PCs are not found"),
         if cfg!(windows) {
             en(
-                "Allow Nightjar on private networks when Windows asks, or add the PC by its address with Add PC.",
+                "Allow MintRemote on private networks when Windows asks, or add the PC by its address with Add PC.",
             )
         } else if cfg!(target_os = "macos") {
             en(
-                "On macOS, allow Nightjar in System Settings › Privacy & Security › Local Network, connect both to the same network, or add the PC by its address with Add PC.",
+                "On macOS, allow MintRemote in System Settings › Privacy & Security › Local Network, connect both to the same network, or add the PC by its address with Add PC.",
             )
         } else if cfg!(target_os = "ios") {
             LOCAL_NETWORK_IOS

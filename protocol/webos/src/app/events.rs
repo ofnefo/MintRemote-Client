@@ -573,9 +573,9 @@ impl<'a> App<'a> {
                 let mut running = *running;
                 let recovered = running.recovery.as_mut().and_then(|b| b.take_video_restored())
                     .map(|restored| if restored {
-                        tr("Nightjar undid the last automatic change after video stopped.").to_owned()
+                        tr("MintRemote undid the last automatic change after video stopped.").to_owned()
                     } else {
-                        tr("Video stopped, so Nightjar reconnected with simpler picture settings.").to_owned()
+                        tr("Video stopped, so MintRemote reconnected with simpler picture settings.").to_owned()
                     });
                 let notice = running.notice.clone();
                 let steam_account_kept = running.steam_account_kept.take();
@@ -1249,7 +1249,7 @@ impl<'a> App<'a> {
                 format!("{:.1} ms (most {:.1})", t.arrive.0, t.arrive.1),
             ));
             self.overlay.stats.push((
-                "Nightjar".into(),
+                "MintRemote".into(),
                 format!("{:.2} ms (most {:.1})", t.handoff.0, t.handoff.1),
             ));
             self.overlay.stats.push((

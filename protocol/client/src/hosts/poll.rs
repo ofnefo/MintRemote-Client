@@ -770,7 +770,7 @@ pub fn poll_over_the_internet_cancellable(
     if !internet::enabled() {
         let reason = InternetPlay::parse(internet_play_json)
             .map(|reply| internet::unreachable(&reply, tried, None))
-            .unwrap_or_else(|_| "Play over the internet is off in Nightjar's settings".into());
+            .unwrap_or_else(|_| "Play over the internet is off in MintRemote's settings".into());
         return Err(InternetPollFailure {
             reason,
             another_certificate: false,

@@ -163,7 +163,7 @@ impl WorkTlsEndpoint {
         };
         let identity_error = |why: &str| {
             connection_issue(
-                en("Nightjar couldn’t verify the PC’s identity for Work."),
+                en("MintRemote couldn’t verify the PC’s identity for Work."),
                 why,
             )
         };
@@ -891,7 +891,7 @@ impl<B: NativeWindowBackend> WorkSessionRuntime<B> {
         let channels =
             connect_work_channels(&config, &self.controller, self.stamp).map_err(|err| {
                 connection_issue(
-                    en("Nightjar couldn’t connect securely to Work."),
+                    en("MintRemote couldn’t connect securely to Work."),
                     &trf("Work TLS 1.3 connection failed: {}", &[&err.to_string()]),
                 )
             })?;
@@ -3455,7 +3455,7 @@ impl<B: NativeWindowBackend> WorkSessionRuntime<B> {
                 .negotiate(
                     self.controller.session(),
                     channels.transport().binding().map_err(|_| {
-                        en("Nightjar couldn’t verify the secure connection to Work.").to_owned()
+                        en("MintRemote couldn’t verify the secure connection to Work.").to_owned()
                     })?,
                 )
                 .map_err(|_| en("Clipboard upload negotiation failed.").to_owned())?

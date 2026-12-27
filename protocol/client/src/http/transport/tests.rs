@@ -221,11 +221,11 @@ fn hosts_and_queries() {
 
 #[test]
 fn the_user_agent_never_names_the_app_version() {
-    assert_eq!(user_agent_for("3.2.3"), "Nightjar");
-    assert_eq!(user_agent_for("3.0.0-rc.3"), "Nightjar");
-    assert_eq!(user_agent_for("3.2\r\nX-Injected: 1"), "Nightjar");
-    assert_eq!(user_agent_for(" "), "Nightjar");
-    assert_eq!(user_agent_for(""), "Nightjar");
+    assert_eq!(user_agent_for("3.2.3"), "MintRemote");
+    assert_eq!(user_agent_for("3.0.0-rc.3"), "MintRemote");
+    assert_eq!(user_agent_for("3.2\r\nX-Injected: 1"), "MintRemote");
+    assert_eq!(user_agent_for(" "), "MintRemote");
+    assert_eq!(user_agent_for(""), "MintRemote");
 }
 
 #[test]
@@ -245,7 +245,7 @@ fn an_empty_post_has_a_zero_length_and_no_media_type() {
     assert_eq!(
         request_head(&request, Some(Body::empty())),
         "POST /power-actions/v1/sleep?token=ab HTTP/1.1\r\nHost: 127.0.0.1:47984\r\nConnection: close\r\n\
-             User-Agent: Nightjar\r\nContent-Length: 0\r\n\r\n"
+             User-Agent: MintRemote\r\nContent-Length: 0\r\n\r\n"
     );
     let head = request_head(&request, Some(Body::json(b"{}")));
     assert!(

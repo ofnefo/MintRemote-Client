@@ -49,7 +49,7 @@ pub(crate) struct Choosing {
 impl Choosing {
     pub(crate) fn new() -> Self {
         Self {
-            http: Arc::new(Direct(Https(update_net::Native::new("Nightjar".into())))),
+            http: Arc::new(Direct(Https(update_net::Native::new("MintRemote".into())))),
             file: None,
             loading: None,
         }

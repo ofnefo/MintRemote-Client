@@ -56,7 +56,7 @@ pub const INSTALLED: &str = "/Library/PrivilegedHelperTools/io.github.ramazankar
 /// What tells launchd of the helper.
 pub const PLIST: &str = "/Library/LaunchDaemons/io.github.ramazankara.nightjar.usb-helper.plist";
 /// The devices the helper takes, by user.
-pub const APPROVED: &str = "/Library/Application Support/Nightjar/usb-approved";
+pub const APPROVED: &str = "/Library/Application Support/MintRemote/usb-approved";
 /// What starts each line the helper says for Nightjar's log, and its last words to the
 /// administrator prompt when an installation fails.
 pub const SAYS: &str = "nightjar-usb-helper:";
@@ -345,7 +345,7 @@ pub fn main(args: impl IntoIterator<Item = std::ffi::OsString>) -> i32 {
 }
 
 fn usage() -> i32 {
-    eprintln!("{SAYS} it is started by launchd for Nightjar (serve), or by Nightjar as root: install <uid> <vendor:product>, approve <uid> <vendor:product>, remove");
+    eprintln!("{SAYS} it is started by launchd for MintRemote (serve), or by MintRemote as root: install <uid> <vendor:product>, approve <uid> <vendor:product>, remove");
     EXIT_USAGE
 }
 

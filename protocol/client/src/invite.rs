@@ -21,18 +21,18 @@ use std::{
 };
 
 /// The words for a link that is no invite.
-pub const NOT_AN_INVITE: &str = "This is not a Nightjar invite link";
+pub const NOT_AN_INVITE: &str = "This is not a MintRemote invite link";
 /// The words for an invite whose time has passed.
 pub const EXPIRED: &str = "This invite has expired. Ask for a new one.";
 /// The words for an invite the PC refused: used, revoked or past its time.
 pub const REFUSED: &str = "The PC did not accept this invite: it was already used, taken back or has expired. Ask for a new one.";
 /// The words for this device's own internet setting being off.
 pub const INTERNET_OFF: &str =
-    "Turn on Play over the internet in Nightjar's settings, then open the invite again.";
+    "Turn on Play over the internet in MintRemote's settings, then open the invite again.";
 
 /// The words for a PC that paired and then said it is another PC than the link names.
 pub const ANOTHER_PC: &str =
-    "The PC that answered is not the one this invite names, so Nightjar did not keep it.";
+    "The PC that answered is not the one this invite names, so MintRemote did not keep it.";
 
 /// How often the device's own internet details are asked for after pairing.
 const DETAILS_TRIES: usize = 3;
@@ -594,7 +594,7 @@ mod tests {
         assert_eq!(summary["expired"], true);
         assert_eq!(parse("rubylight://pair?v=1").unwrap_err(), NOT_AN_INVITE);
         let copied = format!(
-            "Join my game with Nightjar: open this link in Nightjar, or copy it and paste it under Add PC.\n{}",
+            "Join my game with MintRemote: open this link in MintRemote, or copy it and paste it under Add PC.\n{}",
             link().to_uri()
         );
         assert_eq!(parse(&copied).unwrap(), link());

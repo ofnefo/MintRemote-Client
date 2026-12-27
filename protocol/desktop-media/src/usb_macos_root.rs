@@ -667,10 +667,10 @@ fn open_with(busid: &str, ids: (u16, u16), class: u8, uid: u32, connect: impl Fn
 /// (`!by_hand`), nothing the user just did explains the prompt, so it says that too, and what
 /// cancelling does.
 fn prompt(name: &str, by_hand: bool) -> String {
-    let why = trf("Nightjar wants to forward {} to the PC. macOS is using it, and only an administrator can take a device from macOS. macOS gets it back when you detach it or the stream ends.", &[&name]);
-    let once = tr("Approval installs Nightjar’s USB helper if needed. Any app running under your account can then access devices of this model without another prompt.");
+    let why = trf("MintRemote wants to forward {} to the PC. macOS is using it, and only an administrator can take a device from macOS. macOS gets it back when you detach it or the stream ends.", &[&name]);
+    let once = tr("Approval installs MintRemote’s USB helper if needed. Any app running under your account can then access devices of this model without another prompt.");
     if by_hand { return format!("{why} {once}"); }
-    format!("{why} {once} {}", tr("Nightjar is asking by itself because Automatic is ticked for this device. Cancel to leave it with macOS."))
+    format!("{why} {once} {}", tr("MintRemote is asking by itself because Automatic is ticked for this device. Cancel to leave it with macOS."))
 }
 
 /// Nightjar's own helper, beside Nightjar in its bundle.
@@ -782,7 +782,7 @@ pub(crate) fn installed() -> bool {
 /// Nightjar's own what is left of one. A device the helper holds goes back to macOS.
 pub(crate) fn remove(wanted: &dyn Fn() -> bool) -> Result<(), String> {
     let failed = |e: std::io::Error| trf("The USB helper could not be started: {}", &[&e]);
-    let text = tr("Nightjar wants to remove its USB helper and forget the devices you allowed it. Only an administrator can do that.").to_owned();
+    let text = tr("MintRemote wants to remove its USB helper and forget the devices you allowed it. Only an administrator can do that.").to_owned();
     // After a prompt that installs the helper or allows it a device, not beside it.
     let _one_prompt = AUTHORIZING.lock().unwrap_or_else(PoisonError::into_inner);
     let _asking = AskingGuard::new(text.clone());

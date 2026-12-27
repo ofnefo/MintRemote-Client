@@ -28,7 +28,7 @@ pub fn device_name() -> String {
                 .filter(|n| !n.is_empty())
         });
     match name {
-        Some(name) => format!("Nightjar ({name})"),
-        None => "Nightjar".into(),
+        Some(name) => format!("MintRemote ({name})"),
+        None => "MintRemote".into(),
     }
 }

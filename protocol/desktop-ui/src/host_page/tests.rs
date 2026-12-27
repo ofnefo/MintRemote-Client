@@ -456,12 +456,12 @@ fn open_guide_opens_the_pairing_page_or_says_where_it_is() {
 #[test]
 fn a_check_that_could_not_start_says_why() {
     let mut remote = RemoteAccess::default();
-    remote.fail(4, "Nightjar has no client identity yet.".into());
+    remote.fail(4, "MintRemote has no client identity yet.".into());
     let Some(CheckState::Done(r)) = remote.state_for(4) else {
         panic!()
     };
     assert_eq!(
         (r.summary, r.error.as_deref()),
-        (FAILED, Some("Nightjar has no client identity yet."))
+        (FAILED, Some("MintRemote has no client identity yet."))
     );
 }

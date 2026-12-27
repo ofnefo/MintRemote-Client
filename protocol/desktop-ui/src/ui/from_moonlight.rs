@@ -17,7 +17,7 @@ const TAKE: &str = en("Use its PCs");
 const CHOOSE: &str = en("Choose file…");
 const NO_PIN: &str = en("The PCs Moonlight knows can work here without pairing again.");
 const ONE_DEVICE: &str = en(
-    "Each PC then sees Moonlight and Nightjar as one device with one set of permissions. Unpairing one unpairs both.",
+    "Each PC then sees Moonlight and MintRemote as one device with one set of permissions. Unpairing one unpairs both.",
 );
 
 const TAKE_KEY: &str = "first-run-moonlight";
@@ -47,7 +47,7 @@ impl FromMoonlight {
     fn dialog_words(&self, paired: bool) -> Vec<String> {
         let mut words = if paired {
             vec![
-                tr("Nightjar already has a paired PC, so its own pairing stays. The PCs Moonlight knows are added with their addresses. Pair each of them once.")
+                tr("MintRemote already has a paired PC, so its own pairing stays. The PCs Moonlight knows are added with their addresses. Pair each of them once.")
                     .to_owned(),
             ]
         } else {

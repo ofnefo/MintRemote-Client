@@ -812,7 +812,7 @@ fn make_renderer(
             SDL_ClearProperty(props, SDL_PROP_RENDERER_CREATE_NAME_STRING);
             renderer = SDL_CreateRendererWithProperties(props);
             if !renderer.is_null() {
-                eprintln!("nightjar: the GPU renderer could not be made ({why}), so Nightjar draws with {:?}: no HDR, PyroWave GPU decoding or shader passes", renderer_name(renderer));
+                eprintln!("nightjar: the GPU renderer could not be made ({why}), so MintRemote draws with {:?}: no HDR, PyroWave GPU decoding or shader passes", renderer_name(renderer));
             }
             *GPU_FAILURE.lock().unwrap_or_else(|e| e.into_inner()) = Some(why);
         }

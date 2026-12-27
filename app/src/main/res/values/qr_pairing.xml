@@ -12,6 +12,6 @@
     <string name="qr_scan_help">Point the camera at the QR code on the PC’s Devices page.</string>
     <string name="qr_scan_not_pairing">This QR code is not a pairing code from a PC.</string>
     <string name="qr_scan_camera_failed">The camera could not start. Type the PC’s address instead.</string>
-    <string name="pair_qr_cert_mismatch">This PC’s certificate does not match the QR code, so Nightjar did not pair. Scan only codes shown by your own PC.</string>
+    <string name="pair_qr_cert_mismatch">This PC’s certificate does not match the QR code, so MintRemote did not pair. Scan only codes shown by your own PC.</string>
     <string name="pair_qr_incorrect_pin">The PC refused the code. A code works once and for 3 minutes: show a new one on the PC and scan it again.</string>
 </resources>

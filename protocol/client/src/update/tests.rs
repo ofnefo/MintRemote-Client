@@ -317,7 +317,7 @@ fn host_header_omits_default_ports_for_s3_signed_urls() {
     );
     let url =
         Url::parse("https://objects.githubusercontent.com/a/b?X-Amz-SignedHeaders=host").unwrap();
-    let head = build_request_head(&url, &h, "Nightjar/1.0", false);
+    let head = build_request_head(&url, &h, "MintRemote/1.0", false);
     assert!(head.contains("Host: objects.githubusercontent.com\r\n"));
     assert!(!head.contains("objects.githubusercontent.com:443"));
 }
@@ -370,12 +370,12 @@ fn webpki_tls_verifies_ca_handles_chunked_api_json_and_rate_limits() {
     });
 
     // Untrusted default roots must reject our test CA certificate.
-    let untrusted = WebPkiTransport::new("Nightjar/test".into());
+    let untrusted = WebPkiTransport::new("MintRemote/test".into());
     assert!(fetch_latest_with(&untrusted, &fixture.url("/latest"), allow_localhost).is_err());
 
     // Trusted root succeeds and decodes chunked JSON.
     let trusted =
-        WebPkiTransport::with_roots_for_test("Nightjar/test".into(), fixture.roots.clone());
+        WebPkiTransport::with_roots_for_test("MintRemote/test".into(), fixture.roots.clone());
     let release = fetch_latest_with(&trusted, &fixture.url("/latest"), allow_localhost).unwrap();
     assert_eq!(release.version(), "1.2.3");
     assert_eq!(release.body, "Hello");
@@ -403,7 +403,7 @@ fn redirect_to_untrusted_host_is_rejected_before_connecting() {
     }
     });
     let trusted =
-        WebPkiTransport::with_roots_for_test("Nightjar/test".into(), fixture.roots.clone());
+        WebPkiTransport::with_roots_for_test("MintRemote/test".into(), fixture.roots.clone());
     let res = open(&trusted, &fixture.url("/start"), allow_localhost, false);
     assert!(matches!(res, Err(super::net::OpenError::Address(ref h)) if h == "evil.example"));
 }
@@ -463,7 +463,7 @@ fn download_android_apk_checks_sums_first_verifies_sha256_size_and_cancel() {
     });
 
     let trusted =
-        WebPkiTransport::with_roots_for_test("Nightjar/test".into(), fixture.roots.clone());
+        WebPkiTransport::with_roots_for_test("MintRemote/test".into(), fixture.roots.clone());
     let release_json = format!(
         r#"{{"tag_name":"v2.0.0","assets":[{{"name":"nightjar-2.0.0.apk","size":{},"browser_download_url":"{}"}},{{"name":"SHA256SUMS-2.0.0.txt","size":{},"browser_download_url":"{}"}}]}}"#,
         apk_bytes.len(),
@@ -572,7 +572,7 @@ fn download_android_apk_checks_sums_first_verifies_sha256_size_and_cancel() {
     let cancel = Arc::new(TransferCancel::new());
     let cancel_bg = cancel.clone();
     let slow_transport =
-        WebPkiTransport::with_roots_for_test("Nightjar/test".into(), fixture.roots.clone())
+        WebPkiTransport::with_roots_for_test("MintRemote/test".into(), fixture.roots.clone())
             .with_cancel(cancel.clone());
     let slow_rel = Release::parse(&release_json.replace("/apk-redirect", "/apk-slow")).unwrap();
     let slow_dir = temp_dir("cancel");
@@ -602,7 +602,7 @@ fn download_android_apk_checks_sums_first_verifies_sha256_size_and_cancel() {
 #[test]
 #[ignore = "asks GitHub over the network using webpki-roots"]
 fn asks_github_over_webpki() {
-    let net = WebPkiTransport::new("Nightjar/test".into());
+    let net = WebPkiTransport::new("MintRemote/test".into());
     let release = fetch_latest(&net, UpdateTarget::Nightjar).unwrap();
     assert!(!release.version().is_empty());
 }
@@ -690,7 +690,7 @@ fn exchange_and_download_to_path_enforce_tls_headers_and_retry_after() {
         _ => TlsReply::Raw(b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\n\r\n".to_vec()),
     });
 
-    let trusted = WebPkiTransport::with_roots_for_test("Nightjar/test".into(), fixture.roots.clone());
+    let trusted = WebPkiTransport::with_roots_for_test("MintRemote/test".into(), fixture.roots.clone());
     let post_url = Url::parse(&fixture.url("/post")).unwrap();
     let res = trusted
         .exchange(
@@ -736,7 +736,7 @@ fn exchange_strips_auth_headers_on_cross_origin_redirect() {
     let mut roots = rustls::RootCertStore::empty();
     roots.add(first.ca_cert.clone()).unwrap();
     roots.add(second.ca_cert.clone()).unwrap();
-    let trusted = WebPkiTransport::with_roots_for_test("Nightjar/test".into(), roots);
+    let trusted = WebPkiTransport::with_roots_for_test("MintRemote/test".into(), roots);
     let url = Url::parse(&first.url("/start")).unwrap();
     let res = trusted
         .exchange(

@@ -37,10 +37,10 @@ pub const POLL_STEP_MS: i64 = 500;
 
 /// Localized non-blocking warning when USB permissions prevent accessing the BenQ GR10 dock.
 pub const WARN_USB_ACCESS_EN: &str =
-    en("Nightjar could not access the BenQ GR10 dock. Check USB device permissions for your user.");
+    en("MintRemote could not access the BenQ GR10 dock. Check USB device permissions for your user.");
 /// Localized non-blocking warning when a GR10 dock recovery attempt fails.
 pub const WARN_RECOVERY_FAILED_EN: &str = en(
-    "Nightjar could not restore BenQ GR10 dock VRR. Check the dock connection and log for details.",
+    "MintRemote could not restore BenQ GR10 dock VRR. Check the dock connection and log for details.",
 );
 
 /// Direct USB control transfer error sentinels shared between Linux ioctl implementation and hooks.

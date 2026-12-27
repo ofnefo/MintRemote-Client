@@ -21,7 +21,7 @@ fn bundle_in(dir: &Path, name: &str) -> (PathBuf, PathBuf) {
 #[test]
 fn only_a_bundle_this_user_can_replace_is_a_mac_app() {
     let dir = folder("mac-copy");
-    let (bundle, exe) = bundle_in(&dir, "Nightjar.app");
+    let (bundle, exe) = bundle_in(&dir, "MintRemote.app");
     assert_eq!(copy(&exe, |_| true), CopyKind::MacApp(bundle.clone()));
     let asked = std::cell::RefCell::new(Vec::new());
     let refused = copy(&exe, |path| {
@@ -38,7 +38,7 @@ fn only_a_bundle_this_user_can_replace_is_a_mac_app() {
         [bundle],
         "the question is about the bundle"
     );
-    let (renamed, exe) = bundle_in(&dir, "Nightjar 2.app");
+    let (renamed, exe) = bundle_in(&dir, "MintRemote 2.app");
     assert_eq!(
         copy(&exe, |_| true),
         CopyKind::MacApp(renamed),
@@ -51,7 +51,7 @@ fn only_a_bundle_this_user_can_replace_is_a_mac_app() {
         CopyKind::Portable,
         "a build"
     );
-    let (_, exe) = bundle_in(&dir, "Nightjar.folder");
+    let (_, exe) = bundle_in(&dir, "MintRemote.folder");
     assert_eq!(copy(&exe, |_| true), CopyKind::Portable, "no bundle");
     let (bundle, _) = bundle_in(&dir, "Tool.app");
     std::fs::write(bundle.join("Contents").join("nightjar"), b"").unwrap();
@@ -62,7 +62,7 @@ fn only_a_bundle_this_user_can_replace_is_a_mac_app() {
     );
     let (_, exe) = bundle_in(
         &dir.join("AppTranslocation").join("0A1B").join("d"),
-        "Nightjar.app",
+        "MintRemote.app",
     );
     assert_eq!(
         copy(&exe, |_| true),
@@ -70,7 +70,7 @@ fn only_a_bundle_this_user_can_replace_is_a_mac_app() {
         "macOS runs it from somewhere else"
     );
     assert_eq!(
-        copy(Path::new("Nightjar.app/Contents/MacOS/nightjar"), |_| true),
+        copy(Path::new("MintRemote.app/Contents/MacOS/nightjar"), |_| true),
         CopyKind::Portable,
         "a relative bundle path is never replaced"
     );
@@ -97,10 +97,10 @@ fn hdiutil_paths_and_process_names_are_hardened() {
     );
 
     assert!(is_nightjar_path(
-        b"/Applications/Nightjar.app/Contents/MacOS/nightjar"
+        b"/Applications/MintRemote.app/Contents/MacOS/nightjar"
     ));
     assert!(!is_nightjar_path(
-        b"/Applications/Nightjar.app/Contents/MacOS/nightjar-helper"
+        b"/Applications/MintRemote.app/Contents/MacOS/nightjar-helper"
     ));
     assert!(!is_nightjar_path(b"/bin/sleep"));
     assert!(!is_nightjar_path(b"nightjar"));
@@ -159,7 +159,7 @@ fn mark_of(folder: &Path) -> String {
 fn the_swap_puts_the_new_bundle_in_place_and_keeps_the_old_one() {
     let dir = folder("mac-swap");
     let (bundle, new, old) = (
-        dir.join("Nightjar.app"),
+        dir.join("MintRemote.app"),
         dir.join("work").join("new"),
         dir.join("work").join("old"),
     );
@@ -177,14 +177,14 @@ fn the_swap_puts_the_new_bundle_in_place_and_keeps_the_old_one() {
 fn a_swap_that_fails_leaves_the_bundle_as_it_was() {
     let dir = folder("mac-swap-undone");
     let (bundle, new, old) = (
-        dir.join("Nightjar.app"),
+        dir.join("MintRemote.app"),
         dir.join("work").join("new"),
         dir.join("work").join("old"),
     );
     marked(&bundle, "old");
     std::fs::create_dir_all(dir.join("work")).unwrap();
     let failure = swap(&new, &bundle, &old).unwrap_err();
-    assert!(failure.contains("Nightjar.app"), "{failure}");
+    assert!(failure.contains("MintRemote.app"), "{failure}");
     assert_eq!(mark_of(&bundle), "old", "moved aside and back");
     assert!(!old.exists() && !new.exists());
     // A non-directory `new` (regular file) is rejected before touching `bundle`.
@@ -247,7 +247,7 @@ mod on_a_mac {
                         "create",
                         "-ov",
                         "-volname",
-                        "Nightjar",
+                        "MintRemote",
                         "-format",
                         "UDZO",
                         "-srcfolder",
@@ -297,7 +297,7 @@ mod on_a_mac {
     fn this_users_own_bundle_in_a_folder_that_takes_entries_can_be_replaced() {
         use std::os::unix::fs::PermissionsExt;
         let dir = folder("mac-replaceable");
-        let (bundle, exe) = bundle_in(&dir, "Nightjar.app");
+        let (bundle, exe) = bundle_in(&dir, "MintRemote.app");
         assert!(replaceable(&bundle));
         assert_eq!(
             crate::self_update::detect_for_os("macos", &exe, None, None, None),
@@ -306,7 +306,7 @@ mod on_a_mac {
         assert!(!replaceable(&dir.join("Gone.app")));
         assert!(!replaceable(&exe), "a bundle is a folder");
         assert!(
-            !replaceable(Path::new("Nightjar.app")),
+            !replaceable(Path::new("MintRemote.app")),
             "a relative bundle path is refused"
         );
         // As on a mounted disk image, or in /Applications for a user who is no administrator.
@@ -332,7 +332,7 @@ mod on_a_mac {
         );
         let other = check(&good, "7.4.3", None).unwrap_err();
         assert!(
-            other.contains("7.4.2") && other.contains("not Nightjar 7.4.3"),
+            other.contains("7.4.2") && other.contains("not MintRemote 7.4.3"),
             "{other}"
         );
         assert!(
@@ -367,7 +367,7 @@ mod on_a_mac {
             std::fs::create_dir_all(folder).unwrap();
         }
         // Under the name its user gave it, which it keeps.
-        let installed = signed_bundle(&apps, "Nightjar 7.app", BUNDLE_ID, "7.0.0");
+        let installed = signed_bundle(&apps, "MintRemote 7.app", BUNDLE_ID, "7.0.0");
         signed_bundle(&source, IMAGE_APP, BUNDLE_ID, "7.4.2");
         std::os::unix::fs::symlink("/Applications", source.join("Applications")).unwrap();
         let image = dir.join("image.dmg");
@@ -382,9 +382,9 @@ mod on_a_mac {
         else {
             panic!("another version")
         };
-        assert!(refused.contains("not Nightjar 7.4.3"), "{refused}");
+        assert!(refused.contains("not MintRemote 7.4.3"), "{refused}");
         assert_eq!(version_of(&installed), "7.0.0");
-        assert_eq!(left_in(&apps), ["Nightjar 7.app"]);
+        assert_eq!(left_in(&apps), ["MintRemote 7.app"]);
         assert!(
             left_in(&update).is_empty(),
             "the image is unmounted and gone"
@@ -403,7 +403,7 @@ mod on_a_mac {
         );
         assert_eq!(
             (left_in(&apps), left_in(&update)),
-            (vec!["Nightjar 7.app".to_owned()], vec![])
+            (vec!["MintRemote 7.app".to_owned()], vec![])
         );
 
         std::fs::copy(&image, &part).unwrap();
@@ -442,7 +442,7 @@ mod on_a_mac {
         assert_eq!(
             version_of(&work.join("old")),
             "7.0.0",
-            "the one Nightjar is still running from stays"
+            "the one MintRemote is still running from stays"
         );
         assert!(left_in(&update).is_empty());
 
@@ -454,7 +454,7 @@ mod on_a_mac {
             .set_modified(std::time::SystemTime::now() - Duration::from_secs(7200))
             .unwrap();
         crate::self_update::remove_stale(&apps, false);
-        assert_eq!(left_in(&apps), ["Nightjar 7.app"]);
+        assert_eq!(left_in(&apps), ["MintRemote 7.app"]);
     }
 
     /// Nightjar was quit, or crashed, in the seconds its update had the image mounted.
@@ -494,7 +494,7 @@ mod on_a_mac {
         crate::self_update::remove_stale(&update, true);
         assert!(
             mounted(&mine) && mine.join(IMAGE_APP).is_dir(),
-            "the image of a Nightjar that is running stays"
+            "the image of a MintRemote that is running stays"
         );
         run(Command::new("/usr/bin/hdiutil").arg("detach").arg(&mine));
         assert!(unmounted(&mine), "nothing is mounted there any more");
@@ -556,7 +556,7 @@ mod on_a_mac {
         let dir = folder("mac-work-guard");
         let (apps, update) = (dir.join("Applications"), dir.join("update"));
         std::fs::create_dir_all(&update).unwrap();
-        let (installed, _) = bundle_in(&apps, "Nightjar.app");
+        let (installed, _) = bundle_in(&apps, "MintRemote.app");
         let part = update.join(".nightjar-update-1-0.part");
         let work = apps.join(".nightjar-update-1-0");
         // Pre-existing work directory: prepare fails create_dir and must NOT delete it.
@@ -590,7 +590,7 @@ mod on_a_mac {
         let dir = folder("mac-no-image");
         let (apps, update) = (dir.join("Applications"), dir.join("update"));
         std::fs::create_dir_all(&update).unwrap();
-        let (installed, _) = bundle_in(&apps, "Nightjar.app");
+        let (installed, _) = bundle_in(&apps, "MintRemote.app");
         let part = update.join(".nightjar-update-1-0.part");
         std::fs::write(&part, b"not an image").unwrap();
         let Err(Failure::Apply(failure)) =
@@ -611,11 +611,11 @@ mod on_a_mac {
             ),
             "nor is another asset"
         );
-        assert_eq!(left_in(&apps), ["Nightjar.app"]);
+        assert_eq!(left_in(&apps), ["MintRemote.app"]);
         assert!(left_in(&update).is_empty());
         // Without a copy beside it there is nothing to swap in, and Nightjar stays as it is.
         assert!(matches!(install(&part, &installed), Err(Failure::Apply(_))));
-        assert_eq!(left_in(&apps), ["Nightjar.app"]);
+        assert_eq!(left_in(&apps), ["MintRemote.app"]);
     }
 
     /// The real release up to the swap, with nothing opened: its disk image from GitHub is copied
@@ -629,8 +629,8 @@ mod on_a_mac {
         let dir = folder("mac-release");
         let (apps, update) = (dir.join("Applications"), dir.join("update"));
         std::fs::create_dir_all(&update).unwrap();
-        let installed = signed_bundle(&apps, "Nightjar.app", BUNDLE_ID, "0.0.1");
-        let net = crate::update_net::Native::new("Nightjar/test".into());
+        let installed = signed_bundle(&apps, "MintRemote.app", BUNDLE_ID, "0.0.1");
+        let net = crate::update_net::Native::new("MintRemote/test".into());
         let mut json = String::new();
         open(
             &net,
@@ -659,7 +659,7 @@ mod on_a_mac {
         assert_eq!(
             prepare(&part, &image, &installed, &progress.cancel),
             Ok(()),
-            "Nightjar.app of that version, whole"
+            "MintRemote.app of that version, whole"
         );
         eprintln!(
             "copied out of {} and checked in {:.1?}",
@@ -686,7 +686,7 @@ mod on_a_mac {
             );
         }
         eprintln!(
-            "{} is Nightjar {} now",
+            "{} is MintRemote {} now",
             installed.display(),
             release.version
         );

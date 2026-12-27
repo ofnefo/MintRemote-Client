@@ -392,7 +392,7 @@ impl App {
             ))
         } else if selected.is_some_and(|id| !profiles.entries.iter().any(|p| p.id == id)) {
             Some(tr(
-                "This profile is missing, so Nightjar uses your defaults and custom PC and game settings.",
+                "This profile is missing, so MintRemote uses your defaults and custom PC and game settings.",
             ))
         } else if profiles.automatic
             && profiles.home.is_some()
@@ -451,9 +451,9 @@ impl App {
             .and_then(|budget| budget.take_video_restored())
         {
             streaming.add_toast(if restored {
-                tr("Nightjar undid the last automatic change after video stopped.")
+                tr("MintRemote undid the last automatic change after video stopped.")
             } else {
-                tr("Video stopped, so Nightjar reconnected with simpler picture settings.")
+                tr("Video stopped, so MintRemote reconnected with simpler picture settings.")
             });
         }
         // Controllers this PC has no player slot for: said below the start's own notice.
@@ -1275,7 +1275,7 @@ impl App {
             let renderer_name = sdl::renderer_name(self.renderer);
             let diag = streaming.diagnostics_text(VERSION, &renderer_name);
             let header = format!(
-                "Nightjar {VERSION} / {} {}\nRenderer {renderer_name} (decoder setting {:?})\n\
+                "MintRemote {VERSION} / {} {}\nRenderer {renderer_name} (decoder setting {:?})\n\
                 Redacted logs, oldest line first; addresses, PC names, user folders, PINs and credentials are removed.\n\n\
                 Stream & device diagnostics:\n{diag}",
                 std::env::consts::OS,
@@ -1672,7 +1672,7 @@ impl App {
         }
         if deck_motion_off {
             streaming.add_toast(tr(
-                "The Steam Deck’s motion sensor is off, so the PC gets no motion. In Steam’s controller layout for Nightjar, choose a gyro behavior other than None and assign it to an unused back button.",
+                "The Steam Deck’s motion sensor is off, so the PC gets no motion. In Steam’s controller layout for MintRemote, choose a gyro behavior other than None and assign it to an unused back button.",
             ));
         }
         let gui = &mut self.gui;

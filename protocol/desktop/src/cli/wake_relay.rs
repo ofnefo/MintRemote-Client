@@ -204,9 +204,9 @@ fn identity(store: &Store) -> Result<Arc<ClientIdentity>, String> {
         .load_existing_client()
     {
         Ok(Some(identity)) => Ok(Arc::new(identity)),
-        Ok(None) => Err("this device has no pairing key yet; pair the PC in Nightjar first".into()),
+        Ok(None) => Err("this device has no pairing key yet; pair the PC in MintRemote first".into()),
         Err(e) => Err(format!(
-            "this device's pairing key cannot be read ({e}); open Nightjar once"
+            "this device's pairing key cannot be read ({e}); open MintRemote once"
         )),
     }
 }
@@ -221,7 +221,7 @@ pub fn run(relay: &WakeRelay, store: &Store) -> i32 {
         Ok(Some(lock)) => lock,
         Ok(None) => {
             return fail(
-                "another Nightjar wake relay is running in this settings folder; turn off \"Remote wake relay\" in Nightjar’s Settings › Streaming first".into(),
+                "another MintRemote wake relay is running in this settings folder; turn off \"Remote wake relay\" in MintRemote’s Settings › Streaming first".into(),
             );
         }
         Err(e) => return fail(e.to_string()),
@@ -252,7 +252,7 @@ pub fn run(relay: &WakeRelay, store: &Store) -> i32 {
     };
     catch_stop();
     say(&format!(
-        "Nightjar wake relay on {}; Ctrl-C stops it and keeps the enrollments",
+        "MintRemote wake relay on {}; Ctrl-C stops it and keeps the enrollments",
         lan.join(", ")
     ));
     let mut records = paired(store);
@@ -281,7 +281,7 @@ pub fn run(relay: &WakeRelay, store: &Store) -> i32 {
         }
     }
     if records.is_empty() {
-        say("no paired PC here yet: pair one in Nightjar, then start the relay again");
+        say("no paired PC here yet: pair one in MintRemote, then start the relay again");
     }
     peer.set_enrollments(driver.enrollments());
     let mut shown = RelayStatus::default();

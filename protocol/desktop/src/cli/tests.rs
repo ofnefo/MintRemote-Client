@@ -752,12 +752,12 @@ fn the_start_waits_for_the_replace_prompt_and_its_cancel_closes() {
 fn a_message_or_an_unreachable_pc_fails_the_start_at_once() {
     let mut c = cli(Some("Steam"), false);
     let message = Seen {
-        message: Some("Nightjar's identity: could not be read".into()),
+        message: Some("MintRemote's identity: could not be read".into()),
         ..seen(false, AppsSeen::NotLoaded)
     };
     assert_eq!(
         c.next(&message),
-        Step::Fail("Nightjar's identity: could not be read".into())
+        Step::Fail("MintRemote's identity: could not be read".into())
     );
     let mut c = cli(Some("Steam"), false);
     let mut offline = seen(false, AppsSeen::NotLoaded);

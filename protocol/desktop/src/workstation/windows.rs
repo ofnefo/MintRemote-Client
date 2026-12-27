@@ -509,7 +509,7 @@ impl NativeWindowBackend for SdlWindowBackend {
         if unsafe { SDL_WasInit(SDL_INIT_VIDEO) } & SDL_INIT_VIDEO == 0 {
             return Err("SDL video subsystem is not initialized".to_owned());
         }
-        let title = CString::new(desc.title.as_str()).unwrap_or_else(|_| c"Nightjar Work".into());
+        let title = CString::new(desc.title.as_str()).unwrap_or_else(|_| c"MintRemote Work".into());
         let width = desc.bounds.width.clamp(160, 16_384) as i32;
         let height = desc.bounds.height.clamp(120, 16_384) as i32;
         let mut flags = SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY;
@@ -890,7 +890,7 @@ impl<B: NativeWindowBackend> MultiWindowManager<B> {
         Self {
             backend,
             presentation,
-            title: "Nightjar Work".to_owned(),
+            title: "MintRemote Work".to_owned(),
             surfaces: BTreeMap::new(),
             handle_to_surface: BTreeMap::new(),
         }
@@ -898,7 +898,7 @@ impl<B: NativeWindowBackend> MultiWindowManager<B> {
 
     /// The PC only numbers its windows, and nobody knows them by these numbers.
     pub fn name_pc(&mut self, name: &str) {
-        self.title = format!("Nightjar Work · {name}");
+        self.title = format!("MintRemote Work · {name}");
     }
 
     #[cfg(test)]
@@ -2120,10 +2120,10 @@ mod tests {
         let title = |manager: &MultiWindowManager<_>| {
             manager.descriptor(desktop.key).unwrap().title.clone()
         };
-        assert_eq!(title(&manager), "Nightjar Work · WorkPC");
+        assert_eq!(title(&manager), "MintRemote Work · WorkPC");
 
-        manager.set_surface_title(desktop.key, "Nightjar Work · Notepad".to_owned());
-        assert_eq!(title(&manager), "Nightjar Work · Notepad");
+        manager.set_surface_title(desktop.key, "MintRemote Work · Notepad".to_owned());
+        assert_eq!(title(&manager), "MintRemote Work · Notepad");
     }
 
     /// The PC's next list: with every list each of these windows has a new incarnation.
@@ -2260,7 +2260,7 @@ mod tests {
         );
         let [editor, browser] = [10, 20].map(|n| manager.handle_for(key(n, 1)).unwrap());
         manager.focus_surface(&mut controller, key(10, 1)).unwrap();
-        manager.set_surface_title(key(10, 1), "Nightjar Work · Notepad".to_owned());
+        manager.set_surface_title(key(10, 1), "MintRemote Work · Notepad".to_owned());
         manager.handle_move(key(10, 1), 700, 50);
         manager.update_local_viewport(key(10, 1), 900, 600);
         for window in [10, 20] {
@@ -2289,7 +2289,7 @@ mod tests {
         };
         assert_eq!((desc.key, desc.view_size), (key(10, 2), own));
         assert!(desc.focused && desc.presented_revision.is_none());
-        assert_eq!(desc.title, "Nightjar Work · Notepad");
+        assert_eq!(desc.title, "MintRemote Work · Notepad");
 
         // It closes, then the browser does.
         let dialog = manager.handle_for(key(30, 2)).unwrap();

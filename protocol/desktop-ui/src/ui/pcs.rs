@@ -228,22 +228,22 @@ fn away_advice_words(advice: Advice) -> &'static str {
 pub(super) fn away_readiness_words(readiness: Readiness) -> &'static str {
     match readiness {
         Readiness::Ready => tr(
-            "Ready to play away from home: Nightjar reaches this PC over the internet by itself while the PC is on. Try it once from another network before you need it.",
+            "Ready to play away from home: MintRemote reaches this PC over the internet by itself while the PC is on. Try it once from another network before you need it.",
         ),
         Readiness::TurnOnHere => tr(
-            "This PC can be reached over the internet, but that’s off on this device. Turn on Play over the internet in Nightjar’s settings.",
+            "This PC can be reached over the internet, but that’s off on this device. Turn on Play over the internet in MintRemote’s settings.",
         ),
         Readiness::TurnOnPc => tr(
-            "One step is left on the PC: turn on Play over the internet in its web UI, under Settings › Network, and restart its streaming app. Then open Nightjar once at home.",
+            "One step is left on the PC: turn on Play over the internet in its web UI, under Settings › Network, and restart its streaming app. Then open MintRemote once at home.",
         ),
         Readiness::ConnectAtHome => tr(
-            "Almost ready: open Nightjar once on your home network while the PC is on. After that, this device can reach the PC from other networks.",
+            "Almost ready: open MintRemote once on your home network while the PC is on. After that, this device can reach the PC from other networks.",
         ),
         Readiness::NotOffered => tr(
             "This PC’s streaming app doesn’t offer Play over the internet. To play away from home, use a VPN such as Tailscale on the PC and on this device.",
         ),
         Readiness::AddressChosen => tr(
-            "Not ready yet: Nightjar only tries the address you chose for this PC, and that one works only at home. Set Connection address to Automatic.",
+            "Not ready yet: MintRemote only tries the address you chose for this PC, and that one works only at home. Set Connection address to Automatic.",
         ),
     }
 }

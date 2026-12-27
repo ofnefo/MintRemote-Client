@@ -241,7 +241,7 @@ pub(super) fn draw_controls_sections(
             rows,
             &[],
             "Stream hotkeys",
-            "Local Nightjar shortcuts during a stream (such as opening Control Center). Change any shortcut that conflicts with a game.",
+            "Local MintRemote shortcuts during a stream (such as opening Control Center). Change any shortcut that conflicts with a game.",
             |ui, _| {
                 let hotkeys = quiet_button(ui, "Change");
                 if hotkeys.clicked() {
@@ -373,7 +373,7 @@ pub(super) fn draw_controls_sections(
         &["work_shortcut_mode"],
         en("Work shortcut routing"),
         en(
-            "Smart routes shortcuts like Ctrl+C and Alt+Tab to the remote PC while keeping window and Nightjar shortcuts local. Pick Remote to send almost everything to the PC, or Local to keep desktop shortcuts on this device.",
+            "Smart routes shortcuts like Ctrl+C and Alt+Tab to the remote PC while keeping window and MintRemote shortcuts local. Pick Remote to send almost everything to the PC, or Local to keep desktop shortcuts on this device.",
         ),
         |ui, s| {
             widgets::choice(
@@ -535,7 +535,7 @@ pub(super) fn draw_controls_sections(
         rows,
         &["mic_input_device"],
         "Microphone device",
-        "Choose which microphone is sent to the PC. System default follows your OS input; picking a specific device bypasses system echo cancellation (Windows' Voice Capture DSP and Linux's echo-cancel module), and Nightjar says so in a notice.",
+        "Choose which microphone is sent to the PC. System default follows your OS input; picking a specific device bypasses system echo cancellation (Windows' Voice Capture DSP and Linux's echo-cancel module), and MintRemote says so in a notice.",
         |ui, s| {
             let devices = (crate::platform_hooks::hooks().audio_recording_devices)();
             let shown = if s.mic_input_device.is_empty() {
@@ -998,7 +998,7 @@ pub(super) fn draw_controls_sections(
         rows,
         &["wake_on_lan"],
         "Wake-on-LAN",
-        "Allows Nightjar to send Wake-on-LAN packets to wake sleeping PCs. Turn off to prevent all Wake-on-LAN packets.",
+        "Allows MintRemote to send Wake-on-LAN packets to wake sleeping PCs. Turn off to prevent all Wake-on-LAN packets.",
         |ui, s| toggle(ui, &mut s.wake_on_lan),
     );
     setting_row(
@@ -1016,7 +1016,7 @@ pub(super) fn draw_controls_sections(
         rows,
         &["stream_tips"],
         "Stream tips",
-        "Nightjar can apply tips to settings on Auto and offer Undo on Home. You decide whether to apply other tips. Measurements stay on this device and are deleted when you turn this off.",
+        "MintRemote can apply tips to settings on Auto and offer Undo on Home. You decide whether to apply other tips. Measurements stay on this device and are deleted when you turn this off.",
         |ui, s| toggle(ui, &mut s.stream_tips),
     );
     rows.group("");
@@ -1126,7 +1126,7 @@ pub(super) fn draw_controls_sections(
             rows,
             &["language"],
             "Language",
-            "Display language for Nightjar menus.",
+            "Display language for MintRemote menus.",
             |ui, s| {
                 Combo::from_id_salt("language")
                     .selected_text(drawable_language_name(ui, s.language))
@@ -1225,7 +1225,7 @@ pub(super) fn draw_controls_sections(
                 rows,
                 &[],
                 "Check for updates now",
-                "Check immediately for a newer Nightjar release.",
+                "Check immediately for a newer MintRemote release.",
                 |ui, _| {
                     let checking = matches!(ctx.update_status, UpdateCheckStatus::Checking);
                     let label = if checking {
@@ -1268,7 +1268,7 @@ pub(super) fn draw_controls_sections(
             rows,
             &[],
             "PIN lock",
-            "Require a PIN to open Nightjar or start a stream.",
+            "Require a PIN to open MintRemote or start a stream.",
             |ui, _| {
                 let set = ctx.pin.as_ref().is_some_and(|p| p.store.has_pin());
                 let button = quiet_button(
@@ -1310,7 +1310,7 @@ pub(super) fn draw_controls_sections(
             rows,
             &[],
             "Restore a backup",
-            "Brings over what Nightjar saved on another Windows, Linux or Mac computer. Backups from Android don’t fit here.",
+            "Brings over what MintRemote saved on another Windows, Linux or Mac computer. Backups from Android don’t fit here.",
             |ui, _| {
                 let button = quiet_button(ui, "Choose file");
                 if button.clicked() {
@@ -1338,7 +1338,7 @@ pub(super) fn draw_controls_sections(
                 rows,
                 &[],
                 "Launch at sign-in",
-                "Start Nightjar automatically when you sign in to your computer.",
+                "Start MintRemote automatically when you sign in to your computer.",
                 |ui, _| {
                     let mut wanted = on;
                     let response = toggle(ui, &mut wanted);
@@ -1355,7 +1355,7 @@ pub(super) fn draw_controls_sections(
             rows,
             &["windowed_launcher"],
             "Windowed launcher",
-            "Keep Nightjar menus in a regular window even when streams use Fullscreen or Borderless. Handy for moving Nightjar between monitors.",
+            "Keep MintRemote menus in a regular window even when streams use Fullscreen or Borderless. Handy for moving MintRemote between monitors.",
             |ui, s| toggle(ui, &mut s.windowed_launcher),
         );
         setting_row(
@@ -1364,7 +1364,7 @@ pub(super) fn draw_controls_sections(
             rows,
             &["minimize_to_tray"],
             "Minimize to system tray",
-            "Hides Nightjar to the system tray when closing the window instead of quitting, keeping the LAN wake relay running in the background. Use Quit in the tray menu to exit. On Linux desktops with no tray watcher (org.kde.StatusNotifierWatcher), closing quits instead — there would be no icon to reopen from.",
+            "Hides MintRemote to the system tray when closing the window instead of quitting, keeping the LAN wake relay running in the background. Use Quit in the tray menu to exit. On Linux desktops with no tray watcher (org.kde.StatusNotifierWatcher), closing quits instead — there would be no icon to reopen from.",
             |ui, s| toggle(ui, &mut s.minimize_to_tray),
         );
         // Home's card size, which a PC's library and All games follow too: Small or Medium.
@@ -1402,7 +1402,7 @@ pub(super) fn draw_controls_sections(
             s,
             rows,
             &["games_outside"],
-            "Show games outside Nightjar",
+            "Show games outside MintRemote",
             "Your PCs’ games appear in this device’s own search, where a tap opens its page. Their names stay on this device. A PIN lock turns this off.",
             |ui, s| toggle(ui, &mut s.games_outside),
         );
@@ -1504,7 +1504,7 @@ pub(super) fn draw_controls_sections(
             rows,
             &[],
             "Logs",
-            "Open the folder containing Nightjar's log files.",
+            "Open the folder containing MintRemote's log files.",
             |ui, _| {
                 let button = quiet_button(ui, "Open logs folder");
                 if button.clicked() {
@@ -1614,7 +1614,7 @@ pub(super) fn draw_controls_sections(
 fn wake_relay_status_note(status: &WakeRelayView) -> Option<(String, bool)> {
     if status.conflict {
         return Some((
-            tr("Already running outside Nightjar (nightjar wake-relay).").to_owned(),
+            tr("Already running outside MintRemote (nightjar wake-relay).").to_owned(),
             true,
         ));
     }

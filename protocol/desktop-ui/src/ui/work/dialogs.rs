@@ -147,7 +147,7 @@ fn show_words(ui: &mut Ui, dialog: &WorkDialog) {
             rows::body(
                 ui,
                 tr(
-                    "By default the app opens a separate copy. If you move a document, Nightjar checks that it opened in Work before offering to close the original on the PC.",
+                    "By default the app opens a separate copy. If you move a document, MintRemote checks that it opened in Work before offering to close the original on the PC.",
                 ),
                 plain,
             );

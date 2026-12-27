@@ -964,7 +964,7 @@ fn waking_shows_the_pc_and_cancel_stops_it() {
     f.l.ask(Dialog::WakeFailed {
         host: id,
         title: "Could not wake the PC".into(),
-        body: "Nightjar could not reach your wake relay (Living Room NUC). Check that it is on and online, then try again.".into(),
+        body: "MintRemote could not reach your wake relay (Living Room NUC). Check that it is on and online, then try again.".into(),
     });
     f.settle();
     assert!(f.drawn.iter().any(|t| t == "Retry"), "{:?}", f.drawn);

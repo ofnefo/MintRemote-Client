@@ -1,3 +1,7 @@
+> **MintRemote** — клиент MintOS, форк [Nightjar](https://github.com/RamazanKara/nightjar)
+> под GPL-3.0. Исходники форка: <https://github.com/OFNEFO/MintRemote-Client>.
+> Авторские права, атрибуция и лицензия upstream сохранены.
+
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/wordmark-dark.png">

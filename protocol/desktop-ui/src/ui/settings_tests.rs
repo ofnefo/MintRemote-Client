@@ -1062,7 +1062,7 @@ fn the_troubleshooting_card_says_which_program_it_needs() {
     assert!(
         shows(
             &f,
-            "The assistant needs the program rubylight-mcp. It comes with Rubylight’s installer, not with Nightjar."
+            "The assistant needs the program rubylight-mcp. It comes with Rubylight’s installer, not with MintRemote."
         ),
         "{:?}",
         f.drawn

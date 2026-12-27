@@ -864,7 +864,7 @@ fn a_codec_this_device_does_not_decode_is_told_with_the_one_streamed() {
         codec_fallback(&av1_hdr, all, hevc_all, 0, VIDEO_FORMAT_H265_MAIN10, false).expect("told");
     assert_eq!(
         notice,
-        "This device doesn’t decode AV1 10-bit, so Nightjar uses HEVC Main10."
+        "This device doesn’t decode AV1 10-bit, so MintRemote uses HEVC Main10."
     );
     assert!(
         log.contains("AV1 10-bit was chosen") && log.ends_with("streaming HEVC Main10"),
@@ -878,7 +878,7 @@ fn a_codec_this_device_does_not_decode_is_told_with_the_one_streamed() {
         codec_fallback(&av1, all, hevc_all, 0, VIDEO_FORMAT_H265, false)
             .map(|(_, n)| n)
             .as_deref(),
-        Some("This device doesn’t decode AV1, so Nightjar uses HEVC.")
+        Some("This device doesn’t decode AV1, so MintRemote uses HEVC.")
     );
     let hevc = Settings {
         codec: CodecPreference::Hevc,
@@ -888,7 +888,7 @@ fn a_codec_this_device_does_not_decode_is_told_with_the_one_streamed() {
         codec_fallback(&hevc, all, 0, 0, VIDEO_FORMAT_H264, false)
             .map(|(_, n)| n)
             .as_deref(),
-        Some("This device doesn’t decode HEVC, so Nightjar uses H.264.")
+        Some("This device doesn’t decode HEVC, so MintRemote uses H.264.")
     );
     // Nothing to tell: it decodes, it streams, the PC doesn't encode it, or no codec was chosen.
     assert_eq!(
@@ -922,7 +922,7 @@ fn a_codec_this_device_does_not_decode_is_told_with_the_one_streamed() {
     });
     assert_eq!(
         german.map(|(_, n)| n).as_deref(),
-        Some("Dieses Gerät dekodiert HEVC nicht, daher nutzt Nightjar H.264.")
+        Some("Dieses Gerät dekodiert HEVC nicht, daher nutzt MintRemote H.264.")
     );
 }
 
@@ -944,7 +944,7 @@ fn packed_full_chroma_on_av1_that_streams_hevc_is_told() {
     let (log, notice) = codec_fallback(&packed, 0, 0, 0, VIDEO_FORMAT_H265, true).expect("told");
     assert_eq!(
         notice,
-        "4:4:4 full color cannot run AV1 with this PC and device, so Nightjar uses HEVC."
+        "4:4:4 full color cannot run AV1 with this PC and device, so MintRemote uses HEVC."
     );
     assert!(
         log.contains("full chroma") && log.ends_with("streaming HEVC"),
@@ -960,7 +960,7 @@ fn packed_full_chroma_on_av1_that_streams_hevc_is_told() {
             .map(|(_, n)| n)
             .as_deref(),
         Some(
-            "4:4:4 full color cannot run AV1 10-bit with this PC and device, so Nightjar uses HEVC Main10."
+            "4:4:4 full color cannot run AV1 10-bit with this PC and device, so MintRemote uses HEVC Main10."
         )
     );
     // AV1 packed at either depth, and HEVC packed chosen, need no word (8-bit has its own notice).
@@ -992,7 +992,7 @@ fn packed_full_chroma_on_av1_that_streams_hevc_is_told() {
     assert_eq!(
         german.map(|(_, n)| n).as_deref(),
         Some(
-            "4:4:4-Vollfarbe geht mit diesem PC und Gerät nicht mit AV1, daher nutzt Nightjar HEVC."
+            "4:4:4-Vollfarbe geht mit diesem PC und Gerät nicht mit AV1, daher nutzt MintRemote HEVC."
         )
     );
 }
@@ -1029,7 +1029,7 @@ fn ten_bit_sdr_and_4_4_4_that_only_hevc_carries_stream_hevc_and_say_why() {
         )
         .map(|(_, n)| n)
         .as_deref(),
-        Some("This device doesn’t decode AV1 10-bit, so Nightjar uses HEVC Main10.")
+        Some("This device doesn’t decode AV1 10-bit, so MintRemote uses HEVC Main10.")
     );
     let yuv444 = Settings {
         sdr_10bit: false,
@@ -1061,7 +1061,7 @@ fn ten_bit_sdr_and_4_4_4_that_only_hevc_carries_stream_hevc_and_say_why() {
         )
         .map(|(_, n)| n)
         .as_deref(),
-        Some("This device doesn’t decode AV1 4:4:4, so Nightjar uses HEVC 4:4:4.")
+        Some("This device doesn’t decode AV1 4:4:4, so MintRemote uses HEVC 4:4:4.")
     );
     // A PC without AV1 Main10 makes way too, unsaid as with HDR; AV1 that carries it keeps AV1.
     let no_av1_main10 = COLOR_SCM & !SCM_AV1_MAIN10;
@@ -1223,7 +1223,7 @@ fn a_chosen_pyrowave_that_does_not_stream_is_logged_and_told() {
     );
     assert_eq!(
         notice,
-        "This PC doesn’t offer PyroWave, so Nightjar uses HEVC."
+        "This PC doesn’t offer PyroWave, so MintRemote uses HEVC."
     );
     // Offered, and the PC picked another codec.
     let (log, notice) =
@@ -1234,7 +1234,7 @@ fn a_chosen_pyrowave_that_does_not_stream_is_logged_and_told() {
     );
     assert_eq!(
         notice,
-        "This PC doesn’t offer PyroWave, so Nightjar uses H.264."
+        "This PC doesn’t offer PyroWave, so MintRemote uses H.264."
     );
     let (log, _) = fallback(
         CodecPreference::PyroWave,
@@ -1296,7 +1296,7 @@ fn a_chosen_pyrowave_that_does_not_stream_is_logged_and_told() {
     });
     assert_eq!(
         german.as_deref(),
-        Some("Dieser PC bietet PyroWave nicht an, daher nutzt Nightjar HEVC.")
+        Some("Dieser PC bietet PyroWave nicht an, daher nutzt MintRemote HEVC.")
     );
 }
 

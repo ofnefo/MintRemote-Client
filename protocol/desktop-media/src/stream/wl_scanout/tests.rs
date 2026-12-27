@@ -138,7 +138,7 @@ fn a_gamma22_blending_space_is_drawn_in_as_it_is() {
     assert_eq!(label.reference(&preferred), 250);
     assert_eq!(
         describe_label(label, &preferred),
-        "Nightjar's, the compositor's blending space drawn in gamma 2.2 (gamma 2.2 BT.2020, reference 250 nits, peak 700 nits, minimum 0.0050 nits)"
+        "MintRemote's, the compositor's blending space drawn in gamma 2.2 (gamma 2.2 BT.2020, reference 250 nits, peak 700 nits, minimum 0.0050 nits)"
     );
     // It takes the preferred description itself: no parametric support needed.
     let intent_only = ColorSupport {
@@ -196,7 +196,7 @@ fn with_the_gamma22_switch_off_the_blending_space_gets_pq_at_its_reference_and_p
     assert_eq!(label.reference(&kwin_6_8_hdr_preferred()), 250);
     assert_eq!(
         describe_label(label, &kwin_6_8_hdr_preferred()),
-        "Nightjar's, PQ BT.2020 at the output's reference 250 nits and peak 700 nits"
+        "MintRemote's, PQ BT.2020 at the output's reference 250 nits and peak 700 nits"
     );
     // The target volume's peak wins over the primary volume's.
     let with_target = DescriptionInfo {
@@ -243,7 +243,7 @@ fn brightness_that_follows_the_desktop_gets_the_drivers_reference_and_the_conten
     assert_eq!(label.reference(&preferred), 203);
     assert_eq!(
         describe_label(label, &preferred),
-        "Nightjar's, PQ BT.2020 at the default reference 203 nits with MaxCLL 1000 nits (brightness follows the desktop)"
+        "MintRemote's, PQ BT.2020 at the default reference 203 nits with MaxCLL 1000 nits (brightness follows the desktop)"
     );
     let unknown = desktop(false, None).unwrap();
     assert_eq!(
@@ -257,7 +257,7 @@ fn brightness_that_follows_the_desktop_gets_the_drivers_reference_and_the_conten
     );
     assert_eq!(
         describe_label(unknown, &preferred),
-        "Nightjar's, PQ BT.2020 at the default reference 203 nits (brightness follows the desktop)"
+        "MintRemote's, PQ BT.2020 at the default reference 203 nits (brightness follows the desktop)"
     );
     // A PQ preferred description is not taken as it is either: its reference is the output's.
     let pq = DescriptionInfo {
@@ -507,7 +507,7 @@ fn the_launcher_draws_its_white_at_the_described_reference() {
     let ours = launcher_color_scale(true, false, 250.0, true, true, 250.0 / 80.0);
     assert!(
         (ours - 1.0).abs() < 1e-6,
-        "Nightjar's description has the output's reference: {ours}"
+        "MintRemote's description has the output's reference: {ours}"
     );
     assert_eq!(
         launcher_color_scale(true, false, 203.0, false, true, 3.125),
@@ -723,7 +723,7 @@ fn the_line_with_nightjars_description_and_nothing_against_it() {
         kde: false,
     }
     .line();
-    assert!(line.contains("HDR description Nightjar's, the compositor's preferred one (PQ BT.2020, reference 203 nits, peak 800 nits, minimum 0.0050 nits)"), "{line}");
+    assert!(line.contains("HDR description MintRemote's, the compositor's preferred one (PQ BT.2020, reference 203 nits, peak 800 nits, minimum 0.0050 nits)"), "{line}");
     assert!(line.contains("made again 1 times for it; tearing on (Immediate, the driver's async hint); nothing seen against direct scanout"), "{line}");
 }
 
@@ -756,7 +756,7 @@ fn the_line_with_nightjars_blending_space_has_nothing_against_it() {
         kde: true,
     }
     .line();
-    assert!(line.contains("HDR description Nightjar's, the compositor's blending space drawn in gamma 2.2 (gamma 2.2 BT.2020, reference 250 nits"), "{line}");
+    assert!(line.contains("HDR description MintRemote's, the compositor's blending space drawn in gamma 2.2 (gamma 2.2 BT.2020, reference 250 nits"), "{line}");
     assert!(
         line.contains("swapchain XB30 (HDR10 pass-through)"),
         "{line}"
@@ -801,7 +801,7 @@ fn the_line_says_a_description_that_follows_the_desktop_scales_each_frame() {
         line.contains("the surface is PQ and the compositor blends in gamma 2.2"),
         "{line}"
     );
-    assert!(line.contains("Nightjar's description puts reference white at 203 nits and the output's is 250, so the compositor scales each frame"), "{line}");
+    assert!(line.contains("MintRemote's description puts reference white at 203 nits and the output's is 250, so the compositor scales each frame"), "{line}");
 }
 
 /// The binding against a real compositor: the probe's globals, preferred description and

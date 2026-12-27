@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--
-        Nightjar palette: ink-violet neutrals and Rubylight Ruby, all from the design tokens (design_tokens.xml)
+        MintRemote palette: ink-violet neutrals and Rubylight Ruby, all from the design tokens (design_tokens.xml)
         except the outlines, which only draw 3:1 lines. Ruby marks the one primary action and what is on. A selected
         tab, row or chip is neutral, so secondary and tertiary are neutrals too.
     -->

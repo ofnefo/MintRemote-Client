@@ -1760,7 +1760,7 @@ impl VideoDecoder for Decoder {
             |line| eprintln!("nightjar: {line}"),
         );
         self.decoder = None;
-        watch.next("closing Nightjar's own video decoder");
+        watch.next("closing MintRemote's own video decoder");
         #[cfg(any(target_os = "macos", target_os = "ios", target_os = "tvos"))]
         {
             self.vt_direct = None;

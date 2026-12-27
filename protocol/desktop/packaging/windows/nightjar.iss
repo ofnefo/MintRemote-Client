@@ -57,7 +57,7 @@
 [Setup]
 ; The AppId ties upgrades and the uninstall entry together: never change it.
 AppId={{6A3C8F12-5E7B-4D2A-9C41-7B0E8D3F2A65}
-AppName=Nightjar
+AppName=MintRemote
 AppVersion={#AppVersion}
 AppVerName=Nightjar {#AppVersion}
 AppPublisher=RamazanKara
@@ -91,7 +91,7 @@ SetupIconFile=..\icons\nightjar.ico
 WizardImageFile=..\icons\wizard.png
 WizardSmallImageFile=..\icons\128.png
 UninstallDisplayIcon={app}\nightjar.ico
-UninstallDisplayName=Nightjar
+UninstallDisplayName=MintRemote
 ; A running Nightjar is closed (Restart Manager) before its files are replaced.
 CloseApplications=yes
 ; But never a stream, in any Nightjar process: Setup stops before it deletes anything. The same
@@ -154,11 +154,11 @@ Root: HKCU; Subkey: "Software\Classes\rubylight\shell\open\command"; ValueType: 
 Root: HKCU; Subkey: "Software\Nightjar"; ValueType: string; ValueName: "InstalledBy"; ValueData: "{param:INSTALLEDBY}"; Flags: uninsdeletevalue uninsdeletekeyifempty; Check: HasInstalledBy
 
 [Icons]
-Name: "{autoprograms}\Nightjar"; Filename: "{app}\nightjar.exe"; IconFilename: "{app}\nightjar.ico"; Comment: "Stream games from your PC"
-Name: "{autodesktop}\Nightjar"; Filename: "{app}\nightjar.exe"; IconFilename: "{app}\nightjar.ico"; Comment: "Stream games from your PC"; Tasks: desktopicon
+Name: "{autoprograms}\MintRemote"; Filename: "{app}\nightjar.exe"; IconFilename: "{app}\nightjar.ico"; Comment: "Stream games from your PC"
+Name: "{autodesktop}\MintRemote"; Filename: "{app}\nightjar.exe"; IconFilename: "{app}\nightjar.ico"; Comment: "Stream games from your PC"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\nightjar.exe"; Parameters: "--after-setup"; Description: "{cm:LaunchProgram,Nightjar}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\nightjar.exe"; Parameters: "--after-setup"; Description: "{cm:LaunchProgram,MintRemote}"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
 ; Where Update now keeps a setup while it runs (update_dir in self_update.rs).

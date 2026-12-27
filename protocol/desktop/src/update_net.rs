@@ -539,7 +539,7 @@ mod tests {
             }
         });
 
-        let net = Native::new("Nightjar/test".into());
+        let net = Native::new("MintRemote/test".into());
         let url = Url {
             secure: false,
             host: "127.0.0.1".into(),

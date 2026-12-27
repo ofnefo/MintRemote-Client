@@ -380,7 +380,7 @@ pub(super) fn codec_fallback(
                 "nightjar: {asked} was chosen with full chroma, but this PC and device have no packed {asked} mode in common; streaming {streamed}"
             ),
             trf(
-                "4:4:4 full color cannot run {} with this PC and device, so Nightjar uses {}.",
+                "4:4:4 full color cannot run {} with this PC and device, so MintRemote uses {}.",
                 &[&asked, &streamed],
             ),
         ));
@@ -430,7 +430,7 @@ pub(super) fn codec_fallback(
             "nightjar: {asked} was chosen, but no hardware decoder here decodes it; streaming {streamed}"
         ),
         trf(
-            "This device doesn’t decode {}, so Nightjar uses {}.",
+            "This device doesn’t decode {}, so MintRemote uses {}.",
             &[&asked, &streamed],
         ),
     ))
@@ -735,7 +735,7 @@ pub(super) fn pyrowave_fallback(
             )
         } else {
             trf(
-                "This PC doesn’t offer PyroWave, so Nightjar uses {}.",
+                "This PC doesn’t offer PyroWave, so MintRemote uses {}.",
                 &[&name],
             )
         },

@@ -57,7 +57,7 @@ impl Missing {
         match self {
             Self::Usbip => tr("Webcams and audio devices are forwarded by Linux’s USB/IP tools, which aren’t installed. Install your distribution’s usbip package (on Ubuntu: linux-tools-generic), then press Refresh.").to_owned(),
             Self::Pkexec => tr("Webcams and audio devices need pkexec to ask for your password, which isn’t installed. Install your distribution’s pkexec or polkit package, then press Refresh.").to_owned(),
-            Self::Flatpak => tr("Webcams and audio devices can’t be forwarded from the Flatpak. Use the .deb, .rpm or AppImage of Nightjar for them.").to_owned(),
+            Self::Flatpak => tr("Webcams and audio devices can’t be forwarded from the Flatpak. Use the .deb, .rpm or AppImage of MintRemote for them.").to_owned(),
         }
     }
 }

@@ -125,7 +125,7 @@ impl crate::App {
             Some(link) if crate::sdl::copy_text(&link) => self.launcher.toast(tr("Link copied")),
             Some(_) => self.launcher.message(
                 tr("Could not copy the link"),
-                tr("Nightjar cannot reach a clipboard here."),
+                tr("MintRemote cannot reach a clipboard here."),
             ),
             None => self.launcher.toast(tr("Could not copy the link")),
         }
@@ -158,7 +158,7 @@ impl crate::App {
                 return refused(
                     &mut self.launcher,
                     tr(
-                        "A newer Nightjar made this link. Update Nightjar, then open the link again.",
+                        "A newer MintRemote made this link. Update MintRemote, then open the link again.",
                     ),
                 );
             }
@@ -192,7 +192,7 @@ impl crate::App {
             Action::NoGame => refused(
                 &mut self.launcher,
                 tr(
-                    "Nightjar doesn’t know this game on that PC. Open the PC in Nightjar once, then open the link again.",
+                    "MintRemote doesn’t know this game on that PC. Open the PC in MintRemote once, then open the link again.",
                 ),
             ),
             Action::NotPaired => {

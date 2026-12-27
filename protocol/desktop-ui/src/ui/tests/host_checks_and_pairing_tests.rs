@@ -175,7 +175,7 @@ fn the_page_pairing_opens_says_that_everything_is_ready() {
 /// What the setup card says under its title for the PC `name`.
 fn setup_card_line(name: &str) -> String {
     format!(
-        "Choose a game to play it. Nightjar has already picked the settings for this device and {name}, so you don’t need to change anything."
+        "Choose a game to play it. MintRemote has already picked the settings for this device and {name}, so you don’t need to change anything."
     )
 }
 

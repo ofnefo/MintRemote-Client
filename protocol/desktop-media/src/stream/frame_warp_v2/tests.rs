@@ -309,7 +309,7 @@ fn a_pc_with_an_older_frame_warp_gets_none_and_the_player_is_told_to_update() {
     );
     let refused = Refusal::of(older.availability(Feature::FrameWarp));
     assert_eq!(refused, Refusal::UpdateHost);
-    let update = "Frame Warp needs the current version of Nightjar and of the PC’s streaming app, so this stream runs without it.";
+    let update = "Frame Warp needs the current version of MintRemote and of the PC’s streaming app, so this stream runs without it.";
     let mut record = HostRecord::default();
     assert_eq!(
         frame_warp_notice(&mut record, false, refused),
@@ -322,7 +322,7 @@ fn a_pc_with_an_older_frame_warp_gets_none_and_the_player_is_told_to_update() {
     );
     assert_eq!(
         refused.line(Wording::English).as_deref(),
-        Some("needs the current version of Nightjar and of the PC’s streaming app")
+        Some("needs the current version of MintRemote and of the PC’s streaming app")
     );
     // A PC that offers none is told so, and a current one runs it.
     let none = pc("");

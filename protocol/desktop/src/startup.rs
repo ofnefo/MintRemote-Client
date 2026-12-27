@@ -515,7 +515,7 @@ pub(crate) fn message_box(flags: SDL_MessageBoxFlags, text: &str) {
     unsafe {
         SDL_ShowSimpleMessageBox(
             flags,
-            c"Nightjar".as_ptr(),
+            c"MintRemote".as_ptr(),
             text.as_ptr(),
             std::ptr::null_mut(),
         )
@@ -939,7 +939,7 @@ pub(crate) fn clear_picked_copies(temp: &std::path::Path) {
 
 /// Sets SDL hints, resolves Linux KMS/desktop backend selection, and initializes SDL subsystems.
 pub(crate) fn init_sdl() -> Result<(), String> {
-    sdl::set_hint(SDL_HINT_APP_NAME, c"Nightjar");
+    sdl::set_hint(SDL_HINT_APP_NAME, c"MintRemote");
     sdl::set_hint(SDL_HINT_APP_ID, c"io.github.ramazankara.nightjar");
     #[cfg(windows)]
     {
@@ -1060,7 +1060,7 @@ pub(crate) fn init_sdl() -> Result<(), String> {
                     kms::Session::read(|name| std::env::var_os(name), kms::socket_connectable);
                 if !session.any() {
                     return Err(format!(
-                        "{} Nightjar also needs its desktop runtime libraries, which SDL loads at run time (see LINUX-RUNTIME.txt in the package): libwayland-client, libwayland-cursor, libxkbcommon and libdecor for the window, libpulse or libpipewire for audio, and libudev.",
+                        "{} MintRemote also needs its desktop runtime libraries, which SDL loads at run time (see LINUX-RUNTIME.txt in the package): libwayland-client, libwayland-cursor, libxkbcommon and libdecor for the window, libpulse or libpipewire for audio, and libudev.",
                         kms::desktop_failure(&sdl::error())
                     ));
                 }
@@ -1189,7 +1189,7 @@ pub(crate) fn open_window_and_renderer(
         let display = cfg!(windows)
             .then(|| window_place::opens_on(second_screen::point(), placement.as_ref()))
             .flatten();
-        let window = window_place::create(c"Nightjar", (width, height), flags, display);
+        let window = window_place::create(c"MintRemote", (width, height), flags, display);
         if window.is_null() {
             return Err(format!("No window: {}", sdl::error()));
         }

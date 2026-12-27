@@ -792,7 +792,7 @@ pub fn stored_read(place: Stored, key: &str) -> std::io::Result<Option<Vec<u8>>>
         };
         if !ok && place == Stored::Keychain {
             return Err(std::io::Error::other(
-                "could not read the Nightjar Keychain backup",
+                "could not read the MintRemote Keychain backup",
             ));
         }
         if ptr.is_null() || len == 0 {

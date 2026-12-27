@@ -165,7 +165,7 @@ fn make(target: &Target) -> Result<bool, String> {
     let desktop = directories::UserDirs::new()
         .and_then(|dirs| dirs.desktop_dir().map(Path::to_path_buf))
         .ok_or_else(|| {
-            crate::strings::tr("Nightjar found no place for it on this computer.").to_owned()
+            crate::strings::tr("MintRemote found no place for it on this computer.").to_owned()
         })?;
     write_link(&desktop, target).map(|()| true)
 }
@@ -232,12 +232,12 @@ fn make(target: &Target) -> Result<bool, String> {
         return portal::install(target);
     }
     let program = crate::autostart::this_program().ok_or_else(|| {
-        crate::strings::tr("Nightjar found no place for it on this computer.").to_owned()
+        crate::strings::tr("MintRemote found no place for it on this computer.").to_owned()
     })?;
     let dir = directories::BaseDirs::new()
         .map(|dirs| dirs.data_dir().join("applications"))
         .ok_or_else(|| {
-            crate::strings::tr("Nightjar found no place for it on this computer.").to_owned()
+            crate::strings::tr("MintRemote found no place for it on this computer.").to_owned()
         })?;
     write_entry(&dir, &program, target).map(|()| true)
 }

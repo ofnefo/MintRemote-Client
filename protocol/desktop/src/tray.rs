@@ -125,8 +125,8 @@ pub fn wake_relay_tray_label(enabled: bool, status: &WakeRelayView) -> Option<St
 /// Formats the hover tooltip for the tray icon.
 pub fn tray_tooltip(relay_label: Option<&str>) -> String {
     match relay_label {
-        Some(line) => format!("Nightjar — {line}"),
-        None => "Nightjar".to_owned(),
+        Some(line) => format!("MintRemote — {line}"),
+        None => "MintRemote".to_owned(),
     }
 }
 
@@ -144,7 +144,7 @@ impl MenuCopy {
         let wake_relay = wake_relay_tray_label(wake_enabled, wake_status);
         let tooltip = tray_tooltip(wake_relay.as_deref());
         Self {
-            show: tr("Show Nightjar").to_owned(),
+            show: tr("Show MintRemote").to_owned(),
             quit: tr("Quit").to_owned(),
             wake_relay,
             tooltip,
@@ -629,10 +629,10 @@ mod platform {
             .lock()
             .map(|g| g.clone())
             .unwrap_or_else(|_| MenuCopy {
-                show: tr("Show Nightjar").to_owned(),
+                show: tr("Show MintRemote").to_owned(),
                 quit: tr("Quit").to_owned(),
                 wake_relay: None,
-                tooltip: "Nightjar".into(),
+                tooltip: "MintRemote".into(),
             });
         let show_w = wide_null(&copy.show);
         let quit_w = wide_null(&copy.quit);
@@ -957,7 +957,7 @@ mod tests {
         );
         assert_eq!(
             tray_tooltip(wake_relay_tray_label(true, &active_one).as_deref()),
-            "Nightjar — Wake relay: active (1 PC)"
+            "MintRemote — Wake relay: active (1 PC)"
         );
 
         let active_many = WakeRelayView {

@@ -94,7 +94,7 @@ pub fn discard_copy_in(temp: &Path, path: &Path) -> bool {
 
 fn shown_path_in(path: &Path, app_folder: Option<&Path>) -> String {
     match app_folder.and_then(|folder| path.strip_prefix(folder).ok()) {
-        Some(inside) => Path::new("Nightjar").join(inside).display().to_string(),
+        Some(inside) => Path::new("MintRemote").join(inside).display().to_string(),
         None => path.display().to_string(),
     }
 }
@@ -168,7 +168,7 @@ mod tests {
         let folder = Path::new("/var/mobile/Containers/Data/Application/0A1B/Documents");
         assert_eq!(
             PathBuf::from(shown_path_in(&folder.join("report.txt"), Some(folder))),
-            Path::new("Nightjar").join("report.txt")
+            Path::new("MintRemote").join("report.txt")
         );
         let elsewhere = Path::new("/home/u/Downloads/report.txt");
         for app_folder in [Some(folder), None] {

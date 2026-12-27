@@ -8,11 +8,11 @@
     <string name="host_update_stream_action">Update host to %1$s</string>
     <string name="host_update_stream_detail">Ends stream and restarts the PC’s streaming app</string>
     <string name="host_update_stream_confirm">This ends your stream and restarts the PC’s streaming app to install version %1$s.</string>
-    <string name="update_stream_notice">Nightjar %1$s is available. Open Nightjar Settings to update.</string>
+    <string name="update_stream_notice">MintRemote %1$s is available. Open MintRemote Settings to update.</string>
     <string name="title_check_updates">Check for updates automatically</string>
     <string name="summary_check_updates">Check for updates automatically at startup without installing anything on its own.</string>
     <string name="title_check_updates_now">Check for updates now</string>
-    <string name="summary_check_updates_now">Check immediately for a newer Nightjar release.</string>
+    <string name="summary_check_updates_now">Check immediately for a newer MintRemote release.</string>
     <string name="update_up_to_date">You have the latest version</string>
     <string name="update_check_failed">Couldn’t check for updates. Check your internet connection, or try again later.</string>
     <string name="update_available_title">Update available</string>

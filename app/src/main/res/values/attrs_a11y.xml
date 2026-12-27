@@ -2,7 +2,7 @@
 <resources>
     <!--
         What High contrast and Reduce motion change, as theme attributes, so layouts and drawables stay the same
-        and AppTheme.apply only layers ThemeOverlay.Nightjar.HighContrast and ThemeOverlay.Nightjar.ReducedMotion.
+        and AppTheme.apply only layers ThemeOverlay.MintRemote.HighContrast and ThemeOverlay.MintRemote.ReducedMotion.
     -->
     <!-- Stroke of the focus ring on rows, shell items and icon buttons. -->
     <attr name="nightjarFocusRingWidth" format="dimension" />

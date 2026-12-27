@@ -221,7 +221,7 @@ impl InputWatch {
         let mut line = format!("Input: {} late, {} missed", self.late, self.missed);
         if let Some((kind, age, delay, at)) = self.last_late.take() {
             let place = match delay {
-                Delay::Arrival => "before it reached Nightjar's stream",
+                Delay::Arrival => "before it reached MintRemote's stream",
                 Delay::Unconfirmed => "behind input the PC had not confirmed",
                 Delay::SendThread => "in the thread that sends input",
             };

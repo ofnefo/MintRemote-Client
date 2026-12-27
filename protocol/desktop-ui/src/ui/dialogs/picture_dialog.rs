@@ -330,7 +330,7 @@ fn own_choices(
     // A choice of its own while it is the one shown, and where Automatic has a picture instead of it.
     if tile_now || matches!(automatic, Some(Art::Ready(_) | Art::Dropped)) {
         let face = Face::Cover(None);
-        add(en("Nightjar’s tile"), Some(Picked::OwnTile), face, tile_now);
+        add(en("MintRemote’s tile"), Some(Picked::OwnTile), face, tile_now);
     }
     if files {
         let face = Face::Symbol(Icon::Picture);

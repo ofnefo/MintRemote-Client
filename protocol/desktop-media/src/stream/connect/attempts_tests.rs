@@ -105,7 +105,7 @@ fn the_timeout_names_the_graphics_driver_without_asking_for_a_technical_change()
     let text = connect_timeout_text();
     assert_eq!(
         text,
-        "Nightjar timed out waiting for video on this device. The graphics driver or video decoder stopped responding."
+        "MintRemote timed out waiting for video on this device. The graphics driver or video decoder stopped responding."
     );
 }
 

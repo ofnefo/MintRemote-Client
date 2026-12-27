@@ -950,7 +950,7 @@ pub const PAIR_UNVERIFIED: &str = en(
 pub const PAIR_NETWORK: &str =
     en("Use the same network and start the PC’s streaming app. Check its firewall, then retry.");
 pub const PAIR_LINK_MISMATCH: &str = en(
-    "This PC’s certificate does not match the pairing link, so Nightjar did not pair. Pair only with a link or QR code from your own PC.",
+    "This PC’s certificate does not match the pairing link, so MintRemote did not pair. Pair only with a link or QR code from your own PC.",
 );
 pub const LINK_INVALID: &str =
     en("That pairing link is not valid. Show a new QR code on the PC and copy its link again.");
@@ -958,13 +958,13 @@ pub const ADDRESS_INVALID: &str = en("That address is not valid");
 pub const PORT_INVALID: &str =
     en("Use a port from 1 to 65535, or remove the port to use the default.");
 pub const CLIPBOARD_NO_LINK: &str = en("Copy a pairing link from the PC, then paste it here.");
-pub const INVITE_INVALID: &str = en("This is not a Nightjar invite link");
+pub const INVITE_INVALID: &str = en("This is not a MintRemote invite link");
 pub const CODE_INVALID: &str =
     en("This is not a valid pairing code. Show a new QR code on the PC and scan it again.");
 pub const NOT_A_PAIRING_CODE: &str = en("This QR code is not a pairing code from a PC.");
 pub const NO_CAMERA: &str = en("The camera could not start. Type the PC’s address instead.");
 pub const CAMERA_NOT_ALLOWED: &str = en(
-    "Scanning needs the camera. Allow it for Nightjar in Settings › Privacy & Security › Camera, or type the PC’s address.",
+    "Scanning needs the camera. Allow it for MintRemote in Settings › Privacy & Security › Camera, or type the PC’s address.",
 );
 
 /// `failure` is what `error` says about the way to the PC. An invite whose PC was not reached is
@@ -974,12 +974,12 @@ pub fn invite_error(error: &str, failure: PathFailure) -> String {
         return trf("The PC says: “{}”", &[&reason]);
     }
     const KNOWN: [&str; 4] = [
-        en("This is not a Nightjar invite link"),
+        en("This is not a MintRemote invite link"),
         en("This invite has expired. Ask for a new one."),
         en(
             "The PC did not accept this invite: it was already used, taken back or has expired. Ask for a new one.",
         ),
-        en("Turn on Play over the internet in Nightjar's settings, then open the invite again."),
+        en("Turn on Play over the internet in MintRemote's settings, then open the invite again."),
     ];
     KNOWN
         .iter()
@@ -998,7 +998,7 @@ pub fn invite_error(error: &str, failure: PathFailure) -> String {
 }
 
 pub const INVITE_KNOWN_PC: &str = en(
-    "This invite is for a PC that is already on your list with another certificate, so Nightjar did not join it and changed nothing. If that PC was set up again, remove it from the list and open the invite again.",
+    "This invite is for a PC that is already on your list with another certificate, so MintRemote did not join it and changed nothing. If that PC was set up again, remove it from the list and open the invite again.",
 );
 pub const UNPAIR_FAILED: &str = en("Failed to unpair. The PC may still list this device.");
 pub const UNPAIR_NOT_PAIRED: &str = en("Device was not paired.");

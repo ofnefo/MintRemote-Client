@@ -4,7 +4,7 @@
     <string name="network_tests_title">Connection test</string>
     <string name="pace_calibration_summary">PyroWave: find the fastest speed the PC can send whole frames to this device</string>
     <string name="pace_calibration_saved">PyroWave frame pace: %1$d Mbps. Tap to calibrate again.</string>
-    <string name="pace_calibration_intro">The PC sends test frames at different speeds, and Nightjar keeps the fastest speed at which whole frames arrive. PyroWave streams then use it. Stop any stream on this PC first. This takes one to three minutes.</string>
+    <string name="pace_calibration_intro">The PC sends test frames at different speeds, and MintRemote keeps the fastest speed at which whole frames arrive. PyroWave streams then use it. Stop any stream on this PC first. This takes one to three minutes.</string>
     <string name="pace_calibration_preparing">Preparing the test…</string>
     <string name="pace_calibration_running">Testing frames sent at %1$d Mbps…</string>
     <string name="pace_calibration_result">Frame pace: %1$d Mbps on this %2$d Mbps connection. Saved for this PC.</string>

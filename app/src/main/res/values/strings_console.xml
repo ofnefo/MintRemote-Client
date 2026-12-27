@@ -33,7 +33,7 @@
     <string name="console_host_offline">Offline</string>
     <string name="console_host_no_library">Games not loaded yet</string>
     <string name="console_empty_title">No PCs yet</string>
-    <string name="console_empty_body">Pair Nightjar with a PC to see its games here.</string>
+    <string name="console_empty_body">Pair MintRemote with a PC to see its games here.</string>
     <string name="console_empty_open_hosts">Go to PCs</string>
     <string name="console_pc_off_title">PC unreachable</string>
     <string name="console_pc_off_body">Check that the PC is awake, connected and running its streaming app.</string>

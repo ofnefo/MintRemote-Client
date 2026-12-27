@@ -199,7 +199,7 @@ impl Updates {
         {
             eprintln!("nightjar: update: {}: {e}", file.display());
         }
-        eprintln!("nightjar: update: Nightjar {} skipped", release.version);
+        eprintln!("nightjar: update: MintRemote {} skipped", release.version);
         self.skipped = Some(release.version);
     }
 
@@ -239,7 +239,7 @@ impl Updates {
             .and_then(|marker| failed_attempt(marker, current))
         {
             eprintln!(
-                "nightjar: update: Nightjar {} did not install",
+                "nightjar: update: MintRemote {} did not install",
                 attempt.version
             );
             found = Some(Release {
@@ -284,7 +284,7 @@ impl Updates {
             // (no waiting here for a network that is not up yet).
             match check(&*net, &copy, current, online, last_check_file.as_deref()) {
                 Ok(Some(release)) => {
-                    eprintln!("nightjar: update check: Nightjar {} is available", release.version);
+                    eprintln!("nightjar: update check: MintRemote {} is available", release.version);
                     if let Err(refused) = &release.asset { eprintln!("nightjar: update check: no Update now: {refused:?}"); }
                     let _ = send.send(release);
                     waker();
@@ -425,7 +425,7 @@ impl Updates {
             return;
         };
         if (steps.stream_elsewhere)() {
-            eprintln!("nightjar: update: refused: another Nightjar is streaming");
+            eprintln!("nightjar: update: refused: another MintRemote is streaming");
             self.failure = Some(Failure::StreamElsewhere);
             return;
         }
@@ -502,7 +502,7 @@ impl Updates {
             self.pending = None;
             if self.skipped.as_deref() == Some(release.version.as_str()) {
                 eprintln!(
-                    "nightjar: update check: Nightjar {} was skipped",
+                    "nightjar: update check: MintRemote {} was skipped",
                     release.version
                 );
             } else {
@@ -518,7 +518,7 @@ impl Updates {
             self.answer = Some(match answer {
                 Ok(Some(release)) => {
                     eprintln!(
-                        "nightjar: update check now: Nightjar {} is available",
+                        "nightjar: update check now: MintRemote {} is available",
                         release.version
                     );
                     self.last_check_status =
@@ -581,7 +581,7 @@ impl Updates {
             Failure::StreamElsewhere
         } else if (steps.setup_running)() {
             // A second setup would stop at once and start Nightjar, on files the first is replacing.
-            Failure::Apply("another Nightjar is installing an update".into())
+            Failure::Apply("another MintRemote is installing an update".into())
         } else {
             return Ok(());
         };
@@ -659,7 +659,7 @@ impl Updates {
 fn failure_text(failure: &Failure, version: &str) -> String {
     match failure {
         Failure::NoInstaller => {
-            tr("This release has no installer for this copy of Nightjar.").to_owned()
+            tr("This release has no installer for this copy of MintRemote.").to_owned()
         }
         Failure::NoDigest => {
             tr("This release has no checksum, so it was not installed.").to_owned()
@@ -677,9 +677,9 @@ fn failure_text(failure: &Failure, version: &str) -> String {
             "The new version is installed, but could not start: {}",
             &[why],
         ),
-        Failure::NotInstalled => trf("Nightjar {} did not install.", &[&version]),
+        Failure::NotInstalled => trf("MintRemote {} did not install.", &[&version]),
         Failure::StreamElsewhere => {
-            tr("Another Nightjar window is streaming, so nothing was installed.").to_owned()
+            tr("Another MintRemote window is streaming, so nothing was installed.").to_owned()
         }
         Failure::Cancelled => String::new(),
     }
@@ -730,7 +730,7 @@ fn check(
 /// learns nothing about which Nightjar version or platform asked. Both arguments are accepted
 /// (and ignored) so existing callers keep their shape.
 pub fn user_agent(_version: &str, _target_os: &str) -> String {
-    "Nightjar".into()
+    "MintRemote".into()
 }
 
 /// Windows says the internet is reachable (not only a local network).

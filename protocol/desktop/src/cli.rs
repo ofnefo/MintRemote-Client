@@ -282,7 +282,7 @@ impl StreamOptions {
         }
         if self.game_optimization.is_some() {
             eprintln!(
-                "nightjar: warning: --game-optimization is ignored (Nightjar has no such setting)"
+                "nightjar: warning: --game-optimization is ignored (MintRemote has no such setting)"
             );
         }
         set(self.multi_controller, &mut settings.multi_controller);
@@ -313,7 +313,7 @@ impl StreamOptions {
                 // Taken so a moonlight-qt command line still starts, and said on stderr: the
                 // flag changes nothing here, so nobody mistakes it for a setting Nightjar has.
                 eprintln!(
-                    "nightjar: warning: --{} is ignored (Nightjar has no such setting)",
+                    "nightjar: warning: --{} is ignored (MintRemote has no such setting)",
                     if on {
                         name.to_owned()
                     } else {
@@ -887,7 +887,7 @@ fn list_error(error: &nightjar_core::http::Error, host: &str) -> (String, i32) {
         Error::Io(_) => (format!("Failed to connect to {host}"), LIST_NO_PC),
         Error::NotPaired | Error::Status { code: 401, .. } => (
             format!(
-                "Computer {host} has not been paired. Please open Nightjar to pair before retrieving games list."
+                "Computer {host} has not been paired. Please open MintRemote to pair before retrieving games list."
             ),
             LIST_NO_PC,
         ),
@@ -926,9 +926,9 @@ fn saved_identity(
         .load_existing_client()
     {
         Ok(Some(identity)) => Ok(std::sync::Arc::new(identity)),
-        Ok(None) => Err("this device has no pairing key yet; pair the PC in Nightjar first".into()),
+        Ok(None) => Err("this device has no pairing key yet; pair the PC in MintRemote first".into()),
         Err(e) => Err(format!(
-            "this device's pairing key cannot be read ({e}); open Nightjar once"
+            "this device's pairing key cannot be read ({e}); open MintRemote once"
         )),
     }
 }

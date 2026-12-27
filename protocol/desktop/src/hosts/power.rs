@@ -488,7 +488,7 @@ impl Hosts {
                     action,
                     confirmed,
                     result: Err(en(
-                        "Nightjar has no client identity yet. Restart Nightjar and try again.",
+                        "MintRemote has no client identity yet. Restart MintRemote and try again.",
                     )
                     .to_owned()),
                 });

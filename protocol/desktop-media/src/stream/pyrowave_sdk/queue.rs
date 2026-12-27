@@ -164,7 +164,7 @@ pub fn shared_device_queue(setting: bool, compute: RendererCompute) -> DecodeQue
     match (setting, compute) {
         (false, _) => DecodeQueue::Graphics(SETTING_OFF.into()),
         (true, RendererCompute::NotAsked) => DecodeQueue::Graphics(
-            "the renderer's Vulkan device was made while the setting was off, without a compute queue; it gets one when Nightjar starts again".into(),
+            "the renderer's Vulkan device was made while the setting was off, without a compute queue; it gets one when MintRemote starts again".into(),
         ),
         (true, RendererCompute::None) => DecodeQueue::Graphics("the GPU has no compute queue apart from the renderer's".into()),
         (true, RendererCompute::Queue(_, slot)) => DecodeQueue::Compute(slot),

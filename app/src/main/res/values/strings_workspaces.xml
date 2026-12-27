@@ -33,9 +33,9 @@
     <string name="ws_no_active_session">No active Work session</string>
     <string name="ws_session_connected">Work session connected</string>
     <string name="ws_check_device">Check access for this device under Work → Device access on %1$s.</string>
-    <string name="ws_cannot_start">This version of Nightjar can’t start a Work session.</string>
+    <string name="ws_cannot_start">This version of MintRemote can’t start a Work session.</string>
     <string name="title_work_shortcut_mode">Work shortcut routing</string>
-    <string name="summary_work_shortcut_mode">Smart routes shortcuts like Ctrl+C and Alt+Tab to the remote PC while keeping window and Nightjar shortcuts local. Pick Remote to send almost everything to the PC, or Local to keep desktop shortcuts on this device.</string>
+    <string name="summary_work_shortcut_mode">Smart routes shortcuts like Ctrl+C and Alt+Tab to the remote PC while keeping window and MintRemote shortcuts local. Pick Remote to send almost everything to the PC, or Local to keep desktop shortcuts on this device.</string>
     <string name="work_shortcut_mode_smart">Smart</string>
     <string name="work_shortcut_mode_local">Local</string>
     <string name="work_shortcut_mode_remote">Remote</string>
@@ -50,12 +50,12 @@
     <string name="ws_toolbar_agent_pause">Pause</string>
     <string name="ws_toolbar_agent_awaiting_approval">AI AGENT REQUESTING CONTROL</string>
     <string name="ws_toolbar_agent_killed">AI AGENT STOPPED — Kill switch active</string>
-    <string name="ws_window_failing">Nightjar is trying to restore this window.</string>
+    <string name="ws_window_failing">MintRemote is trying to restore this window.</string>
     <string name="ws_no_window">No window open in Work</string>
-    <string name="ws_no_picture_refused">Nightjar is trying to restore the picture for Work.</string>
-    <string name="ws_no_picture_answer">Nightjar is trying to restore the picture for Work.</string>
+    <string name="ws_no_picture_refused">MintRemote is trying to restore the picture for Work.</string>
+    <string name="ws_no_picture_answer">MintRemote is trying to restore the picture for Work.</string>
     <string name="ws_no_picture_not_shown">This device can’t show the picture from Work.</string>
-    <string name="ws_no_picture_none_came">Nightjar is waiting for the PC to start showing Work.</string>
+    <string name="ws_no_picture_none_came">MintRemote is waiting for the PC to start showing Work.</string>
     <string name="ws_typing_lost">Some of what you typed or clicked may not have reached the PC. Check it before you go on.</string>
     <string name="ws_typing_tap">Your typing doesn’t reach this window right now. Tap it to go on.</string>
 </resources>

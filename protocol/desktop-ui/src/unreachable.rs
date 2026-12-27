@@ -45,10 +45,10 @@ fn outcome_text(outcome: &str) -> &str {
         }
         "the PC reported none" => tr("Not set up"),
         "connect once on the PC's network with Play over the internet on" => {
-            tr("Not set up. Open Nightjar once at home with Play over the internet on.")
+            tr("Not set up. Open MintRemote once at home with Play over the internet on.")
         }
-        "Play over the internet is off in Nightjar's settings" => {
-            tr("Play over the internet is off in Nightjar’s settings.")
+        "Play over the internet is off in MintRemote's settings" => {
+            tr("Play over the internet is off in MintRemote’s settings.")
         }
         "Play over the internet is off on the PC" => tr("Play over the internet is off on the PC."),
         "this device's network blocks UDP to the internet" => {

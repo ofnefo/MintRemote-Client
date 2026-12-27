@@ -24,7 +24,7 @@
     <string name="scut_outdated_title">Shortcut out of date</string>
     <string name="scut_pc_gone">The PC of this shortcut is no longer among your PCs. Add it again from your PCs.</string>
     <string name="scut_pc_unpaired">This device is no longer paired with the PC of this shortcut. Pair it again from your PCs.</string>
-    <string name="scut_game_gone">Nightjar can’t find this game among the PC’s games. Open the library to pick it again.</string>
+    <string name="scut_game_gone">MintRemote can’t find this game among the PC’s games. Open the library to pick it again.</string>
     <string name="scut_unreadable">This shortcut can’t be read. Start the game from your PCs instead.</string>
     <string name="scut_which_pc">Which PC?</string>
 
@@ -60,12 +60,12 @@
 
     <!-- WOL messages -->
     <string name="wol_pc_online">Computer is online</string>
-    <string name="wol_no_mac">Nightjar can’t wake this PC yet. Turn it on yourself and let Nightjar connect to it once. After that, Nightjar can try to wake it.</string>
+    <string name="wol_no_mac">MintRemote can’t wake this PC yet. Turn it on yourself and let MintRemote connect to it once. After that, MintRemote can try to wake it.</string>
     <string name="wol_waking_pc">Waking PC…</string>
-    <string name="wol_fail">Nightjar couldn’t send the wake signal. Check that this device is connected to your home network, then try again.</string>
+    <string name="wol_fail">MintRemote couldn’t send the wake signal. Check that this device is connected to your home network, then try again.</string>
     <string name="wol_disabled">Wake-on-LAN is turned off in Settings</string>
     <string name="title_wake_on_lan">Wake-on-LAN</string>
-    <string name="summary_wake_on_lan">Allows Nightjar to send Wake-on-LAN packets to wake sleeping PCs. Turn off to prevent all Wake-on-LAN packets.</string>
+    <string name="summary_wake_on_lan">Allows MintRemote to send Wake-on-LAN packets to wake sleeping PCs. Turn off to prevent all Wake-on-LAN packets.</string>
 
     <!-- Unpair messages -->
     <string name="unpair_success">Unpaired successfully</string>
@@ -80,7 +80,7 @@
     <string name="title_decoding_error">Video decoder crashed</string>
     <string name="message_decoding_error">Video stopped on this device.</string>
     <string name="title_decoding_reset">Video settings reset</string>
-    <string name="message_decoding_reset">Nightjar reset stream settings after repeated video failures.</string>
+    <string name="message_decoding_reset">MintRemote reset stream settings after repeated video failures.</string>
     <string name="error_usb_prohibited">Your device administrator has blocked USB access.</string>
     <string name="unable_to_pin_shortcut">Your launcher cannot add shortcuts.</string>
     <string name="video_decoder_init_failed">Video could not start on this device.</string>
@@ -113,7 +113,7 @@
     <string name="lost_connection">Lost connection to PC</string>
     <string name="title_details">Details</string>
     <string name="help">Help</string>
-    <string name="delete_pc_msg">Remove this PC from Nightjar? Its name and saved library are forgotten here. The PC still lists this device until you unpair it.</string>
+    <string name="delete_pc_msg">Remove this PC from MintRemote? Its name and saved library are forgotten here. The PC still lists this device until you unpair it.</string>
     <string name="slow_connection_msg">Slow connection to PC\nReduce your bitrate</string>
     <string name="poor_connection_msg">Poor connection to PC</string>
     <string name="perf_overlay_streamdetails">Video stream: %1$s %2$.2f fps</string>
@@ -150,9 +150,9 @@
     <!-- Add computer manually activity -->
     <string name="title_add_pc">Add PC</string>
     <string name="msg_add_pc">Connecting to the PC…</string>
-    <string name="addpc_fail">Nightjar couldn’t reach the streaming app on your PC.</string>
+    <string name="addpc_fail">MintRemote couldn’t reach the streaming app on your PC.</string>
     <string name="addpc_success">PC added</string>
-    <string name="addpc_unknown_host">Nightjar couldn’t find a PC at this address.</string>
+    <string name="addpc_unknown_host">MintRemote couldn’t find a PC at this address.</string>
     <string name="addpc_enter_ip">Enter an IP address or PC name</string>
     <string name="addpc_wrong_sitelocal">This address belongs to a different home network. Connect this device to the PC’s network, or use a VPN or the router’s public address.</string>
 
@@ -204,16 +204,16 @@
     <string name="title_seekbar_trigger_deadzone">Trigger dead zone</string>
     <string name="summary_seekbar_trigger_deadzone" formatted="false">Ignores accidental light trigger touches. Raise if triggers activate on their own.</string>
     <string name="title_checkbox_xb1_driver">USB controller driver</string>
-    <string name="summary_checkbox_xb1_driver">Use Nightjar\'s built-in USB driver for Xbox controllers Android does not support natively. Android will prompt for USB access when needed.</string>
+    <string name="summary_checkbox_xb1_driver">Use MintRemote\'s built-in USB driver for Xbox controllers Android does not support natively. Android will prompt for USB access when needed.</string>
     <string name="title_usb_dualsense_haptics">USB DualSense audio and haptics</string>
     <string name="summary_usb_dualsense_haptics">Enables waveform haptics, speaker, headset, and microphone on a wired DualSense controller. Requires PC support.</string>
     <string name="title_usb_dualsense">USB DualSense driver</string>
-    <string name="summary_usb_dualsense">Use Nightjar\'s USB driver for wired DualSense adaptive triggers, rumble, and lightbar. Bluetooth uses standard Android input.</string>
+    <string name="summary_usb_dualsense">Use MintRemote\'s USB driver for wired DualSense adaptive triggers, rumble, and lightbar. Bluetooth uses standard Android input.</string>
     <string name="usb_dualsense_permission_info">Allow USB access when you start a stream.\nWithout it, adaptive triggers stay off.</string>
     <string name="usb_dualsense_enable">Enable USB driver</string>
     <string name="usb_dualsense_denied">No USB access; adaptive triggers are off.\nReconnect the cable to retry.</string>
     <string name="title_checkbox_usb_bind_all">Always use the USB driver</string>
-    <string name="summary_checkbox_usb_bind_all">Force Nightjar\'s USB driver even for Android-supported Xbox controllers. Enable if USB rumble does not work, then reconnect.</string>
+    <string name="summary_checkbox_usb_bind_all">Force MintRemote\'s USB driver even for Android-supported Xbox controllers. Enable if USB rumble does not work, then reconnect.</string>
     <string name="title_checkbox_mouse_emulation">Controller mouse mode</string>
     <string name="summary_checkbox_mouse_emulation">Hold Start to toggle between gamepad and mouse mode. Turn off if triggered accidentally; the Control Center Mouse tile still works.</string>
     <string name="title_checkbox_flip_face_buttons">Nintendo button layout</string>
@@ -434,8 +434,8 @@
     <string name="stream_bitrate_help">Setting a speed in Mbps turns off Auto for this stream.</string>
     <string name="stream_bitrate_invalid">Enter a bitrate from 0.5 to %1$d Mbps</string>
     <string name="stream_bitrate_applied">PC applied %1$.1f Mbps</string>
-    <string name="stream_video_safe">Video stopped, so Nightjar reconnected with simpler picture settings.</string>
-    <string name="stream_video_restored">Nightjar undid the last automatic change after video stopped.</string>
+    <string name="stream_video_safe">Video stopped, so MintRemote reconnected with simpler picture settings.</string>
+    <string name="stream_video_restored">MintRemote undid the last automatic change after video stopped.</string>
     <string name="stream_auto_smoother">Lowered the bitrate to %1$.1f Mbps for smoother play.</string>
     <string name="summary_bitrate_pyrowave_below_minimum">Below the level where the project’s test scenes kept detail for PyroWave: %1$d Mbps or more at %2$d × %3$d, %4$d fps. Text and textures may lose detail; raise the bitrate or use HEVC or AV1.</string>
     <string name="stream_enabled">On</string>
@@ -511,9 +511,9 @@
     <string name="upscaling_pyrowave">PyroWave streams use SGSR on the GPU for both FSR and SGSR.</string>
     <string name="upscaling_native">The stream already fills the output resolution; no upscaling is needed.</string>
     <string name="upscaling_unsupported">GLES 3.0 video textures or EGL presentation timing are unavailable.</string>
-    <string name="upscaling_gpu_error">Nightjar switched to direct video to get the picture back.</string>
+    <string name="upscaling_gpu_error">MintRemote switched to direct video to get the picture back.</string>
     <string name="upscaling_slow">Added processing exceeded one frame repeatedly. Direct output stays active until reconnect.</string>
-    <string name="upscaling_dropped">Nightjar switched to direct video to stop skipped frames.</string>
+    <string name="upscaling_dropped">MintRemote switched to direct video to stop skipped frames.</string>
     <string name="upscaling_size_changed">The video or output size changed. Direct output stays active until reconnect.</string>
     <string name="perf_overlay_upscaling">Upscaling: %1$s · added %2$s</string>
     <string name="perf_overlay_upscaling_pyrowave">Upscaling: %1$s</string>
@@ -529,7 +529,7 @@
     <string name="keyboard_shortcuts_reorder">Drag, or select and press up or down, to change the order</string>
     <string name="keyboard_shortcuts_move_up">Move up</string>
     <string name="keyboard_shortcuts_move_down">Move down</string>
-    <string name="stream_disconnect_confirm">Nightjar won’t quit the game. You can resume if the PC keeps the session open.</string>
+    <string name="stream_disconnect_confirm">MintRemote won’t quit the game. You can resume if the PC keeps the session open.</string>
     <string name="keyboard_shortcuts_edit">Edit shortcut</string>
     <string name="keyboard_shortcuts_save">Save</string>
     <string name="keyboard_shortcuts_delete">Delete</string>
@@ -554,7 +554,7 @@
     <string name="title_jumbo_frames">Jumbo frames (9000-byte)</string>
     <string name="summary_jumbo_frames">Uses larger 9000-byte packets on wired networks configured for jumbo frames. Adds a brief startup check; falls back automatically if unsupported.</string>
     <string name="jumbo_frames_fallback">Jumbo frames failed the network check; using standard packets instead.</string>
-    <string name="jumbo_untested_no_video">Jumbo frames passed a network test here before, so this start skipped it. Start the stream again and Nightjar tests the network first.</string>
+    <string name="jumbo_untested_no_video">Jumbo frames passed a network test here before, so this start skipped it. Start the stream again and MintRemote tests the network first.</string>
     <string name="game_info_category">Artwork and game info</string>
     <string name="game_info_sgdb_title">SteamGridDB API key</string>
     <string name="game_info_sgdb_summary">Fetch missing cover art from SteamGridDB (sends game names). Leave empty to use only covers from your PC.</string>
@@ -586,7 +586,7 @@
     <string name="full_range_vulkan_unavailable">This device can’t show the full color range, so dark areas may look different.</string>
     <string name="launch_warning_virtual_display_unavailable">The PC’s virtual display is unavailable, so this stream shows its physical display.</string>
     <string name="launch_warning_virtual_display_disabled_by_client">This device asked for the PC’s own display, so the stream does not use a virtual display.</string>
-    <string name="frame_warp_update_host">Frame Warp is off: it needs the current version of Nightjar and of the PC’s streaming app.</string>
+    <string name="frame_warp_update_host">Frame Warp is off: it needs the current version of MintRemote and of the PC’s streaming app.</string>
     <string name="frame_warp_overlay_update_host">Frame Warp: needs the current version on the PC</string>
     <string name="frame_warp_overlay_confidence">%1$s, confidence %2$s%%</string>
     <string name="frame_warp_overlay_confidence_gyro">%1$s, confidence %2$s%%, gyro locked</string>
@@ -625,10 +625,10 @@
     <string name="wake_relay_rate_limited">Too many wake requests for %1$s lately. Try again in %2$d s.</string>
     <string name="wake_relay_refused">Your wake relay turned this request down. Check that this device\'s clock is right, or connect once on your home network to refresh wake access.</string>
     <string name="wake_relay_offline">Your wake relay (%1$s) is offline, so %2$s could not be woken from away. Turn on the relay or wake %2$s from your home network.</string>
-    <string name="wake_relay_unreachable">Nightjar could not reach your wake relay (%1$s). Check that it is on and online, then try again.</string>
+    <string name="wake_relay_unreachable">MintRemote could not reach your wake relay (%1$s). Check that it is on and online, then try again.</string>
     <string name="wake_relay_elsewhere">Your wake relay (%1$s) is not on the same network as %2$s, so it could not wake it.</string>
-    <string name="wake_relay_network">Nightjar could not open a connection on this network. Check your internet connection and try again.</string>
-    <string name="wake_relay_none">%1$s can’t be woken from outside your home network yet. To wake it from away, open Nightjar on an always-on computer at home and turn on “Remote wake relay” in Settings › Streaming.</string>
+    <string name="wake_relay_network">MintRemote could not open a connection on this network. Check your internet connection and try again.</string>
+    <string name="wake_relay_none">%1$s can’t be woken from outside your home network yet. To wake it from away, open MintRemote on an always-on computer at home and turn on “Remote wake relay” in Settings › Streaming.</string>
     <string name="settings_section_controller">Controller</string>
     <string name="controller_editor_summary">Sticks, triggers, vibration, motion, and buttons</string>
     <string name="controller_settings_menu">Controller settings</string>
@@ -637,7 +637,7 @@
     <string name="controller_studio_touchpad">Touchpad</string>
     <string name="controller_studio_deadzone_readout">%1$d%% · Trig %2$d%%</string>
     <string name="controller_studio_a11y_summary">Controller Studio: %1$s button layout, stick dead zone %2$d%%, trigger dead zone %3$d%%</string>
-    <string name="hevc_low_latency_auto_disabled_notice">Nightjar changed how it plays video to prevent freezes.</string>
+    <string name="hevc_low_latency_auto_disabled_notice">MintRemote changed how it plays video to prevent freezes.</string>
     <string name="hub_sync_sheet_title">Set on this PC</string>
     <string name="hub_sync_sheet_summary">Settings saved on the PC for this device or a game</string>
     <string name="hub_override_explain">The PC checks settings for this game on this device first, then the game, then the device, then the PC defaults.</string>
@@ -741,7 +741,7 @@
     <string name="backup_password_empty">Enter a password to continue.</string>
     <string name="backup_password_mismatch">Passwords do not match.</string>
     <string name="backup_unlock_title">Enter backup password</string>
-    <string name="widget_pc_label">Nightjar PC</string>
+    <string name="widget_pc_label">MintRemote PC</string>
     <string name="widget_pc_description">Pin a paired PC with one-tap Wake, Library, and Quick Launch actions</string>
     <string name="widget_tap_to_configure">Tap to choose a paired PC</string>
     <string name="widget_action_quick_launch">Launch</string>
@@ -751,7 +751,7 @@
     <string name="widget_subtitle_ready">One-tap wake and launch</string>
     <string name="widget_wake_sent">Wake packet sent to %1$s</string>
     <string name="widget_config_title">Configure PC widget</string>
-    <string name="widget_config_empty">Pair a PC in Nightjar first before adding this widget.</string>
+    <string name="widget_config_empty">Pair a PC in MintRemote first before adding this widget.</string>
     <string name="pc_list_not_seen_hint">Can’t see your PC? Check both devices are on the same network or choose Add PC.</string>
     <string name="widget_config_prompt">Choose a paired PC to pin on your home screen:</string>
     <string name="widget_quick_app_none">Resume running game or open library</string>
@@ -783,7 +783,7 @@
     <string name="decoder_cpu_warmup_sustained">Sustained (high battery use)</string>
     <string name="title_vulkan_front_buffer">Vulkan front buffer</string>
     <string name="summary_vulkan_front_buffer">In Low latency and Ultra low latency, PyroWave or Render through Vulkan can draw straight into the displayed image. Turn this off if you see tearing or use a frame-generation overlay.</string>
-    <string name="vulkan_front_buffer_unavailable">Nightjar is using standard video output for this stream.</string>
+    <string name="vulkan_front_buffer_unavailable">MintRemote is using standard video output for this stream.</string>
     <string name="vulkan_front_buffer_compression_unconfirmed">GPU driver kept framebuffer compression active. Turn off Vulkan front buffer if tear-line artifacts appear.</string>
     <string name="title_phase_lock">Display phase lock</string>
     <string name="summary_phase_lock">Reports display refresh timing to a compatible PC so frames arrive right before scanout, lowering latency and stutter. Leave on unless display refresh timing is unstable.</string>
@@ -1027,7 +1027,7 @@
     <string name="ws_displays_apply">Apply displays</string>
     <string name="ws_displays_no_external">No external display detected.</string>
     <string name="ws_displays_external_format">External display: %1$s (%2$d × %3$d)</string>
-    <string name="ws_displays_external_mapped">Nightjar Work — external display</string>
+    <string name="ws_displays_external_mapped">MintRemote Work — external display</string>
     <string name="ws_displays_work_label">Work display %1$d · %2$d × %3$d · %4$d%% · %5$s</string>
     <string name="ws_displays_work_label_primary">Work display %1$d (primary) · %2$d × %3$d · %4$d%% · %5$s</string>
     <string name="ws_device_access">Device access · %1$s</string>
@@ -1158,7 +1158,7 @@
     <string name="controller_studio_rumble_visual_only">Test rumble (visual only)</string>
     <string name="controller_studio_rumble_unsupported_a11y">Test rumble. Connected controller does not support rumble; plays visual preview only.</string>
     <string name="full_range_vulkan_switched_mediatek">The decoder dropped full color range. Switched to Vulkan, which turns off MediaTek low-latency keys and can add delay; turn off Full color range to keep low latency.</string>
-    <string name="vendor_keys_dropped_after_hang_notice">Nightjar turned off a video shortcut that made this device freeze.</string>
+    <string name="vendor_keys_dropped_after_hang_notice">MintRemote turned off a video shortcut that made this device freeze.</string>
     <string name="title_reset_vendor_key_hangs">Retry decoder low-latency keys</string>
     <string name="summary_reset_vendor_key_hangs">Skipped after an earlier hang: %1$s. Select to clear and try again on the next stream.</string>
     <string name="toast_vendor_key_hangs_reset">Decoder low-latency keys will be retried on the next stream</string>
@@ -1188,10 +1188,10 @@
     <string name="title_av1_low_latency">AV1 low-latency flags</string>
     <string name="summary_av1_low_latency">Controls low-latency flags for AV1 decoders. Auto leaves them out once a decoder hung with them; choose Off if AV1 has sound but no picture.</string>
     <string name="applist_quit_screen_left">You left the screen before the PC answered, so %1$s was not quit.</string>
-    <string name="away_ready_address_chosen">Not ready yet: Nightjar only tries the address you chose for this PC, and that one works only at home. Set Connection address to Automatic.</string>
+    <string name="away_ready_address_chosen">Not ready yet: MintRemote only tries the address you chose for this PC, and that one works only at home. Set Connection address to Automatic.</string>
     <string name="conn_metered_cap">“%1$s” in Settings limits how much.</string>
     <string name="widget_wake_away">Ask someone at home to turn on %1$s: a wake signal from here rarely arrives.</string>
-    <string name="widget_wake_no_mac">Turn the PC on and open Nightjar once. After that, this button can wake it.</string>
+    <string name="widget_wake_no_mac">Turn the PC on and open MintRemote once. After that, this button can wake it.</string>
     <string name="widget_wake_failed">No wake signal was sent. Check that this device is on your home network.</string>
     <string name="pc_problem_app_sound_missing">The PC is set to send only one app’s sound and can’t pick it up right now, so the stream is silent. It keeps trying. If the sound stays away, open the streaming app’s console on the PC, set “Audio source” to “System audio” and reconnect.</string>
     <string name="keyboard_shortcuts_combo">Controller combo</string>
@@ -1236,10 +1236,10 @@
     <string name="frame_generation_overlay_shown">Frame generation: %1$s fps shown, %2$s fps from the PC</string>
     <string name="frame_generation_overlay_idle">Frame generation: no refreshes to fill</string>
     <string name="frame_generation_overlay_off">Frame generation: off for this stream</string>
-    <string name="frame_generation_choice_own">Nightjar’s own</string>
+    <string name="frame_generation_choice_own">MintRemote’s own</string>
     <string name="frame_generation_choice_chip">Graphics chip’s own</string>
-    <string name="frame_generation_instead_own">Frame generation uses Nightjar’s own search: the graphics chip’s own does not work here or takes too long</string>
-    <string name="frame_generation_instead_chip">Frame generation uses the graphics chip’s own search: Nightjar’s own does not work here or takes too long</string>
+    <string name="frame_generation_instead_own">Frame generation uses MintRemote’s own search: the graphics chip’s own does not work here or takes too long</string>
+    <string name="frame_generation_instead_chip">Frame generation uses the graphics chip’s own search: MintRemote’s own does not work here or takes too long</string>
     <string name="frame_generation_needs_pacing">Frame generation on this device needs Balanced frame pacing, not %1$s. You can switch in the stream menu under Picture.</string>
     <string name="frame_generation_pacing_message">Frame generation is not used with %1$s. Balanced turns V-Sync on and shows the newest frame at each refresh.</string>
     <string name="frame_generation_pacing_switch">Switch to Balanced</string>

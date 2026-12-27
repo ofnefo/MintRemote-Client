@@ -82,7 +82,7 @@ fn notice(ui: &mut egui::Ui, state: &UpdateBannerState) -> Option<UpdateBannerAc
     let mut action = None;
     let title = |words: String| egui::RichText::new(words).font(bold(text::BODY));
     if let Some((received, size)) = state.progress {
-        ui.label(title(trf("Downloading Nightjar {}", &[&state.version])));
+        ui.label(title(trf("Downloading MintRemote {}", &[&state.version])));
         ui.add(
             egui::ProgressBar::new(received as f32 / size.max(1) as f32)
                 .fill(*MOON)
@@ -93,7 +93,7 @@ fn notice(ui: &mut egui::Ui, state: &UpdateBannerState) -> Option<UpdateBannerAc
         }
         return action;
     }
-    ui.label(title(trf("Nightjar {} is available.", &[&state.version])));
+    ui.label(title(trf("MintRemote {} is available.", &[&state.version])));
     ui.weak(trf("You’re using version {}.", &[&crate::VERSION]));
     if let Some(failure) = &state.failure_text {
         ui.colored_label(ui.visuals().error_fg_color, failure);

@@ -510,7 +510,7 @@ fn a_first_run_that_cannot_search_says_so() {
     f.l.go(Screen::Hosts);
     f.settle();
     let words = if cfg!(target_os = "macos") {
-        "Can\u{2019}t search this network for PCs. On macOS, allow Nightjar in System Settings \u{203a} Privacy & Security \u{203a} Local Network, then search again \u{2014} or use Add PC."
+        "Can\u{2019}t search this network for PCs. On macOS, allow MintRemote in System Settings \u{203a} Privacy & Security \u{203a} Local Network, then search again \u{2014} or use Add PC."
     } else {
         "Can\u{2019}t search this network for PCs"
     };
@@ -725,7 +725,7 @@ fn the_first_run_links_how_to_connect_in_both_states() {
                     );
                     assert!(
                         !opens(&f.press(Key::Enter)),
-                        "instructions stay in Nightjar"
+                        "instructions stay in MintRemote"
                     );
                     assert!(matches!(f.l.dialog, Dialog::PairingHelp));
                     for (title, body) in PAIRING_STEPS {

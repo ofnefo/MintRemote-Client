@@ -310,7 +310,7 @@ pub fn overview(settings: &Settings) -> Value {
         .collect();
     json!({
         "settings": list,
-        "note": "These are Nightjar's own settings on this device. A PC, game or profile with its own value keeps it. A change counts from the next stream.",
+        "note": "These are MintRemote's own settings on this device. A PC, game or profile with its own value keeps it. A change counts from the next stream.",
     })
 }
 
@@ -332,7 +332,7 @@ pub fn propose(
     let mut list: Vec<Change> = Vec::with_capacity(changes.len());
     for change in changes {
         if change.device.is_some() {
-            return Err("Nightjar's settings are for this device; leave the device out".to_owned());
+            return Err("MintRemote's settings are for this device; leave the device out".to_owned());
         }
         let tunable = find(&change.setting)
             .ok_or("that setting is not one an assistant may propose; see settings")?;

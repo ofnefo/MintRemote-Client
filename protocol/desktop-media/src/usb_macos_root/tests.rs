@@ -329,12 +329,12 @@ fn the_stream_says_why_macos_asks_for_as_long_as_it_asks() {
 
 #[test]
 fn the_prompt_explains_automatic_attach_and_account_wide_model_access() {
-    let why = trf("Nightjar wants to forward {} to the PC. macOS is using it, and only an administrator can take a device from macOS. macOS gets it back when you detach it or the stream ends.", &[&"Thrustmaster T.16000M"]);
-    let once = tr("Approval installs Nightjar’s USB helper if needed. Any app running under your account can then access devices of this model without another prompt.");
+    let why = trf("MintRemote wants to forward {} to the PC. macOS is using it, and only an administrator can take a device from macOS. macOS gets it back when you detach it or the stream ends.", &[&"Thrustmaster T.16000M"]);
+    let once = tr("Approval installs MintRemote’s USB helper if needed. Any app running under your account can then access devices of this model without another prompt.");
     let by_hand = prompt("Thrustmaster T.16000M", true);
     assert_eq!(by_hand, format!("{why} {once}"));
     let automatic = prompt("Thrustmaster T.16000M", false);
-    assert_eq!(automatic, format!("{by_hand} {}", tr("Nightjar is asking by itself because Automatic is ticked for this device. Cancel to leave it with macOS.")));
+    assert_eq!(automatic, format!("{by_hand} {}", tr("MintRemote is asking by itself because Automatic is ticked for this device. Cancel to leave it with macOS.")));
 }
 
 #[test]
@@ -731,7 +731,7 @@ fn the_command_line_is_one_word_per_argument_to_sh() {
         command_line(Path::new("/private/var/folders/Jo's/T/nightjar-usb-1/nightjar-usb-helper"), "install 501 044f:b10a").unwrap(),
         r"exec '/private/var/folders/Jo'\''s/T/nightjar-usb-1/nightjar-usb-helper' install 501 044f:b10a",
     );
-    let text = "Jo's \"Nightjar\" $HOME `id` \\ ;";
+    let text = "Jo's \"MintRemote\" $HOME `id` \\ ;";
     let printed = Command::new("/bin/sh").arg("-c").arg(format!("printf %s {}", quoted(text))).output().unwrap();
     assert_eq!(String::from_utf8_lossy(&printed.stdout), text);
 }

@@ -33,13 +33,13 @@ pub fn bundled() -> Result<(PathBuf, PathBuf), String> {
             let exe = std::env::current_exe()
                 .map_err(|e| format!("cannot locate the executable: {e}"))?;
             crate::stream::pyrowave_mode::bundle_paths(&exe)
-                .ok_or("the executable is not inside Nightjar.app")?
+                .ok_or("the executable is not inside MintRemote.app")?
         }
     };
     for path in [&loader, &icd] {
         if !path.is_file() {
             return Err(format!(
-                "this Nightjar has no bundled Vulkan driver ({} is missing)",
+                "this MintRemote has no bundled Vulkan driver ({} is missing)",
                 path.display()
             ));
         }

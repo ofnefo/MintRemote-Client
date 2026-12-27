@@ -282,7 +282,7 @@ pub fn choose_backup_file(window: *mut SDL_Window, save: bool) -> FileChoice {
         sender,
         filters: [
             SDL_DialogFileFilter {
-                name: c"Nightjar backup".as_ptr(),
+                name: c"MintRemote backup".as_ptr(),
                 pattern: c"njbackup".as_ptr(),
             },
             // For opening only: a Flatpak's backup has the ending its player gave it, or none.

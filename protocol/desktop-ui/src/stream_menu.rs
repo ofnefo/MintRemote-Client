@@ -805,7 +805,7 @@ pub fn confirm_disconnect(ui: &mut Ui, disconnect_quits: bool, focus_first: bool
     } else {
         ask(
             ui,
-            tr("Nightjar won’t quit the game. You can resume if the PC keeps the session open."),
+            tr("MintRemote won’t quit the game. You can resume if the PC keeps the session open."),
             tr("Leave"),
             focus_first,
         )

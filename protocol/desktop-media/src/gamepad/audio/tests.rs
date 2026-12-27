@@ -30,7 +30,7 @@ fn bluetooth_audio_whose_reports_stopped_is_dropped_and_the_controller_announced
         desc.r#type = SDL_JOYSTICK_TYPE_GAMEPAD.0 as u16;
         desc.naxes = SDL_GAMEPAD_AXIS_COUNT.0 as u16;
         desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT.0 as u16;
-        desc.name = c"Nightjar audio pad".as_ptr();
+        desc.name = c"MintRemote audio pad".as_ptr();
         let id = SDL_AttachVirtualJoystick(&desc);
         assert!(id.0 != 0, "{}", crate::sdl::error());
         let mut pads = Gamepads::default();
@@ -122,7 +122,7 @@ fn bluetooth_haptics_zeroes_and_suppresses_sdl_rumble_while_active() {
         desc.r#type = SDL_JOYSTICK_TYPE_GAMEPAD.0 as u16;
         desc.naxes = SDL_GAMEPAD_AXIS_COUNT.0 as u16;
         desc.nbuttons = SDL_GAMEPAD_BUTTON_COUNT.0 as u16;
-        desc.name = c"Nightjar BT haptics pad".as_ptr();
+        desc.name = c"MintRemote BT haptics pad".as_ptr();
         desc.Rumble = Some(record_bt_rumble);
         let id = SDL_AttachVirtualJoystick(&desc);
         assert!(id.0 != 0, "{}", crate::sdl::error());

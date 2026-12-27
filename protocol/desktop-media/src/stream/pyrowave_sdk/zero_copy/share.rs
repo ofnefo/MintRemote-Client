@@ -63,7 +63,7 @@ impl SdlVulkan {
                 || !SDL_HasProperty(props, QUEUE_FAMILY.as_ptr())
             {
                 return Err(
-                    "this SDL does not share its Vulkan device (the Nightjar SDL patch is missing)"
+                    "this SDL does not share its Vulkan device (the MintRemote SDL patch is missing)"
                         .into(),
                 );
             }
