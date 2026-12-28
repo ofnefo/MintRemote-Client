@@ -19,7 +19,7 @@ use crate::strings::{en, tr, trf};
 /// The host software as Android's HostCapabilities.familyLabel names it.
 pub fn software_label(caps: &HostCapabilities) -> String {
     let label = match caps.family() {
-        Family::Rubylight => return trf("Rubylight {}", &[&caps.host_version().unwrap_or_default()]),
+        Family::Rubylight => return trf("MintRemote {}", &[&caps.host_version().unwrap_or_default()]),
         Family::Vibepollo => en("Vibepollo-compatible streaming app"),
         Family::Apollo => en("Apollo-compatible streaming app"),
         Family::Sunshine => en("Sunshine-compatible streaming app"),

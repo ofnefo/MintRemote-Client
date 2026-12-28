@@ -826,7 +826,7 @@
     <string name="ws_err_clipboard_file_failed">Could not start the offered clipboard file transfer.</string>
     <string name="ws_err_connect_first">Connect to Work first.</string>
     <string name="ws_err_display_bounds">Display size must stay within 200–8192 with an even width.</string>
-    <string name="ws_err_display_hdr_unsupported">HDR is not supported on the Rubylight 8.0 single virtual display.</string>
+    <string name="ws_err_display_hdr_unsupported">HDR is not supported on the MintRemote 8.0 single virtual display.</string>
     <string name="ws_err_display_id_mismatch">The virtual display ID must match the active monitor.</string>
     <string name="ws_err_display_orientation">Display orientation is invalid.</string>
     <string name="ws_err_display_orientation_size">Display width and height must match its orientation.</string>
@@ -1140,7 +1140,7 @@
     <string name="ws_viewers_instruction">On the other device, choose Watch within one minute.</string>
     <string name="ws_viewers_refresh">Refresh devices</string>
     <string name="ws_viewers_refresh_hint">Refresh to find paired devices.</string>
-    <string name="ws_viewers_unsupported">Update Rubylight on the PC to invite paired devices.</string>
+    <string name="ws_viewers_unsupported">Update MintRemote on the PC to invite paired devices.</string>
     <string name="ws_viewers_none">No paired devices available to invite.</string>
     <string name="ws_viewers_invite_action">Invite</string>
     <string name="ws_viewers_invited">Invited</string>

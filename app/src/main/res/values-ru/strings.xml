@@ -40,9 +40,9 @@
     <string name="pair_fail">ПК прервал сопряжение, например потому что PIN-код не был введён вовремя. Начните сопряжение снова и введите новый PIN-код на ПК.</string>
     <string name="pair_already_in_progress">Другой запрос на сопряжение ожидает ответа. Завершите сопряжение на ПК или дождитесь истечения срока запроса и повторите попытку.</string>
     <string name="wol_pc_online">Компьютер в сети</string>
-    <string name="wol_no_mac">Nightjar пока не может разбудить этот ПК. Включите его сами и дайте Nightjar один раз подключиться. После этого Nightjar сможет попробовать его разбудить.</string>
+    <string name="wol_no_mac">MintRemote пока не может разбудить этот ПК. Включите его сами и дайте MintRemote один раз подключиться. После этого MintRemote сможет попробовать его разбудить.</string>
     <string name="wol_waking_pc">ПК просыпается…</string>
-    <string name="wol_fail">Nightjar не удалось отправить сигнал пробуждения. Проверьте, что это устройство подключено к домашней сети, и повторите попытку.</string>
+    <string name="wol_fail">MintRemote не удалось отправить сигнал пробуждения. Проверьте, что это устройство подключено к домашней сети, и повторите попытку.</string>
     <string name="unpair_success">Сопряжение отменено</string>
     <string name="unpair_fail">Не удалось отменить сопряжение</string>
     <string name="unpair_error">Устройство не было сопряжено</string>
@@ -53,7 +53,7 @@
     <string name="title_decoding_error">Сбой видеодекодера</string>
     <string name="message_decoding_error">На этом устройстве пропало изображение.</string>
     <string name="title_decoding_reset">Настройки видео сброшены</string>
-    <string name="message_decoding_reset">После нескольких сбоев видео Nightjar сбросил настройки трансляции.</string>
+    <string name="message_decoding_reset">После нескольких сбоев видео MintRemote сбросил настройки трансляции.</string>
     <string name="error_usb_prohibited">Администратор устройства заблокировал доступ к USB.</string>
     <string name="unable_to_pin_shortcut">Ваш лаунчер не поддерживает добавление ярлыков.</string>
     <string name="video_decoder_init_failed">Не удалось запустить видео на этом устройстве.</string>
@@ -76,7 +76,7 @@
     <string name="lost_connection">Потеряно соединение с ПК</string>
     <string name="title_details">Подробности</string>
     <string name="help">Справка</string>
-    <string name="delete_pc_msg">Убрать этот ПК из Nightjar? Здесь будут забыты его название и сохранённая библиотека. ПК продолжит показывать это устройство, пока вы не отмените сопряжение.</string>
+    <string name="delete_pc_msg">Убрать этот ПК из MintRemote? Здесь будут забыты его название и сохранённая библиотека. ПК продолжит показывать это устройство, пока вы не отмените сопряжение.</string>
     <string name="slow_connection_msg">Медленное подключение к ПК\nСнизьте битрейт</string>
     <string name="poor_connection_msg">Слабое соединение с ПК</string>
     <string name="perf_overlay_streamdetails">Видеопоток: %1$s %2$.2f fps</string>
@@ -107,9 +107,9 @@
     <string name="applist_quit_confirmation">Закрыть игру на ПК?\nНесохранённый прогресс в запущенной игре будет потерян.</string>
     <string name="title_add_pc">Добавить ПК</string>
     <string name="msg_add_pc">Подключение к ПК…</string>
-    <string name="addpc_fail">Nightjar не удалось связаться с приложением для трансляции на ПК.</string>
+    <string name="addpc_fail">MintRemote не удалось связаться с приложением для трансляции на ПК.</string>
     <string name="addpc_success">ПК добавлен</string>
-    <string name="addpc_unknown_host">Nightjar не нашёл ПК по этому адресу.</string>
+    <string name="addpc_unknown_host">MintRemote не нашёл ПК по этому адресу.</string>
     <string name="addpc_enter_ip">Введите IP-адрес или имя ПК</string>
     <string name="addpc_wrong_sitelocal">Этот адрес относится к другой домашней сети. Подключите это устройство к сети ПК или используйте VPN либо внешний адрес роутера.</string>
     <string name="title_resolution_list">Разрешение</string>
@@ -140,16 +140,16 @@
     <string name="title_seekbar_trigger_deadzone">Мёртвая зона триггеров</string>
     <string name="summary_seekbar_trigger_deadzone" formatted="false">Игнорирует случайные лёгкие нажатия триггеров. Увеличьте, если триггеры срабатывают сами.</string>
     <string name="title_checkbox_xb1_driver">Драйвер USB-контроллеров</string>
-    <string name="summary_checkbox_xb1_driver">Использовать встроенный USB-драйвер Nightjar для контроллеров Xbox, не поддерживаемых Android напрямую. Android запросит доступ к USB при необходимости.</string>
+    <string name="summary_checkbox_xb1_driver">Использовать встроенный USB-драйвер MintRemote для контроллеров Xbox, не поддерживаемых Android напрямую. Android запросит доступ к USB при необходимости.</string>
     <string name="title_usb_dualsense_haptics">Звук и тактильная отдача USB DualSense</string>
     <string name="summary_usb_dualsense_haptics">Включает волновую отдачу, динамик, гарнитуру и микрофон проводного DualSense. Требует поддержки ПК.</string>
     <string name="title_usb_dualsense">Драйвер USB DualSense</string>
-    <string name="summary_usb_dualsense">Использовать USB-драйвер Nightjar для адаптивных триггеров, вибрации и подсветки проводного DualSense. По Bluetooth используется стандартный ввод Android.</string>
+    <string name="summary_usb_dualsense">Использовать USB-драйвер MintRemote для адаптивных триггеров, вибрации и подсветки проводного DualSense. По Bluetooth используется стандартный ввод Android.</string>
     <string name="usb_dualsense_permission_info">Разрешите доступ к USB при запуске трансляции.\nБез него адаптивные триггеры не работают.</string>
     <string name="usb_dualsense_enable">Включить USB-драйвер</string>
     <string name="usb_dualsense_denied">Нет доступа к USB; адаптивные триггеры отключены.\nПереподключите кабель, чтобы повторить.</string>
     <string name="title_checkbox_usb_bind_all">Всегда использовать USB-драйвер</string>
-    <string name="summary_checkbox_usb_bind_all">Принудительно использовать USB-драйвер Nightjar даже для поддерживаемых Android контроллеров Xbox. Включите, если не работает вибрация по USB, затем переподключите.</string>
+    <string name="summary_checkbox_usb_bind_all">Принудительно использовать USB-драйвер MintRemote даже для поддерживаемых Android контроллеров Xbox. Включите, если не работает вибрация по USB, затем переподключите.</string>
     <string name="title_checkbox_mouse_emulation">Режим мыши с контроллера</string>
     <string name="summary_checkbox_mouse_emulation">Удерживайте Start для переключения между режимами геймпада и мыши. Выключите при случайных срабатываниях; плитка «Мышь» в Центре управления всё равно работает.</string>
     <string name="title_checkbox_flip_face_buttons">Раскладка кнопок Nintendo</string>
@@ -376,9 +376,9 @@
     <string name="upscaling_pyrowave">Трансляции PyroWave используют SGSR на GPU как для FSR, так и для SGSR.</string>
     <string name="upscaling_native">Трансляция уже соответствует разрешению вывода; масштабирование не требуется.</string>
     <string name="upscaling_unsupported">Видеотекстуры GLES 3.0 или тайминги вывода EGL недоступны.</string>
-    <string name="upscaling_gpu_error">Nightjar включил прямой вывод видео, чтобы вернуть изображение.</string>
+    <string name="upscaling_gpu_error">MintRemote включил прямой вывод видео, чтобы вернуть изображение.</string>
     <string name="upscaling_slow">Дополнительная обработка неоднократно превышала длительность кадра. Прямой вывод сохранится до переподключения.</string>
-    <string name="upscaling_dropped">Nightjar включил прямой вывод видео, чтобы избежать пропусков кадров.</string>
+    <string name="upscaling_dropped">MintRemote включил прямой вывод видео, чтобы избежать пропусков кадров.</string>
     <string name="upscaling_size_changed">Изменился размер видео или вывода. Прямой вывод сохранится до переподключения.</string>
     <string name="perf_overlay_upscaling">Масштабирование: %1$s · добавлено %2$s</string>
     <string name="perf_overlay_upscaling_pyrowave">Масштабирование: %1$s</string>
@@ -417,7 +417,7 @@
     <string name="keyboard_shortcuts_reorder">Перетащите или выберите и нажмите вверх или вниз, чтобы изменить порядок</string>
     <string name="keyboard_shortcuts_move_up">Переместить вверх</string>
     <string name="keyboard_shortcuts_move_down">Переместить вниз</string>
-    <string name="stream_disconnect_confirm">Nightjar не закроет игру. Если сеанс на ПК останется открытым, вы сможете продолжить.</string>
+    <string name="stream_disconnect_confirm">MintRemote не закроет игру. Если сеанс на ПК останется открытым, вы сможете продолжить.</string>
     <string name="title_stream_menu_button_y">Y в Центре управления</string>
     <string name="title_stream_menu_button_x">X в Центре управления</string>
     <string name="title_stream_menu_button_lb">LB в Центре управления</string>
@@ -438,7 +438,7 @@
     <string name="scut_outdated_title">Ярлык устарел</string>
     <string name="scut_pc_gone">ПК этого ярлыка больше нет среди ваших ПК. Добавьте его снова в списке ПК.</string>
     <string name="scut_pc_unpaired">Это устройство больше не сопряжено с ПК этого ярлыка. Выполните сопряжение снова в списке ПК.</string>
-    <string name="scut_game_gone">Nightjar не находит эту игру среди игр ПК. Откройте библиотеку, чтобы выбрать её снова.</string>
+    <string name="scut_game_gone">MintRemote не находит эту игру среди игр ПК. Откройте библиотеку, чтобы выбрать её снова.</string>
     <string name="scut_unreadable">Не удаётся прочитать этот ярлык. Запустите игру из списка ПК.</string>
     <string name="scut_which_pc">Какой ПК?</string>
     <string name="pair_unverified">ПК не прошёл проверку подлинности, поэтому сопряжение не выполнено. Возможно, другое устройство в этой сети выдаёт себя за ваш ПК: выполняйте сопряжение только в доверенной сети.</string>
@@ -453,7 +453,7 @@
     <string name="title_jumbo_frames">Jumbo-кадры (9000 байт)</string>
     <string name="summary_jumbo_frames">Использует увеличенные пакеты 9000 байт в проводных сетях с поддержкой jumbo-кадров. Добавляет краткую проверку при запуске и сам откатывается при отсутствии поддержки.</string>
     <string name="jumbo_frames_fallback">Jumbo-кадры не прошли проверку сети; используются стандартные пакеты.</string>
-    <string name="jumbo_untested_no_video">Jumbo-кадры уже проходили здесь проверку сети, поэтому при этом запуске она была пропущена. Запустите трансляцию снова, и Nightjar сначала проверит сеть.</string>
+    <string name="jumbo_untested_no_video">Jumbo-кадры уже проходили здесь проверку сети, поэтому при этом запуске она была пропущена. Запустите трансляцию снова, и MintRemote сначала проверит сеть.</string>
     <string name="game_info_category">Обложки и сведения об играх</string>
     <string name="game_info_sgdb_title">Ключ API SteamGridDB</string>
     <string name="game_info_sgdb_summary">Загружать недостающие обложки со SteamGridDB (отправляет названия игр). Оставьте пустым, чтобы использовать только обложки с ПК.</string>
@@ -509,7 +509,7 @@
     <string name="full_range_vulkan_unavailable">Устройство не показывает весь диапазон цветов, поэтому тёмные участки могут выглядеть иначе.</string>
     <string name="launch_warning_virtual_display_unavailable">Виртуальный дисплей ПК недоступен, поэтому эта трансляция показывает его физический дисплей.</string>
     <string name="launch_warning_virtual_display_disabled_by_client">Это устройство запросило собственный дисплей ПК, поэтому трансляция не использует виртуальный дисплей.</string>
-    <string name="frame_warp_update_host">Frame Warp выключен: нужна текущая версия Nightjar и приложения для трансляции на ПК.</string>
+    <string name="frame_warp_update_host">Frame Warp выключен: нужна текущая версия MintRemote и приложения для трансляции на ПК.</string>
     <string name="frame_warp_overlay_update_host">Frame Warp: нужна текущая версия на ПК</string>
     <string name="frame_warp_overlay_confidence">%1$s, уверенность %2$s%%</string>
     <string name="frame_warp_overlay_confidence_gyro">%1$s, уверенность %2$s%%, гироскоп зафиксирован</string>
@@ -548,10 +548,10 @@
     <string name="wake_relay_rate_limited">Слишком много запросов на пробуждение %1$s за последнее время. Повторите через %2$d с.</string>
     <string name="wake_relay_refused">Ретранслятор пробуждения отклонил запрос. Проверьте, что часы этого устройства идут верно, или подключитесь один раз из домашней сети, чтобы обновить доступ к пробуждению.</string>
     <string name="wake_relay_offline">Ретранслятор пробуждения (%1$s) не в сети, поэтому разбудить %2$s удалённо не удалось. Включите ретранслятор или разбудите %2$s из домашней сети.</string>
-    <string name="wake_relay_unreachable">Nightjar не удалось связаться с ретранслятором пробуждения (%1$s). Убедитесь, что он включён и в сети, и повторите попытку.</string>
+    <string name="wake_relay_unreachable">MintRemote не удалось связаться с ретранслятором пробуждения (%1$s). Убедитесь, что он включён и в сети, и повторите попытку.</string>
     <string name="wake_relay_elsewhere">Ретранслятор пробуждения (%1$s) находится не в той же сети, что %2$s, поэтому не смог его разбудить.</string>
-    <string name="wake_relay_network">Nightjar не удалось открыть соединение в этой сети. Проверьте подключение к интернету и повторите попытку.</string>
-    <string name="wake_relay_none">%1$s пока нельзя разбудить из-за пределов домашней сети. Чтобы будить его удалённо, откройте Nightjar на постоянно включённом компьютере дома и включите «Ретранслятор удалённого пробуждения» в разделе «Настройки › Трансляция».</string>
+    <string name="wake_relay_network">MintRemote не удалось открыть соединение в этой сети. Проверьте подключение к интернету и повторите попытку.</string>
+    <string name="wake_relay_none">%1$s пока нельзя разбудить из-за пределов домашней сети. Чтобы будить его удалённо, откройте MintRemote на постоянно включённом компьютере дома и включите «Ретранслятор удалённого пробуждения» в разделе «Настройки › Трансляция».</string>
     <string name="settings_section_controller">Контроллер</string>
     <string name="controller_editor_summary">Стики, триггеры, вибрация, движение и кнопки</string>
     <string name="controller_settings_menu">Настройки контроллера</string>
@@ -560,7 +560,7 @@
     <string name="controller_studio_touchpad">Тачпад</string>
     <string name="controller_studio_deadzone_readout">%1$d%% · Триггер %2$d%%</string>
     <string name="controller_studio_a11y_summary">Студия контроллера: раскладка %1$s, мёртвая зона стика %2$d%%, мёртвая зона триггеров %3$d%%</string>
-    <string name="hevc_low_latency_auto_disabled_notice">Nightjar изменил способ воспроизведения видео, чтобы избежать зависаний.</string>
+    <string name="hevc_low_latency_auto_disabled_notice">MintRemote изменил способ воспроизведения видео, чтобы избежать зависаний.</string>
     <string name="hub_sync_sheet_title">Задано на этом ПК</string>
     <string name="hub_sync_sheet_summary">Настройки для этого устройства или игры, сохранённые на ПК</string>
     <string name="hub_override_explain">ПК проверит настройки этой игры на этом устройстве, затем игры, устройства и наконец настройки ПК по умолчанию.</string>
@@ -658,7 +658,7 @@
     <string name="backup_password_empty">Введите пароль, чтобы продолжить.</string>
     <string name="backup_password_mismatch">Пароли не совпадают.</string>
     <string name="backup_unlock_title">Введите пароль копии</string>
-    <string name="widget_pc_label">ПК Nightjar</string>
+    <string name="widget_pc_label">ПК MintRemote</string>
     <string name="widget_pc_description">Закрепите сопряжённый ПК с кнопками пробуждения, библиотеки и быстрого запуска</string>
     <string name="widget_tap_to_configure">Нажмите, чтобы выбрать сопряжённый ПК</string>
     <string name="widget_action_quick_launch">Запуск</string>
@@ -668,7 +668,7 @@
     <string name="widget_subtitle_ready">Пробуждение и запуск в одно касание</string>
     <string name="widget_wake_sent">Пакет пробуждения отправлен на %1$s</string>
     <string name="widget_config_title">Настройка виджета ПК</string>
-    <string name="widget_config_empty">Сначала выполните сопряжение с ПК в Nightjar, прежде чем добавлять виджет.</string>
+    <string name="widget_config_empty">Сначала выполните сопряжение с ПК в MintRemote, прежде чем добавлять виджет.</string>
     <string name="pc_list_not_seen_hint">ПК не отображается? Проверьте, что оба устройства в одной сети, или выберите «Добавить ПК».</string>
     <string name="widget_config_prompt">Выберите сопряжённый ПК для закрепления на главном экране:</string>
     <string name="widget_quick_app_none">Продолжить запущенную игру или открыть библиотеку</string>
@@ -686,7 +686,7 @@
     <string name="title_hdr_max_brightness">Максимальная яркость экрана в HDR</string>
     <string name="summary_hdr_max_brightness">Временно устанавливает максимальную яркость экрана во время HDR-трансляции и возвращает обычную яркость при переходе в SDR, паузе или выходе.</string>
     <string name="title_wake_on_lan">Wake-on-LAN</string>
-    <string name="summary_wake_on_lan">Позволяет Nightjar отправлять пакеты Wake-on-LAN для пробуждения спящих ПК. Отключите, чтобы полностью запретить отправку пакетов Wake-on-LAN.</string>
+    <string name="summary_wake_on_lan">Позволяет MintRemote отправлять пакеты Wake-on-LAN для пробуждения спящих ПК. Отключите, чтобы полностью запретить отправку пакетов Wake-on-LAN.</string>
     <string name="wol_disabled">Wake-on-LAN отключён в настройках</string>
     <string name="title_list_steam_haptics_target">Вывод тактильной отдачи Steam</string>
     <string name="summary_list_steam_haptics_target">Выберите, где воспроизводить тактильную отдачу Steam Controller: на самом контроллере, на вибромоторе этого устройства или на обоих одновременно.</string>
@@ -718,7 +718,7 @@
     <string name="decoder_cpu_warmup_sustained">Постоянно (быстрый разряд батареи)</string>
     <string name="title_vulkan_front_buffer">Передний буфер Vulkan</string>
     <string name="summary_vulkan_front_buffer">В режимах «Низкая задержка» и «Сверхнизкая задержка» PyroWave и «Рендеринг через Vulkan» могут рисовать прямо в показываемое изображение. Отключите, если видите разрывы изображения или используете оверлей для генерации кадров.</string>
-    <string name="vulkan_front_buffer_unavailable">Для этой трансляции Nightjar использует стандартный вывод видео.</string>
+    <string name="vulkan_front_buffer_unavailable">Для этой трансляции MintRemote использует стандартный вывод видео.</string>
     <string name="vulkan_front_buffer_compression_unconfirmed">Драйвер ГП оставил сжатие кадрового буфера включённым. Отключите Передний буфер Vulkan, если на линии разрыва появятся артефакты.</string>
     <string name="title_phase_lock">Фазовая синхронизация экрана</string>
     <string name="summary_phase_lock">Передаёт совместимому ПК тайминг обновления экрана, чтобы кадры приходили прямо перед выводом: задержка и рывки уменьшаются. Оставьте включённой, если частота обновления экрана стабильна.</string>
@@ -761,7 +761,7 @@
     <string name="ws_err_clipboard_file_failed">Не удалось запустить передачу файла из буфера обмена.</string>
     <string name="ws_err_connect_first">Сначала подключитесь к режиму «Работа».</string>
     <string name="ws_err_display_bounds">Размер дисплея должен быть в пределах 200–8192 с чётной шириной.</string>
-    <string name="ws_err_display_hdr_unsupported">HDR не поддерживается на единственном виртуальном дисплее Rubylight 8.0.</string>
+    <string name="ws_err_display_hdr_unsupported">HDR не поддерживается на единственном виртуальном дисплее MintRemote 8.0.</string>
     <string name="ws_err_display_id_mismatch">Идентификатор виртуального дисплея должен совпадать с активным монитором.</string>
     <string name="ws_err_display_orientation">Недопустимая ориентация дисплея.</string>
     <string name="ws_err_display_orientation_size">Ширина и высота дисплея должны соответствовать его ориентации.</string>
@@ -966,7 +966,7 @@
     <string name="ws_displays_apply">Применить дисплеи</string>
     <string name="ws_displays_no_external">Внешний дисплей не обнаружен.</string>
     <string name="ws_displays_external_format">Внешний дисплей: %1$s (%2$d × %3$d)</string>
-    <string name="ws_displays_external_mapped">Nightjar «Работа» — внешний экран</string>
+    <string name="ws_displays_external_mapped">MintRemote «Работа» — внешний экран</string>
     <string name="ws_displays_work_label">Экран режима «Работа» %1$d · %2$d × %3$d · %4$d%% · %5$s</string>
     <string name="ws_displays_work_label_primary">Экран режима «Работа» %1$d (основной) · %2$d × %3$d · %4$d%% · %5$s</string>
     <string name="ws_devices_hint">Права доступа задаёт ПК. Выберите, чем поделиться с этого устройства.</string>
@@ -1073,7 +1073,7 @@
     <string name="ws_viewers_instruction">На другом устройстве выберите «Смотреть» в течение одной минуты.</string>
     <string name="ws_viewers_refresh">Обновить устройства</string>
     <string name="ws_viewers_refresh_hint">Обновите, чтобы найти сопряжённые устройства.</string>
-    <string name="ws_viewers_unsupported">Обновите Rubylight на ПК, чтобы приглашать сопряжённые устройства.</string>
+    <string name="ws_viewers_unsupported">Обновите MintRemote на ПК, чтобы приглашать сопряжённые устройства.</string>
     <string name="ws_viewers_none">Нет доступных сопряжённых устройств для приглашения.</string>
     <string name="ws_viewers_invite_action">Пригласить</string>
     <string name="ws_viewers_invited">Приглашён</string>
@@ -1091,7 +1091,7 @@
     <string name="controller_studio_rumble_visual_only">Проверить вибрацию (только визуально)</string>
     <string name="controller_studio_rumble_unsupported_a11y">Проверить вибрацию. Подключённый контроллер не поддерживает вибрацию; показывается только визуальный предпросмотр.</string>
     <string name="full_range_vulkan_switched_mediatek">Декодер не сохранил полный цветовой диапазон. Включён Vulkan, который отключает ключи низкой задержки MediaTek и может добавить задержку; чтобы её избежать, выключите «Полный цветовой диапазон».</string>
-    <string name="vendor_keys_dropped_after_hang_notice">Nightjar отключил оптимизацию видео, из-за которой устройство зависало.</string>
+    <string name="vendor_keys_dropped_after_hang_notice">MintRemote отключил оптимизацию видео, из-за которой устройство зависало.</string>
     <string name="title_reset_vendor_key_hangs">Повторить ключи низкой задержки декодера</string>
     <string name="summary_reset_vendor_key_hangs">Пропущено после зависания: %1$s. Выберите, чтобы сбросить и повторить при следующей трансляции.</string>
     <string name="toast_vendor_key_hangs_reset">Ключи низкой задержки декодера будут снова применены при следующей трансляции</string>
@@ -1121,10 +1121,10 @@
     <string name="title_av1_low_latency">Флаги низкой задержки AV1</string>
     <string name="summary_av1_low_latency">Управляет флагами низкой задержки для декодеров AV1. Авто не использует их, если декодер с ними завис; выберите Выкл., если в AV1 есть звук, но нет изображения.</string>
     <string name="applist_quit_screen_left">Вы покинули экран до ответа ПК, поэтому игра %1$s не была закрыта.</string>
-    <string name="away_ready_address_chosen">Ещё не готово: Nightjar пробует только адрес, выбранный для этого ПК, а он работает только дома. Установите для параметра «Адрес подключения» значение «Автоматически».</string>
+    <string name="away_ready_address_chosen">Ещё не готово: MintRemote пробует только адрес, выбранный для этого ПК, а он работает только дома. Установите для параметра «Адрес подключения» значение «Автоматически».</string>
     <string name="conn_metered_cap">Расход ограничивает «%1$s» в настройках.</string>
     <string name="widget_wake_away">Попросите кого-нибудь дома включить %1$s: сигнал отсюда обычно не доходит.</string>
-    <string name="widget_wake_no_mac">Включите ПК и один раз откройте Nightjar. После этого кнопка сможет его разбудить.</string>
+    <string name="widget_wake_no_mac">Включите ПК и один раз откройте MintRemote. После этого кнопка сможет его разбудить.</string>
     <string name="widget_wake_failed">Сигнал не отправлен. Проверьте, что это устройство в домашней сети.</string>
     <string name="pc_problem_app_sound_missing">ПК настроен передавать звук только одного приложения и сейчас не может его захватить, поэтому трансляция идёт без звука. Он продолжает попытки. Если звук не появится, откройте на ПК консоль приложения для трансляции, установите для «Audio source» значение «System audio» и переподключитесь.</string>
     <string name="keyboard_shortcuts_combo">Комбинация на контроллере</string>
@@ -1169,10 +1169,10 @@
     <string name="frame_generation_overlay_shown">Генерация кадров: показано %1$s fps, от ПК %2$s fps</string>
     <string name="frame_generation_overlay_idle">Генерация кадров: нет свободных обновлений</string>
     <string name="frame_generation_overlay_off">Генерация кадров: отключена для этой трансляции</string>
-    <string name="frame_generation_choice_own">Собственный Nightjar</string>
+    <string name="frame_generation_choice_own">Собственный MintRemote</string>
     <string name="frame_generation_choice_chip">Собственный графического чипа</string>
-    <string name="frame_generation_instead_own">Генерация кадров использует поиск Nightjar: поиск графического чипа здесь не работает или занимает слишком много времени</string>
-    <string name="frame_generation_instead_chip">Генерация кадров использует поиск графического чипа: поиск Nightjar здесь не работает или занимает слишком много времени</string>
+    <string name="frame_generation_instead_own">Генерация кадров использует поиск MintRemote: поиск графического чипа здесь не работает или занимает слишком много времени</string>
+    <string name="frame_generation_instead_chip">Генерация кадров использует поиск графического чипа: поиск MintRemote здесь не работает или занимает слишком много времени</string>
     <string name="frame_generation_needs_pacing">Для генерации кадров на этом устройстве нужна синхронизация кадров «Сбалансированно», а не «%1$s». Переключить её можно в меню трансляции, в разделе «Изображение».</string>
     <string name="frame_generation_pacing_message">С режимом «%1$s» генерация кадров не используется. «Сбалансированно» включает V-Sync и показывает новейший кадр при каждом обновлении экрана.</string>
     <string name="frame_generation_pacing_switch">Переключить на «Сбалансированно»</string>
@@ -1180,8 +1180,8 @@
     <string name="frame_generation_reconnects">%1$s (переподключает трансляцию)</string>
     <string name="frame_generation_both">ПК тоже генерирует кадры. Мелкие ошибки складываются, поэтому обычно достаточно чего-то одного.</string>
     <string name="stream_auto_smoother">Для более плавной игры битрейт снижен до %1$.1f Mbps.</string>
-    <string name="stream_video_safe">Видео остановилось, и Nightjar подключился заново с упрощёнными настройками изображения.</string>
-    <string name="stream_video_restored">Когда видео остановилось, Nightjar отменил последнее автоматическое изменение.</string>
+    <string name="stream_video_safe">Видео остановилось, и MintRemote подключился заново с упрощёнными настройками изображения.</string>
+    <string name="stream_video_restored">Когда видео остановилось, MintRemote отменил последнее автоматическое изменение.</string>
     <string name="ws_device_access">Доступ устройств · %1$s</string>
     <string name="ws_access_view">Просмотр</string>
     <string name="ws_access_control">Управление</string>
