@@ -245,9 +245,13 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk mintremote-staging/mintremote-ci-only.apk
           cd mintremote-staging
           apk=mintremote-ci-only.apk
-          "$tools/apksigner" verify --verbose --print-certs "$apk" > ci-cert.txt
+          "$tools/apksigner" verify --verbose --print-certs-pem "$apk" > ci-cert.txt
           grep -Fx 'Number of signers: 1' ci-cert.txt
-          grep -Fx 'Signer #1 certificate DN: CN=Nightjar CI validation' ci-cert.txt
+          # Match the certificate generated for this job, independent of the SDK's DN formatting.
+          test "$(grep -c '^-----BEGIN CERTIFICATE-----$' ci-cert.txt)" = 1
+          keytool -exportcert -keystore "$BP_KEYSTORE" -alias validation -storepass:env BP_KEYSTORE_PASSWORD \
+            -file "$RUNNER_TEMP/validation.der"
+          openssl x509 -in ci-cert.txt -outform DER | cmp - "$RUNNER_TEMP/validation.der"
           grep -Eq '^Verified using v[23] scheme .*: true$' ci-cert.txt
           "$tools/zipalign" -c -P 16 4 "$apk"
           "$tools/aapt2" dump badging "$apk" > badging.txt
