@@ -273,7 +273,7 @@ public class HostUpdateCheckerTest {
         ReleaseInfo parsed = ReleaseInfo.parse(
                 "{\"tag_name\":\"v8.0.0\",\"body\":null,\"draft\":false,\"prerelease\":false,"
                         + "\"assets\":[{\"name\":\"nightjar-8.0.0.apk\",\"size\":1234,"
-                        + "\"browser_download_url\":\"https://github.com/RamazanKara/nightjar/releases/download/v8.0.0/nightjar-8.0.0.apk\"}]}");
+                        + "\"browser_download_url\":\"https://github.com/ofnefo/MintRemote-Client/releases/download/v8.0.0/nightjar-8.0.0.apk\"}]}");
         assertEquals("v8.0.0", parsed.tag);
         assertEquals("", parsed.body);
         assertEquals(1, parsed.assets.size());

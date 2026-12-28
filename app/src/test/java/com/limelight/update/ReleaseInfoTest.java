@@ -14,7 +14,7 @@ import static org.junit.Assert.assertTrue;
 public class ReleaseInfoTest {
     private static String asset(String name, long size) {
         return "{\"name\":\"" + name + "\",\"size\":" + size
-                + ",\"browser_download_url\":\"https://github.com/RamazanKara/nightjar/releases/download/v0.7.0/" + name + "\"}";
+                + ",\"browser_download_url\":\"https://github.com/ofnefo/MintRemote-Client/releases/download/v0.7.0/" + name + "\"}";
     }
 
     private static String release(String tag, String body, boolean draft, boolean prerelease, String... assets) {

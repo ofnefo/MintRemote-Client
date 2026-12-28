@@ -6,7 +6,7 @@
 use super::*;
 
 /// Where Source and licenses goes, as on Android.
-pub const SOURCE: &str = "https://github.com/RamazanKara/nightjar";
+pub const SOURCE: &str = "https://github.com/ofnefo/MintRemote-Client";
 
 /// Quiet optional support link, shown alongside Source and licenses.
 pub const SUPPORT: &str = "https://buymeacoffee.com/RamazanKara";

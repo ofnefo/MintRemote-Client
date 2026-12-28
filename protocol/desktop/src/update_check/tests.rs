@@ -13,7 +13,7 @@ const DIGEST: &str = "sha256:AB1200000000000000000000000000000000000000000000000
 
 fn answer(tag: &str, draft: bool, pre: bool, assets: &str) -> String {
     format!(
-        r#"{{"tag_name":"{tag}","draft":{draft},"prerelease":{pre},"html_url":"https://github.com/RamazanKara/nightjar/releases/tag/{tag}","assets":[{assets}]}}"#
+        r#"{{"tag_name":"{tag}","draft":{draft},"prerelease":{pre},"html_url":"https://github.com/ofnefo/MintRemote-Client/releases/tag/{tag}","assets":[{assets}]}}"#
     )
 }
 
@@ -26,7 +26,7 @@ fn setup_asset(url: &str, digest: &str) -> String {
 
 fn github_url() -> String {
     format!(
-        "https://github.com/RamazanKara/nightjar/releases/download/v4.1.0/{}",
+        "https://github.com/ofnefo/MintRemote-Client/releases/download/v4.1.0/{}",
         setup()
     )
 }
@@ -80,10 +80,21 @@ fn desktop_release_offer_and_asset_mapping_smoke() {
         Err(Failure::NoDigest)
     );
     let bad = format!(
-        "https://evil.example/RamazanKara/nightjar/releases/download/v4.1.0/{}",
+        "https://evil.example/ofnefo/MintRemote-Client/releases/download/v4.1.0/{}",
         setup()
     );
     assert_eq!(read(&setup_asset(&bad, &d)), Err(Failure::Address(bad)));
+}
+
+#[test]
+fn offer_rejects_another_github_project_or_mismatched_page() {
+    let json = answer("v4.1.0", false, false, "");
+    for wrong in [
+        json.replace("ofnefo/MintRemote-Client", "RamazanKara/nightjar"),
+        json.replace("/tag/v4.1.0", "/tag/v4.2.0"),
+    ] {
+        assert!(offer(&wrong, "4.0.0", &CopyKind::Installed).is_err());
+    }
 }
 
 #[test]
@@ -120,7 +131,7 @@ fn asks_github() {
         .unwrap();
     assert!(
         json.url
-            .starts_with("https://github.com/RamazanKara/nightjar/"),
+            .starts_with("https://github.com/ofnefo/MintRemote-Client/"),
         "{json:?}"
     );
     assert!(
@@ -506,7 +517,7 @@ fn notice(asset: Result<Asset, Failure>, steps: Option<Steps>) -> Updates {
     Updates {
         found: Some(Release {
             version: "4.1.0".into(),
-            url: "https://github.com/RamazanKara/nightjar/releases/tag/v4.1.0".into(),
+            url: "https://github.com/ofnefo/MintRemote-Client/releases/tag/v4.1.0".into(),
             asset,
         }),
         steps,
@@ -1076,7 +1087,7 @@ fn a_setup_that_did_not_install_says_so_on_the_next_launch() {
     let installer = Installer::new("failed-setup");
     let attempt = Attempt {
         version: "4.1.0".into(),
-        url: "https://github.com/RamazanKara/nightjar/releases/tag/v4.1.0".into(),
+        url: "https://github.com/ofnefo/MintRemote-Client/releases/tag/v4.1.0".into(),
     };
     self_update::write_attempt(&installer.marker(), &attempt).unwrap();
     let count: Arc<dyn Transport> = Arc::new(Counting::default());
@@ -1109,7 +1120,7 @@ fn a_failed_setup_is_reported_with_the_check_off_but_only_where_the_launcher_sho
     let installer = Installer::new("failed-setup-off");
     let attempt = Attempt {
         version: "4.1.0".into(),
-        url: "https://github.com/RamazanKara/nightjar/releases/tag/v4.1.0".into(),
+        url: "https://github.com/ofnefo/MintRemote-Client/releases/tag/v4.1.0".into(),
     };
     self_update::write_attempt(&installer.marker(), &attempt).unwrap();
     let count = Arc::new(Counting::default());
@@ -1143,7 +1154,7 @@ fn update_now_after_a_failed_setup_asks_again_instead_of_repeating_the_failure()
     let installer = Installer::new("retry-setup");
     let attempt = Attempt {
         version: "4.1.0".into(),
-        url: "https://github.com/RamazanKara/nightjar/releases/tag/v4.1.0".into(),
+        url: "https://github.com/ofnefo/MintRemote-Client/releases/tag/v4.1.0".into(),
     };
     self_update::write_attempt(&installer.marker(), &attempt).unwrap();
     let file = installer.dir.join("update-last-check.txt");
@@ -1190,7 +1201,7 @@ fn a_setup_that_did_install_says_nothing() {
         let installer = Installer::new("good-setup");
         let attempt = Attempt {
             version: "4.1.0".into(),
-            url: "https://github.com/RamazanKara/nightjar/releases/tag/v4.1.0".into(),
+            url: "https://github.com/ofnefo/MintRemote-Client/releases/tag/v4.1.0".into(),
         };
         self_update::write_attempt(&installer.marker(), &attempt).unwrap();
         assert_eq!(

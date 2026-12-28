@@ -505,6 +505,30 @@ class WorkflowPhase2Tests(unittest.TestCase):
         )
 
     @unittest.skipUnless(yaml is not None, "PyYAML is required to parse workflow YAML")
+    def test_mint_offline_signing_uses_a_checked_release_without_publishing(self):
+        data = yaml.safe_load(MIRROR_WORKFLOW.read_text(encoding="utf-8"))
+        flag = _workflow_on(data)["workflow_dispatch"]["inputs"]["mint_local_signing"]
+        self.assertEqual(flag["type"], "boolean")
+        self.assertIs(flag["default"], False)
+        steps = data["jobs"]["build"]["steps"]
+        self.assertEqual(steps[0]["run"], "exit 1")
+        self.assertIn("inputs.mint_local_signing && (", steps[0]["if"])
+        self.assertIn("inputs.prerelease_tag || inputs.release_notes", steps[0]["if"])
+        build = next(s for s in steps if s.get("name") == "Build debug and release APKs")
+        self.assertIn("!inputs.mint_local_signing && !inputs.prerelease_tag", build["run"])
+        check = next(s for s in steps if s.get("name") == "Verify the offline signing input")
+        for marker in ("app-release.apk", "apksigner", "zipalign", "application-debuggable",
+                       "com.butterpollo.client", "CN=Nightjar CI validation", "sha256sum"):
+            self.assertIn(marker, check["run"])
+        upload = next(s for s in steps if s.get("with", {}).get("name") == "mintremote-release-for-local-signing")
+        self.assertLess(steps.index(build), steps.index(check))
+        self.assertLess(steps.index(check), steps.index(upload))
+        for step in (check, upload):
+            self.assertEqual(step["if"], "github.event_name == 'workflow_dispatch' && inputs.mint_local_signing")
+        self.assertEqual(upload["with"]["path"], "mintremote-staging/")
+        self.assertEqual(upload["with"]["if-no-files-found"], "error")
+
+    @unittest.skipUnless(yaml is not None, "PyYAML is required to parse workflow YAML")
     def test_root_nightjar_android_workflow_coalesces_main_and_splits_caches(self):
         if not ROOT_WORKFLOW.is_file():
             self.skipTest("Rubylight root workflow absent in standalone mirror checkout")

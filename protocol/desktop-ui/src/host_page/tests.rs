@@ -439,7 +439,7 @@ fn open_guide_opens_the_pairing_page_or_says_where_it_is() {
     );
     assert_eq!(
         opened.as_deref(),
-        Some("https://github.com/RamazanKara/nightjar/blob/main/docs/pairing.md")
+        Some("https://github.com/ofnefo/MintRemote-Client/blob/main/docs/pairing.md")
     );
     let (title, body) =
         open_guide("pairing.md", |_| Err("No handler for https".into())).expect("a message");
@@ -449,7 +449,7 @@ fn open_guide_opens_the_pairing_page_or_says_where_it_is() {
     );
     assert_eq!(
         body,
-        "https://github.com/RamazanKara/nightjar/blob/main/docs/pairing.md\n\nNo handler for https"
+        "https://github.com/ofnefo/MintRemote-Client/blob/main/docs/pairing.md\n\nNo handler for https"
     );
 }
 

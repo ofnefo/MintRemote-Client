@@ -4,7 +4,23 @@ use serde::{Deserialize, Serialize};
 
 use super::semver::SemVer;
 
-const DESKTOP_REPO: &str = "RamazanKara/nightjar";
+/// GitHub login casing can vary. Every other URL component must match exactly.
+fn is_client_release_url(url: &str, suffix: &str) -> bool {
+    let Some((owner, path)) = url
+        .strip_prefix("https://github.com/")
+        .and_then(|path| path.split_once('/'))
+    else {
+        return false;
+    };
+    owner.eq_ignore_ascii_case("ofnefo")
+        && path.strip_prefix("MintRemote-Client/releases/") == Some(suffix)
+}
+
+/// Check the exact release page before offering a browser link or restoring one from disk.
+pub fn is_client_release_page(url: &str, tag: &str) -> bool {
+    super::is_strict_stable_tag(tag) && is_client_release_url(url, &format!("tag/{tag}"))
+}
+
 /// Desktop releases are around 12 MB.
 const DESKTOP_MAX_SIZE: u64 = 512 << 20;
 
@@ -171,11 +187,13 @@ impl Release {
 
     /// Whether `asset.url` matches the pinned GitHub release download address for this release tag.
     pub fn is_pinned_download_url(&self, asset: &ReleaseAsset) -> bool {
-        let expected_url = format!(
-            "https://github.com/RamazanKara/nightjar/releases/download/{}/{}",
-            self.tag, asset.name
-        );
-        asset.url == expected_url
+        if !super::is_strict_stable_tag(&self.tag)
+            || !is_safe_asset_name(&asset.name)
+            || asset.name.contains(['%', '?', '#'])
+        {
+            return false;
+        }
+        is_client_release_url(&asset.url, &format!("download/{}/{}", self.tag, asset.name))
     }
 
     /// Validates and returns the named Desktop release asset.
@@ -188,11 +206,7 @@ impl Release {
             .iter()
             .find(|asset| asset.name == name)
             .ok_or(DesktopAssetError::NoInstaller)?;
-        let expected_url = format!(
-            "https://github.com/{DESKTOP_REPO}/releases/download/{}/{name}",
-            self.tag
-        );
-        if found.url != expected_url {
+        if !self.is_pinned_download_url(found) {
             return Err(DesktopAssetError::Address(found.url.clone()));
         }
         let digest = found
@@ -207,7 +221,7 @@ impl Release {
             .ok_or(DesktopAssetError::Size)?;
         Ok(DesktopAsset {
             name: name.to_owned(),
-            url: expected_url,
+            url: found.url.clone(),
             digest: digest.to_ascii_lowercase(),
             size,
         })
@@ -281,7 +295,7 @@ mod tests {
 
     fn android_asset(name: &str, size: i64) -> String {
         format!(
-            r#"{{"name":"{name}","size":{size},"browser_download_url":"https://github.com/RamazanKara/nightjar/releases/download/v0.7.0/{name}"}}"#
+            r#"{{"name":"{name}","size":{size},"browser_download_url":"https://github.com/ofnefo/MintRemote-Client/releases/download/v0.7.0/{name}"}}"#
         )
     }
 
@@ -322,13 +336,82 @@ mod tests {
     }
 
     #[test]
+    fn client_release_page_pins_owner_repo_and_tag() {
+        let url = "https://github.com/ofnefo/MintRemote-Client/releases/tag/v8.1.7";
+        assert!(is_client_release_page(url, "v8.1.7"));
+        assert!(!is_client_release_page(url, "v8.1.8"));
+        assert!(!is_client_release_page(&format!("{url}?next=x"), "v8.1.7"));
+        let old = url.replace("ofnefo/MintRemote-Client", "RamazanKara/nightjar");
+        assert!(!is_client_release_page(&old, "v8.1.7"));
+        assert!(!is_client_release_page(&format!("{url}/.."), "v8.1.7/.."));
+    }
+
+    #[test]
+    fn mintremote_pins_mobile_and_desktop_assets_to_the_client_fork() {
+        let mut release = Release::parse(
+            r#"{"tag_name":"v8.1.7","assets":[{"name":"mintremote.apk","size":1000,"browser_download_url":"","digest":"sha256:ab12000000000000000000000000000000000000000000000000000000000000"}]}"#,
+        )
+        .unwrap();
+        for (repo, accepted) in [
+            ("ofnefo/MintRemote-Client", true),
+            ("OFNEFO/MintRemote-Client", true),
+            ("OfNeFo/MintRemote-Client", true),
+            ("OFNEFO/mintremote-client", false),
+            ("OFNEFOx/MintRemote-Client", false),
+            ("OFNEFO/other/MintRemote-Client", false),
+            ("RamazanKara/nightjar", false),
+            ("ofnefo/MintRemote", false),
+            ("ofnefo/MintRemote-Client-fake", false),
+        ] {
+            let page = format!("https://github.com/{repo}/releases/tag/v8.1.7");
+            assert_eq!(is_client_release_page(&page, "v8.1.7"), accepted, "{repo}");
+            release.assets[0].url =
+                format!("https://github.com/{repo}/releases/download/v8.1.7/mintremote.apk");
+            let asset = &release.assets[0];
+            assert_eq!(release.is_pinned_download_url(asset), accepted, "{repo}");
+            assert_eq!(
+                release.desktop_asset(&asset.name).is_ok(),
+                accepted,
+                "{repo}"
+            );
+        }
+        let valid =
+            "https://github.com/OFNEFO/MintRemote-Client/releases/download/v8.1.7/mintremote.apk";
+        for wrong in [
+            valid.replace("https:", "http:"),
+            valid.replace("github.com", "github.com.evil"),
+            valid.replace("/releases/", "/Releases/"),
+            valid.replace("/download/", "/Download/"),
+            valid.replace("v8.1.7", "V8.1.7"),
+            valid.replace("mintremote.apk", "MintRemote.apk"),
+            format!("{valid}?redirect=1"),
+        ] {
+            release.assets[0].url = wrong;
+            assert!(!release.is_pinned_download_url(&release.assets[0]));
+        }
+        for (tag, name) in [
+            ("v8.1.7/..", "mintremote.apk"),
+            ("v8.1.7", "SHA256SUMS/../elsewhere.txt"),
+            ("v8.1.7", "SHA256SUMS%2fother.txt"),
+            ("v8.1.7", "other?name=mintremote.apk"),
+        ] {
+            release.tag = tag.into();
+            release.assets[0].name = name.into();
+            release.assets[0].url = format!(
+                "https://github.com/ofnefo/MintRemote-Client/releases/download/{tag}/{name}"
+            );
+            assert!(!release.is_pinned_download_url(&release.assets[0]));
+        }
+    }
+
+    #[test]
     fn desktop_asset_validation_checks_url_digest_and_size() {
         let name = "nightjar-desktop-4.1.0-windows-x86_64-setup.exe";
         let good_url =
-            format!("https://github.com/RamazanKara/nightjar/releases/download/v4.1.0/{name}");
+            format!("https://github.com/ofnefo/MintRemote-Client/releases/download/v4.1.0/{name}");
         let digest = "sha256:AB12000000000000000000000000000000000000000000000000000000000000";
         let json = format!(
-            r#"{{"tag_name":"v4.1.0","draft":false,"prerelease":false,"html_url":"https://github.com/RamazanKara/nightjar/releases/tag/v4.1.0","assets":[{{"name":"{name}","size":1000,"browser_download_url":"{good_url}","digest":"{digest}"}}]}}"#
+            r#"{{"tag_name":"v4.1.0","draft":false,"prerelease":false,"html_url":"https://github.com/ofnefo/MintRemote-Client/releases/tag/v4.1.0","assets":[{{"name":"{name}","size":1000,"browser_download_url":"{good_url}","digest":"{digest}"}}]}}"#
         );
         let release = Release::parse(&json).unwrap();
         let asset = release.desktop_asset(name).unwrap();
@@ -427,7 +510,7 @@ mod tests {
             assets: vec![ReleaseAsset {
                 name: unsafe_name.into(),
                 url: format!(
-                    "https://github.com/RamazanKara/nightjar/releases/download/v4.1.0/{unsafe_name}"
+                    "https://github.com/ofnefo/MintRemote-Client/releases/download/v4.1.0/{unsafe_name}"
                 ),
                 size: 1000,
                 digest: Some(

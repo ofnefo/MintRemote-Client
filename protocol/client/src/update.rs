@@ -15,9 +15,8 @@ use ring::digest::{Context, SHA256, digest};
 use net::{OpenError, Transport, Url, api_host, download_host, open};
 
 const NIGHTJAR_LATEST_URL: &str =
-    "https://api.github.com/repos/RamazanKara/nightjar/releases/latest";
-const RUBYLIGHT_LATEST_URL: &str =
-    "https://api.github.com/repos/RamazanKara/Rubylight/releases/latest";
+    "https://api.github.com/repos/ofnefo/MintRemote-Client/releases/latest";
+const RUBYLIGHT_LATEST_URL: &str = "https://api.github.com/repos/ofnefo/MintRemote/releases/latest";
 const MAX_RELEASE_BYTES: u64 = 4 << 20;
 const MAX_SUMS_BYTES: u64 = 64 * 1024;
 
@@ -37,7 +36,7 @@ impl UpdateTarget {
         }
     }
 
-    pub fn latest_url(self) -> &'static str {
+    pub const fn latest_url(self) -> &'static str {
         match self {
             Self::Nightjar => NIGHTJAR_LATEST_URL,
             Self::Rubylight => RUBYLIGHT_LATEST_URL,

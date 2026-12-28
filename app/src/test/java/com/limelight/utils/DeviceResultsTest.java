@@ -218,7 +218,7 @@ public class DeviceResultsTest {
     }
 
     @Test public void reportFormUrlOpensTheIssueFormWithoutDeviceData() {
-        assertEquals("https://github.com/RamazanKara/nightjar/issues/new?template=device-results.yml",
+        assertEquals("https://github.com/ofnefo/MintRemote-Client/issues/new?template=device-results.yml",
                 DeviceResults.REPORT_FORM_URL);
     }
 }

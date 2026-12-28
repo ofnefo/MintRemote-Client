@@ -8,6 +8,10 @@ on:
     paths-ignore: ['**/*.md', 'docs/**', 'fastlane/**', 'store-assets/**', 'LICENSE.txt', '.github/ISSUE_TEMPLATE/**', '.github/scripts/**', '.github/workflows/issue-version-check.yml', '.github/*.yml']
   workflow_dispatch:
     inputs:
+      mint_local_signing:
+        description: Build a full release APK for offline signing without publishing
+        type: boolean
+        default: false
       prerelease_tag:
         description: Run the emulator smoke test and publish an arm64 debug APK as this prerelease tag
         type: string
@@ -123,6 +127,9 @@ jobs:
     outputs:
       build-cache-key: ${{ steps.gradle-buildcache.outputs.cache-primary-key }}
     steps:
+      - name: Keep offline signing separate from publishing
+        if: inputs.mint_local_signing && (github.repository != 'ofnefo/MintRemote-Client' || inputs.prerelease_tag || inputs.release_notes)
+        run: exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
@@ -222,8 +229,42 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         run: >-
           bash scripts/ci-gradle.sh --no-daemon --build-cache --max-workers=4
-          ${{ !inputs.prerelease_tag && '-PrustProfile=android-ci -x lintVitalRelease -x lintVitalAnalyzeRelease' || '' }}
+          ${{ !inputs.mint_local_signing && !inputs.prerelease_tag && '-PrustProfile=android-ci -x lintVitalRelease -x lintVitalAnalyzeRelease' || '' }}
           :app:assembleDebug :app:assembleRelease
+      # Use only the temporary validation signer already required by assembleRelease.
+      # The APK must be re-signed offline with the owner's persistent key before installation.
+      - name: Verify the offline signing input
+        if: github.event_name == 'workflow_dispatch' && inputs.mint_local_signing
+        run: |
+          set -euo pipefail
+          tools=$(dirname "$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)")
+          code=$(sed -nE 's/^[[:space:]]*versionCode = ([0-9]+)$/\1/p' app/build.gradle)
+          version=$(sed -nE 's/^[[:space:]]*versionName "([^"]+)"$/\1/p' app/build.gradle)
+          test "$code" -gt 463 && test -n "$version" || exit 1
+          mkdir mintremote-staging
+          cp app/build/outputs/apk/release/app-release.apk mintremote-staging/mintremote-ci-only.apk
+          cd mintremote-staging
+          apk=mintremote-ci-only.apk
+          "$tools/apksigner" verify --verbose --print-certs "$apk" > ci-cert.txt
+          grep -Fx 'Number of signers: 1' ci-cert.txt
+          grep -Fx 'Signer #1 certificate DN: CN=Nightjar CI validation' ci-cert.txt
+          grep -Eq '^Verified using v[23] scheme .*: true$' ci-cert.txt
+          "$tools/zipalign" -c -P 16 4 "$apk"
+          "$tools/aapt2" dump badging "$apk" > badging.txt
+          grep -F "package: name='com.butterpollo.client' versionCode='$code' versionName='$version'" badging.txt
+          if grep -q '^application-debuggable' badging.txt; then exit 1; fi
+          for abi in arm64-v8a armeabi-v7a x86 x86_64; do
+            grep '^native-code:' badging.txt | grep -Fq "'$abi'"
+          done
+          echo "$GITHUB_SHA" > COMMIT
+          sha256sum "$apk" > SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: github.event_name == 'workflow_dispatch' && inputs.mint_local_signing
+        with:
+          name: mintremote-release-for-local-signing
+          path: mintremote-staging/
+          if-no-files-found: error
+          retention-days: 3
       - name: Build single-ABI debug APK
         if: github.event_name != 'workflow_dispatch'
         run: >-

@@ -6,7 +6,7 @@ use rubylight_native_api::mcp_ipc::assist::{AssistRight, AssistSnapshot};
 use super::*;
 
 /// Where Nightjar's guides live, the pages Android's help opens.
-pub const GUIDES: &str = "https://github.com/RamazanKara/nightjar/blob/main/docs/";
+pub const GUIDES: &str = "https://github.com/ofnefo/MintRemote-Client/blob/main/docs/";
 
 /// Choice offered when a synced profile was edited on two devices at once.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

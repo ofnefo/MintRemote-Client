@@ -103,7 +103,7 @@ const PROBLEMS: [(&str, &str); 8] = [
 ];
 
 /// Where Nightjar's releases and their notes are.
-const RELEASES: &str = "https://github.com/RamazanKara/nightjar/releases";
+const RELEASES: &str = "https://github.com/ofnefo/MintRemote-Client/releases";
 
 impl Launcher {
     /// F1, or ? where no text field has focus, opens Help from anywhere in the launcher.

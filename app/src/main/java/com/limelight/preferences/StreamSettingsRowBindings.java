@@ -343,7 +343,7 @@ final class StreamSettingsRowBindings {
         });
     }
 
-    private static final String SOURCE_URL = "https://github.com/RamazanKara/nightjar";
+    private static final String SOURCE_URL = "https://github.com/ofnefo/MintRemote-Client";
     private static final String SUPPORT_URL = "https://buymeacoffee.com/RamazanKara";
 
     private static void showAbout(Activity activity) {

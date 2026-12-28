@@ -634,7 +634,7 @@ mod on_a_mac {
         let mut json = String::new();
         open(
             &net,
-            "https://api.github.com/repos/RamazanKara/nightjar/releases/latest",
+            "https://api.github.com/repos/ofnefo/MintRemote-Client/releases/latest",
             api_host,
             true,
         )

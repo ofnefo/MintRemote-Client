@@ -244,7 +244,7 @@ fn the_asset_names_are_the_ones_the_release_publishes() {
 fn only_githubs_https_hosts_are_allowed() {
     let allowed = |a: &str| download_host(&Url::parse(a).unwrap());
     assert!(allowed(
-        "https://github.com/RamazanKara/nightjar/releases/download/v1/x"
+        "https://github.com/ofnefo/MintRemote-Client/releases/download/v1/x"
     ));
     assert!(allowed(
         "https://release-assets.githubusercontent.com/x?sig=1"
@@ -776,11 +776,22 @@ fn an_attempt_is_read_once_and_only_from_github() {
     assert_eq!(take_attempt(&path), None);
     let attempt = Attempt {
         version: "4.8.0".into(),
-        url: "https://github.com/RamazanKara/nightjar/releases/tag/v4.8.0".into(),
+        url: "https://github.com/ofnefo/MintRemote-Client/releases/tag/v4.8.0".into(),
     };
     write_attempt(&path, &attempt).unwrap();
     assert_eq!(take_attempt(&path), Some(attempt));
     assert_eq!(take_attempt(&path), None);
+    for url in [
+        "https://github.com/RamazanKara/nightjar/releases/tag/v4.8.0",
+        "https://github.com/ofnefo/MintRemote-Client/releases/tag/v4.8.1",
+    ] {
+        let wrong = Attempt {
+            version: "4.8.0".into(),
+            url: url.into(),
+        };
+        write_attempt(&path, &wrong).unwrap();
+        assert_eq!(take_attempt(&path), None);
+    }
     std::fs::write(
         &path,
         br#"{"version":"4.8.0","url":"https://evil.example/"}"#,

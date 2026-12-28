@@ -1,6 +1,6 @@
 //! The update check and its notice, ported from Moonlight V+ PC's AutoUpdateChecker
 //! (qiin2333/moonlight-qt, `app/backend/autoupdatechecker.cpp`) and pointed at
-//! RamazanKara/nightjar: at most once every 12 hours (`nightjar-policy`'s `is_check_due`, the
+//! ofnefo/MintRemote-Client: at most once every 12 hours (`nightjar-policy`'s `is_check_due`, the
 //! last check kept beside the skipped version), when the setting is on and the PC is online, it asks
 //! GitHub for the latest release and, when that is a stable version newer than this one, the
 //! launcher says so. A copy the setup installed, an AppImage and a Mac's app bundle that its user
@@ -30,7 +30,7 @@ use crate::self_update::{self, Asset, Attempt, CopyKind, Failure, Progress, Step
 use crate::strings::{tr, trf};
 use crate::update_net::{Native, Transport};
 
-const LATEST: &str = "https://api.github.com/repos/RamazanKara/nightjar/releases/latest";
+const LATEST: &str = nightjar_core::update::UpdateTarget::Nightjar.latest_url();
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Release {
@@ -54,7 +54,7 @@ pub fn offer(json: &str, current: &str, copy: &CopyKind) -> Result<Option<Releas
     if parsed.draft || parsed.prerelease || !newer_stable(&parsed.tag, current) {
         return Ok(None);
     }
-    if !parsed.html_url.starts_with("https://github.com/") {
+    if !nightjar_policy::update::release::is_client_release_page(&parsed.html_url, &parsed.tag) {
         return Err("the release has no page".into());
     }
     let version = parsed.tag.trim_start_matches('v').to_owned();

@@ -844,15 +844,18 @@ pub fn write_attempt(path: &Path, attempt: &Attempt) -> std::io::Result<()> {
     )
 }
 
-/// The attempt the last run left, once. A release page only from GitHub, as for the notice.
+/// The attempt the last run left, once. Only the matching client release page can be reopened.
 pub fn take_attempt(path: &Path) -> Option<Attempt> {
+    use nightjar_policy::update::release::is_client_release_page;
+
     let bytes = std::fs::read(path).ok()?;
     if let Err(e) = std::fs::remove_file(path) {
         eprintln!("nightjar: update: {}: {e}", path.display());
     }
-    serde_json::from_slice::<Attempt>(&bytes)
-        .ok()
-        .filter(|a| a.url.starts_with("https://github.com/"))
+    serde_json::from_slice::<Attempt>(&bytes).ok().filter(|a| {
+        is_client_release_page(&a.url, &a.version)
+            || is_client_release_page(&a.url, &format!("v{}", a.version))
+    })
 }
 
 #[cfg(test)]

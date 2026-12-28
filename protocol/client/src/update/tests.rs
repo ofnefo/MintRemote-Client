@@ -325,7 +325,7 @@ fn host_header_omits_default_ports_for_s3_signed_urls() {
 #[test]
 fn url_parser_and_host_allowlists_match_desktop_and_android_rules() {
     assert!(download_host(
-        &Url::parse("https://github.com/RamazanKara/nightjar/releases/download/v1/x").unwrap()
+        &Url::parse("https://github.com/ofnefo/MintRemote-Client/releases/download/v1/x").unwrap()
     ));
     assert!(download_host(
         &Url::parse("https://release-assets.githubusercontent.com/x?sig=1").unwrap()
@@ -608,6 +608,18 @@ fn asks_github_over_webpki() {
 }
 
 #[test]
+fn mintremote_checks_the_client_and_host_repositories_separately() {
+    assert_eq!(
+        UpdateTarget::Nightjar.latest_url(),
+        "https://api.github.com/repos/ofnefo/MintRemote-Client/releases/latest"
+    );
+    assert_eq!(
+        UpdateTarget::Rubylight.latest_url(),
+        "https://api.github.com/repos/ofnefo/MintRemote/releases/latest"
+    );
+}
+
+#[test]
 fn mock_transport_handles_non_200_and_rate_limit() {
     struct Mock(u16);
     impl Transport for Mock {
@@ -653,7 +665,7 @@ fn download_android_apk_rejects_unsafe_asset_name_before_network_or_cleanup() {
         "nightjar-evil..apk",
     ] {
         let rel_json = format!(
-            r#"{{"tag_name":"v2.0.0","assets":[{{"name":{},"size":10,"browser_download_url":"https://github.com/RamazanKara/nightjar/releases/download/v2.0.0/x.apk"}},{{"name":"SHA256SUMS-2.0.0.txt","size":10,"browser_download_url":"https://github.com/RamazanKara/nightjar/releases/download/v2.0.0/SHA256SUMS-2.0.0.txt"}}]}}"#,
+            r#"{{"tag_name":"v2.0.0","assets":[{{"name":{},"size":10,"browser_download_url":"https://github.com/ofnefo/MintRemote-Client/releases/download/v2.0.0/x.apk"}},{{"name":"SHA256SUMS-2.0.0.txt","size":10,"browser_download_url":"https://github.com/ofnefo/MintRemote-Client/releases/download/v2.0.0/SHA256SUMS-2.0.0.txt"}}]}}"#,
             serde_json::to_string(bad_name).unwrap()
         );
         let rel = Release::parse(&rel_json).unwrap();
@@ -770,7 +782,7 @@ fn download_android_apk_rejects_unpinned_release_urls() {
             Err("must reject unpinned URLs before network".into())
         }
     }
-    let rel_json = r#"{"tag_name":"v2.0.0","assets":[{"name":"nightjar-2.0.0.apk","size":10,"browser_download_url":"https://github.com/evil/nightjar/releases/download/v2.0.0/nightjar-2.0.0.apk"},{"name":"SHA256SUMS-2.0.0.txt","size":10,"browser_download_url":"https://github.com/RamazanKara/nightjar/releases/download/v2.0.0/SHA256SUMS-2.0.0.txt"}]}"#;
+    let rel_json = r#"{"tag_name":"v2.0.0","assets":[{"name":"nightjar-2.0.0.apk","size":10,"browser_download_url":"https://github.com/evil/nightjar/releases/download/v2.0.0/nightjar-2.0.0.apk"},{"name":"SHA256SUMS-2.0.0.txt","size":10,"browser_download_url":"https://github.com/ofnefo/MintRemote-Client/releases/download/v2.0.0/SHA256SUMS-2.0.0.txt"}]}"#;
     let rel = Release::parse(rel_json).unwrap();
     let dir = temp_dir("unpinned");
     let res = download_android_apk_with(&Fail, download_host, &rel, false, &dir, None, true, &mut |_, _| {});
