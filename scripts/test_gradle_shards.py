@@ -518,7 +518,8 @@ class WorkflowPhase2Tests(unittest.TestCase):
         self.assertIn("!inputs.mint_local_signing && !inputs.prerelease_tag", build["run"])
         check = next(s for s in steps if s.get("name") == "Verify the offline signing input")
         for marker in ("app-release.apk", "apksigner", "zipalign", "application-debuggable",
-                       "com.butterpollo.client", "CN=Nightjar CI validation", "sha256sum"):
+                       "com.butterpollo.client", "CN=Nightjar CI validation", "sha256sum",
+                       "keytool -exportcert", 'cmp - "$RUNNER_TEMP/validation.der"', "-nameopt RFC2253"):
             self.assertIn(marker, check["run"])
         upload = next(s for s in steps if s.get("with", {}).get("name") == "mintremote-release-for-local-signing")
         self.assertLess(steps.index(build), steps.index(check))

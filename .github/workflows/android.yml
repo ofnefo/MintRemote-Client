@@ -252,6 +252,7 @@ jobs:
           keytool -exportcert -keystore "$BP_KEYSTORE" -alias validation -storepass:env BP_KEYSTORE_PASSWORD \
             -file "$RUNNER_TEMP/validation.der"
           openssl x509 -in ci-cert.txt -outform DER | cmp - "$RUNNER_TEMP/validation.der"
+          openssl x509 -in ci-cert.txt -noout -subject -nameopt RFC2253 | grep -Fx 'subject=CN=Nightjar CI validation'
           grep -Eq '^Verified using v[23] scheme .*: true$' ci-cert.txt
           "$tools/zipalign" -c -P 16 4 "$apk"
           "$tools/aapt2" dump badging "$apk" > badging.txt
