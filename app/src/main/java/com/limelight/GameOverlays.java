@@ -908,7 +908,8 @@ final class GameOverlays {
                                           String appName, CharSequence debugStats) {
         StringBuilder out = new StringBuilder();
         out.append("Client\n");
-        out.append("  Nightjar: ").append(clientVersion).append(" (Android API ").append(androidSdk).append(")\n");
+        out.append("  ").append(BuildConfig.BRAND_NAME).append(": ").append(clientVersion)
+                .append(" (Android API ").append(androidSdk).append(")\n");
         if (deviceModel != null && !deviceModel.trim().isEmpty()) {
             out.append("  Device: ").append(deviceModel.trim());
             if (hardware != null && !hardware.trim().isEmpty()) {

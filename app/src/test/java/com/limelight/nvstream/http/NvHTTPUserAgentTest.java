@@ -22,7 +22,7 @@ public class NvHTTPUserAgentTest {
             http.getComputerDetails(METRICS_SERVERINFO);
             http.getHardwareMetrics();
             String sent = server.requests().get(0).header("User-Agent");
-            assertEquals("Nightjar", sent);
+            assertEquals("MintRemote", sent);
             assertFalse(sent, sent.contains("/"));
             assertFalse(sent, sent.contains(BuildConfig.VERSION_NAME));
         }
@@ -42,8 +42,8 @@ public class NvHTTPUserAgentTest {
             http.getHardwareMetrics();
             assertEquals(2, server.requests().size());
             for (TestHttpServer.RecordedRequest req : server.requests()) {
-                // Privacy: the wire User-Agent is plain "Nightjar", with no version.
-                assertEquals("Nightjar", req.header("User-Agent"));
+                // Privacy: the wire User-Agent is plain "MintRemote", with no version.
+                assertEquals("MintRemote", req.header("User-Agent"));
             }
         }
     }
@@ -55,7 +55,7 @@ public class NvHTTPUserAgentTest {
             http.getComputerDetails(METRICS_SERVERINFO);
             http.getHardwareMetrics();
             assertEquals(1, server.requests().size());
-            assertEquals("Nightjar", server.requests().get(0).header("User-Agent"));
+            assertEquals("MintRemote", server.requests().get(0).header("User-Agent"));
         }
     }
 }

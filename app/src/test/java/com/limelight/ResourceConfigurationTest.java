@@ -119,8 +119,8 @@ public class ResourceConfigurationTest {
         String toolbarStyle = null;
         for (int i = 0; i < styles.getLength(); i++) {
             Element style = (Element) styles.item(i);
-            // AppTheme inherits everything from Base.Theme.Nightjar.
-            if (!style.getAttribute("name").equals("Base.Theme.Nightjar")) continue;
+            // AppTheme inherits everything from Base.Theme.MintRemote.
+            if (!style.getAttribute("name").equals("Base.Theme.MintRemote")) continue;
             NodeList items = style.getElementsByTagName("item");
             for (int j = 0; j < items.getLength(); j++) {
                 Element item = (Element) items.item(j);
@@ -131,7 +131,7 @@ public class ResourceConfigurationTest {
         boolean tinted = false;
         for (int i = 0; i < styles.getLength(); i++) {
             Element style = (Element) styles.item(i);
-            if (!style.getAttribute("name").equals("Widget.Nightjar.Toolbar")) continue;
+            if (!style.getAttribute("name").equals("Widget.MintRemote.Toolbar")) continue;
             NodeList items = style.getElementsByTagName("item");
             for (int j = 0; j < items.getLength(); j++) {
                 Element item = (Element) items.item(j);
@@ -150,7 +150,7 @@ public class ResourceConfigurationTest {
             NodeList nodes = read("res/layout/" + layout.getName()).getElementsByTagName("*");
             for (int i = 0; i < nodes.getLength(); i++) {
                 Element node = (Element) nodes.item(i);
-                assertFalse(layout.getName() + " " + node.getTagName() + " sets a fixed textSize; use a TextAppearance.Nightjar style",
+                assertFalse(layout.getName() + " " + node.getTagName() + " sets a fixed textSize; use a TextAppearance.MintRemote style",
                         node.hasAttributeNS(ANDROID, "textSize"));
             }
         }
