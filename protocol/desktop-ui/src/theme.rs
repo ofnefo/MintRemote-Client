@@ -617,7 +617,7 @@ fn apply_style(ctx: &egui::Context, look: Look, still: bool) {
     let control = if high {
         *SURFACE_LOWEST
     } else {
-        *SURFACE_HIGHEST
+        shade::TINT_CONTROL_FILL.of(look)
     };
     for (w, fill) in [
         (&mut v.widgets.noninteractive, *SURFACE),

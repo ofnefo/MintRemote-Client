@@ -1268,7 +1268,7 @@ fn primary_and_quiet_buttons_take_the_control_height() {
 }
 
 #[test]
-fn a_switched_off_primary_button_is_grey_not_faded_amber() {
+fn a_switched_off_primary_button_is_grey_not_faded_mint() {
     crate::theme::own_palette();
     let ctx = egui::Context::default();
     crate::theme::apply(&ctx);
@@ -1282,8 +1282,9 @@ fn a_switched_off_primary_button_is_grey_not_faded_amber() {
             ui.add_enabled_ui(enabled, |ui| primary_button(ui, "Play"));
         });
         output.textures_delta.clear();
-        // Amber whatever the fade: red well above blue (the surfaces are blue-black).
-        let is_amber = |c: Color32| f32::from(c.r()) > 1.6 * f32::from(c.b()) + 10.0;
+        // The mint fill stays green-dominant during a fade, unlike the grey surfaces.
+        let is_mint =
+            |c: Color32| c.g() > c.b() && f32::from(c.b()) > 1.6 * f32::from(c.r()) + 10.0;
         let painted: Vec<Color32> = output
             .shapes
             .iter()
@@ -1297,13 +1298,13 @@ fn a_switched_off_primary_button_is_grey_not_faded_amber() {
                 _ => Vec::new(),
             })
             .collect();
-        let amber = painted.iter().any(|&c| is_amber(c));
-        fills.push((enabled, amber, painted));
+        let mint = painted.iter().any(|&c| is_mint(c));
+        fills.push((enabled, mint, painted));
     }
-    assert!(fills[0].1, "an enabled Play is amber: {:?}", fills[0].2);
+    assert!(fills[0].1, "an enabled Play is mint: {:?}", fills[0].2);
     assert!(
         !fills[1].1 && !fills[1].2.is_empty(),
-        "a switched-off Play is drawn, but not in amber: {:?}",
+        "a switched-off Play is drawn, but not in mint: {:?}",
         fills[1].2
     );
 }

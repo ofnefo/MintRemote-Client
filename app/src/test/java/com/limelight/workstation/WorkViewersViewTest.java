@@ -436,7 +436,7 @@ public class WorkViewersViewTest {
                 assertFalse(state.hasInviteeSnapshot());
                 assertTrue(state.hasViewerListLoaded());
                 assertTrue(allTextAndDescriptions(overview)
-                        .contains("Update Rubylight on the PC to invite paired devices."));
+                        .contains("Update MintRemote on the PC to invite paired devices."));
                 assertTrue(buttons(overview, "Invite").isEmpty());
                 assertFalse(allTextAndDescriptions(overview).contains("My tablet"));
 

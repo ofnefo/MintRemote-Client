@@ -529,7 +529,7 @@ https://192.0.2.7:47990",
             )
     });
     assert!(
-        shows(&f, "Rubylight 3.0.0") && shows(&f, "Open in browser") && in_card,
+        shows(&f, "MintRemote 3.0.0") && shows(&f, "Open in browser") && in_card,
         "{:?}",
         f.drawn
     );

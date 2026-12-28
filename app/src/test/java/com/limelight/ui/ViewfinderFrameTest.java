@@ -37,10 +37,11 @@ public class ViewfinderFrameTest {
         return out;
     }
 
-    private static boolean amber(int color) {
+    private static boolean mint(int color) {
         int red = (color >> 16) & 0xFF;
+        int green = (color >> 8) & 0xFF;
         int blue = color & 0xFF;
-        return (color >>> 24) > 200 && red > 200 && blue < 140;
+        return (color >>> 24) > 200 && green - red > 80 && blue - red > 60 && green > blue;
     }
 
     private static boolean pale(int color) {
@@ -95,11 +96,11 @@ public class ViewfinderFrameTest {
             float[] square = ViewfinderFrame.square(W, H, 32f, 280f);
             int x = Math.round(square[0] + square[2] * ViewfinderFrame.ARM * .8f);
             int y = Math.round(square[1]);
-            assertFalse(amber(drawn(frame).getPixel(x, y)));
+            assertFalse(mint(drawn(frame).getPixel(x, y)));
             frame.setRecognised(true);
             assertTrue(frame.isRecognised());
             int lit = drawn(frame).getPixel(x, y);
-            assertTrue(Integer.toHexString(lit), amber(lit));
+            assertTrue(Integer.toHexString(lit), mint(lit));
             assertEquals(controller.get().getColor(R.color.nj_color_moon), lit);
             frame.setRecognised(false);
             assertTrue(pale(drawn(frame).getPixel(x, y)));

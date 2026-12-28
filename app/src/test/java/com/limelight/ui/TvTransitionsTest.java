@@ -74,7 +74,7 @@ public class TvTransitionsTest {
 
     @Test
     public void aTvWindowFadesAndSettlesInTwoHundredTwentyMilliseconds() throws Exception {
-        Map<String, String> tv = styleItems("src/main/res/values-television/tv_motion.xml", "NightjarWindowAnimation");
+        Map<String, String> tv = styleItems("src/main/res/values-television/tv_motion.xml", "MintRemoteWindowAnimation");
         assertEquals("@anim/tv_open_enter", tv.get("android:activityOpenEnterAnimation"));
         assertEquals("@anim/tv_open_exit", tv.get("android:activityOpenExitAnimation"));
         assertEquals("@anim/tv_close_enter", tv.get("android:activityCloseEnterAnimation"));
@@ -126,7 +126,7 @@ public class TvTransitionsTest {
 
     @Test
     public void withReduceMotionATvWindowOpensAndClosesWithoutAnimation() throws Exception {
-        Map<String, String> still = styleItems("src/main/res/values-television/tv_motion.xml", "NightjarWindowAnimationStill");
+        Map<String, String> still = styleItems("src/main/res/values-television/tv_motion.xml", "MintRemoteWindowAnimationStill");
         assertEquals(4, still.size());
         for (Map.Entry<String, String> item : still.entrySet()) {
             assertEquals(item.getKey(), "@null", item.getValue());
@@ -137,17 +137,17 @@ public class TvTransitionsTest {
     @Config(qualifiers = "television")
     public void theThemeUsesTheMovingStyleAndReduceMotionSwapsInTheStillOne() {
         try (var controller = Robolectric.buildActivity(UiNavigationTest.Screen.class).setup()) {
-            assertEquals(R.style.NightjarWindowAnimation, windowAnimationStyle(controller.get()));
+            assertEquals(R.style.MintRemoteWindowAnimation, windowAnimationStyle(controller.get()));
         }
         PreferenceManager.getDefaultSharedPreferences(RuntimeEnvironment.getApplication()).edit()
                 .putString(Motion.REDUCE_MOTION, Motion.REDUCE).commit();
         try (var controller = Robolectric.buildActivity(UiNavigationTest.Screen.class).setup()) {
-            assertEquals(R.style.NightjarWindowAnimationStill, windowAnimationStyle(controller.get()));
+            assertEquals(R.style.MintRemoteWindowAnimationStill, windowAnimationStyle(controller.get()));
         }
         PreferenceManager.getDefaultSharedPreferences(RuntimeEnvironment.getApplication()).edit()
                 .putBoolean(AppTheme.HIGH_CONTRAST, true).commit();
         try (var controller = Robolectric.buildActivity(UiNavigationTest.Screen.class).setup()) {
-            assertEquals("also in high contrast", R.style.NightjarWindowAnimationStill, windowAnimationStyle(controller.get()));
+            assertEquals("also in high contrast", R.style.MintRemoteWindowAnimationStill, windowAnimationStyle(controller.get()));
         }
     }
 
@@ -163,20 +163,20 @@ public class TvTransitionsTest {
         PreferenceManager.getDefaultSharedPreferences(RuntimeEnvironment.getApplication()).edit()
                 .putString(AppTheme.THEME, AppTheme.THEME_OLED_BLACK).commit();
         try (var controller = Robolectric.buildActivity(UiNavigationTest.Screen.class).setup()) {
-            assertEquals(R.style.NightjarWindowAnimation, windowAnimationStyle(controller.get()));
+            assertEquals(R.style.MintRemoteWindowAnimation, windowAnimationStyle(controller.get()));
         }
         try (var controller = Robolectric.buildActivity(StreamScreen.class).setup()) {
-            assertNotEquals(R.style.NightjarWindowAnimation, windowAnimationStyle(controller.get()));
-            assertNotEquals(R.style.NightjarWindowAnimationStill, windowAnimationStyle(controller.get()));
+            assertNotEquals(R.style.MintRemoteWindowAnimation, windowAnimationStyle(controller.get()));
+            assertNotEquals(R.style.MintRemoteWindowAnimationStill, windowAnimationStyle(controller.get()));
         }
         PreferenceManager.getDefaultSharedPreferences(RuntimeEnvironment.getApplication()).edit()
                 .putString(Motion.REDUCE_MOTION, Motion.REDUCE).commit();
         try (var controller = Robolectric.buildActivity(UiNavigationTest.Screen.class).setup()) {
-            assertEquals("Reduce motion still wins on a screen", R.style.NightjarWindowAnimationStill,
+            assertEquals("Reduce motion still wins on a screen", R.style.MintRemoteWindowAnimationStill,
                     windowAnimationStyle(controller.get()));
         }
         try (var controller = Robolectric.buildActivity(StreamScreen.class).setup()) {
-            assertNotEquals(R.style.NightjarWindowAnimation, windowAnimationStyle(controller.get()));
+            assertNotEquals(R.style.MintRemoteWindowAnimation, windowAnimationStyle(controller.get()));
         }
     }
 

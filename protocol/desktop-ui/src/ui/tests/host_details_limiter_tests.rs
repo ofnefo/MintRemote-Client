@@ -53,7 +53,7 @@ fn the_pc_section_is_one_group_of_rows_down_to_the_web_ui() {
     let rows = assert_one_group(
         &f,
         &[
-            ("Streaming app", "Rubylight 3.0.0"),
+            ("Streaming app", "MintRemote 3.0.0"),
             ("Address", "192.0.2.7"),
             ("GPU", "RX 7900 XT"),
         ],

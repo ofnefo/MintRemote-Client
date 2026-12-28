@@ -37,7 +37,7 @@ fn the_software_label_names_the_family_and_rubylights_version() {
             "SUNSHINE_SERVER_FREE",
             "<RustHostVersion>3.0.0</RustHostVersion>"
         ),
-        "Rubylight 3.0.0"
+        "MintRemote 3.0.0"
     );
     assert_eq!(
         label("SUNSHINE_SERVER_FREE", "<Permission>1</Permission>"),

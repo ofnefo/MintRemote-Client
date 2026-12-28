@@ -447,16 +447,17 @@ fn a_disabled_main_action_dims_and_says_so() {
                     .inner
                     .rect;
             });
-            // Its amber comes as a mesh. The window may still be fading in: compare red with blue.
-            let amber = output.shapes.iter().any(|s| match &s.shape {
+            // A fading window still has the mint fill's channel ratios.
+            let mint = output.shapes.iter().any(|s| match &s.shape {
                 egui::Shape::Mesh(m) if rect.contains_rect(m.calc_bounds().shrink(1.0)) => {
                     m.vertices.iter().any(|v| {
-                        v.color.a() > 0 && f32::from(v.color.r()) > 1.5 * f32::from(v.color.b())
+                        let c = v.color;
+                        c.a() > 0 && c.g() > c.b() && f32::from(c.b()) > 1.5 * f32::from(c.r())
                     })
                 }
                 _ => false,
             });
-            fill = Some(amber);
+            fill = Some(mint);
             let tree = output
                 .platform_output
                 .accesskit_update
@@ -469,7 +470,7 @@ fn a_disabled_main_action_dims_and_says_so() {
                 .or(disabled);
         }
         let fill = fill.expect("the action's fill");
-        assert_eq!(fill, enabled, "amber only while it works");
+        assert_eq!(fill, enabled, "mint only while it works");
         assert_eq!(
             disabled,
             Some(!enabled),

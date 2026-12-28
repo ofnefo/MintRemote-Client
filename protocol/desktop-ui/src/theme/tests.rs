@@ -600,15 +600,17 @@ fn status_on_the_scrim_reads_over_a_white_frame() {
 }
 
 #[test]
-fn warn_stays_apart_from_the_amber_of_the_action() {
-    // They are close (the rule keeps warn out of filled shapes), but never the same colour.
-    // Yellower is more green for its red; by day both are dark inks.
-    let yellow = |c: Color32| f32::from(c.g()) / f32::from(c.r()).max(1.0);
+fn amber_warning_stays_distinct_from_the_mint_action() {
     for (look, _) in LOOKS {
-        assert_ne!(color(look, WARN), color(look, MOON), "{look:?}");
+        let warn = color(look, WARN);
+        let action = color(look, MOON);
         assert!(
-            yellow(color(look, WARN)) > yellow(color(look, MOON)),
-            "{look:?}: warn is the yellower one"
+            warn.r() > warn.g() && warn.g() > warn.b(),
+            "{look:?}: {warn:?}"
+        );
+        assert!(
+            action.g() > action.b() && action.b() > action.r(),
+            "{look:?}: {action:?}"
         );
     }
 }
@@ -878,19 +880,20 @@ fn high_contrast_outlines_are_visible_against_the_surfaces() {
 }
 
 #[test]
-fn the_tray_shows_the_ruby_bird_on_a_clear_ground() {
+fn the_tray_shows_the_mint_monogram_on_a_clear_ground() {
     let size = 64;
     let px = logo_rgba(size);
     let at = |x: usize, y: usize| &px[(y * size + x) * 4..(y * size + x) * 4 + 4];
-    for (x, y) in [(0, 0), (12, 36), (63, 63)] {
-        assert_eq!(at(x, y), &[0; 4], "beside the bird");
+    for (x, y) in [(0, 0), (4, 60), (60, 4), (63, 63)] {
+        assert_eq!(at(x, y), &[0; 4], "outside the badge");
     }
-    // A bright and a dark face, both ruby.
-    for (x, y) in [(34, 25), (30, 36)] {
-        let face = at(x, y);
-        assert_eq!(face[3], 255);
-        assert!(face[0] > 3 * face[1], "ruby: {face:?}");
+    for (x, y) in [(18, 40), (32, 36), (45, 40)] {
+        assert_eq!(at(x, y), &[255; 4], "white M");
     }
+    for (x, y) in [(12, 36), (32, 20), (32, 50)] {
+        assert_eq!(at(x, y), &[8, 127, 112, 255], "mint ground");
+    }
+    assert_eq!(at(46, 14), &[116, 228, 208, 255], "status dot");
 }
 
 /// build.rs embeds this file as nightjar.exe's icon; the shell picks the size it needs from

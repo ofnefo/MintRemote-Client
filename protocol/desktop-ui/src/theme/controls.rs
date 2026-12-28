@@ -464,14 +464,14 @@ fn paint_bar(ui: &egui::Ui, rect: egui::Rect, reach: f32, along: f32) -> egui::P
     center
 }
 
-/// The colour of the folded bird at a point of its 64-unit square; `None` beside it.
+/// The colour of the MintRemote mark in its 64-unit square; `None` beside it.
 fn mark_at(x: f32, y: f32) -> Option<Color32> {
     let faces = t::NIGHTJAR.iter().rev();
     let mut hit = faces.filter(|(_, face)| inside(face, x, y));
     hit.next().map(|(colour, _)| *colour)
 }
 
-/// The folded bird as straight RGBA pixels, `size` square, 4x4 supersampled: the tray's icon.
+/// The tray icon as straight RGBA pixels, `size` square, 4x4 supersampled.
 pub fn logo_rgba(size: usize) -> Vec<u8> {
     let scale = 64.0 / size as f32;
     let mut out = vec![0u8; size * size * 4];
@@ -514,13 +514,14 @@ pub fn logo_image(size: usize) -> egui::ColorImage {
 }
 
 #[test]
-fn folded_mark_keeps_the_wing_beak_and_tail_on_a_clear_canvas() {
+fn launcher_mark_keeps_the_m_and_dot_on_a_clear_canvas() {
     let mark = logo_image(128);
-    for (x, y) in [(7, 9), (57, 23), (12, 55), (34, 30)] {
-        assert_eq!(mark[(2 * x, 2 * y)].a(), 255);
+    for (x, y) in [(18, 40), (26, 26), (32, 36), (38, 26), (45, 40)] {
+        assert_eq!(mark[(2 * x, 2 * y)], Color32::WHITE);
     }
-    for (x, y) in [(1, 1), (12, 36), (61, 43), (63, 63)] {
+    for (x, y) in [(1, 1), (4, 60), (60, 4), (63, 63)] {
         assert_eq!(mark[(2 * x, 2 * y)], Color32::TRANSPARENT);
     }
-    assert_ne!(mark[(68, 60)], mark[(92, 54)]);
+    assert_eq!(mark[(64, 40)], Color32::from_rgb(8, 127, 112));
+    assert_eq!(mark[(92, 28)], Color32::from_rgb(116, 228, 208));
 }
