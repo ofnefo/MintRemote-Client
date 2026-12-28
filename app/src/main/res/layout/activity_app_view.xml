@@ -16,20 +16,20 @@
             <com.limelight.ui.PageHead android:id="@+id/library_heading" android:layout_width="match_parent" android:layout_height="wrap_content">
                 <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal"
                     android:clipChildren="false" android:clipToPadding="false">
-                    <com.limelight.ui.GlassSurface android:id="@+id/library_refresh" style="@style/Widget.Nightjar.IconControl"
+                    <com.limelight.ui.GlassSurface android:id="@+id/library_refresh" style="@style/Widget.MintRemote.IconControl"
                         android:contentDescription="@string/library_refresh">
-                        <ImageView style="@style/Widget.Nightjar.IconControl.Icon" android:src="@drawable/ic_refresh" />
+                        <ImageView style="@style/Widget.MintRemote.IconControl.Icon" android:src="@drawable/ic_refresh" />
                     </com.limelight.ui.GlassSurface>
-                    <com.limelight.ui.GlassSurface android:id="@+id/library_options" style="@style/Widget.Nightjar.IconControl"
+                    <com.limelight.ui.GlassSurface android:id="@+id/library_options" style="@style/Widget.MintRemote.IconControl"
                         android:layout_marginStart="@dimen/space_s" android:contentDescription="@string/library_options">
-                        <ImageView style="@style/Widget.Nightjar.IconControl.Icon" android:src="@drawable/ic_tune" />
+                        <ImageView style="@style/Widget.MintRemote.IconControl.Icon" android:src="@drawable/ic_tune" />
                     </com.limelight.ui.GlassSurface>
                 </LinearLayout>
             </com.limelight.ui.PageHead>
             <!-- What the grid holds when it is not simply every shown game: a search's matches, or hidden games shown. -->
             <TextView android:id="@+id/library_summary" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_xs"
-                android:textAppearance="@style/TextAppearance.Nightjar.Supporting" android:textColor="?attr/colorOnSurfaceVariant"
+                android:textAppearance="@style/TextAppearance.MintRemote.Supporting" android:textColor="?attr/colorOnSurfaceVariant"
                 android:accessibilityLiveRegion="polite" android:visibility="gone" />
             <!-- Status while the saved library still fills the grid: above the grid, never over its tiles (nightjar#7). -->
             <LinearLayout android:id="@+id/library_status_banner" android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -37,9 +37,9 @@
                 android:clipChildren="false" android:clipToPadding="false" android:visibility="gone">
                 <TextView android:id="@+id/app_list_status_banner" android:layout_width="0dp" android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:textAppearance="@style/TextAppearance.Nightjar.Body" android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textAppearance="@style/TextAppearance.MintRemote.Body" android:textColor="?attr/colorOnSurfaceVariant"
                     android:accessibilityLiveRegion="polite" />
-                <com.limelight.ui.GlassButton android:id="@+id/library_retry_banner" style="@style/Widget.Nightjar.Glass.Control"
+                <com.limelight.ui.GlassButton android:id="@+id/library_retry_banner" style="@style/Widget.MintRemote.Glass.Control"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/space_l" android:text="@string/library_retry" android:visibility="gone" />
             </LinearLayout>
@@ -50,15 +50,15 @@
                 <View android:id="@+id/library_resume_dot" android:layout_width="8dp" android:layout_height="8dp" />
                 <TextView android:id="@+id/library_resume_name" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
                     android:layout_marginStart="@dimen/space_s" android:layout_marginEnd="@dimen/space_l" android:maxLines="2" android:ellipsize="end"
-                    android:textAppearance="@style/TextAppearance.Nightjar.Body" android:textColor="?attr/colorOnSurface" />
-                <com.limelight.ui.GlassButton android:id="@+id/library_resume_button" style="@style/Widget.Nightjar.Glass.Play"
+                    android:textAppearance="@style/TextAppearance.MintRemote.Body" android:textColor="?attr/colorOnSurface" />
+                <com.limelight.ui.GlassButton android:id="@+id/library_resume_button" style="@style/Widget.MintRemote.Glass.Play"
                     android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="@dimen/touch_target"
                     android:text="@string/applist_menu_resume" app:icon="@drawable/ic_glass_play" />
             </LinearLayout>
         </LinearLayout>
     </FrameLayout>
-    <ProgressBar android:id="@+id/library_loading" style="@style/Widget.Nightjar.LoadingLine"
+    <ProgressBar android:id="@+id/library_loading" style="@style/Widget.MintRemote.LoadingLine"
         android:layout_width="match_parent" android:layout_height="2dp" />
     <include layout="@layout/view_home_search_bar" />
-    <TextView android:id="@+id/library_focus_status" style="@style/Widget.Nightjar.Hints" />
+    <TextView android:id="@+id/library_focus_status" style="@style/Widget.MintRemote.Hints" />
 </com.limelight.ui.ShellFrame>

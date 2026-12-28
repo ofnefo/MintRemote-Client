@@ -590,7 +590,7 @@ final class PadEditorPanel {
     private TileFlow ensureAddGroup(TileFlow groups, int group, int gap) {
         LinearLayout block = new LinearLayout(context);
         block.setOrientation(LinearLayout.VERTICAL);
-        block.addView(heading(groupName(group), R.style.TextAppearance_Nightjar_Caption,
+        block.addView(heading(groupName(group), R.style.TextAppearance_MintRemote_Caption,
                 R.color.nj_color_label_secondary));
         TileFlow flow = new TileFlow(context, gap, gap);
         block.addView(flow);

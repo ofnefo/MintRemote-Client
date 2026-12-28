@@ -402,20 +402,20 @@ public class GameDetailLayoutTest {
     public void nightjarTextStylesResolveMatchingAndroidLineHeight() {
         Context themed = new ContextThemeWrapper(context, R.style.AppTheme);
         assertStyleLineHeights(themed, new int[] {
-                R.style.TextAppearance_Nightjar_Glass_Section,
-                R.style.TextAppearance_Nightjar_Display,
-                R.style.TextAppearance_Nightjar_ScreenTitle,
-                R.style.TextAppearance_Nightjar_Title,
-                R.style.TextAppearance_Nightjar_Body,
-                R.style.TextAppearance_Nightjar_Supporting,
-                R.style.TextAppearance_Nightjar_Label,
-                R.style.TextAppearance_Nightjar_Caption,
-                R.style.TextAppearance_Nightjar_CardChip,
-                R.style.TextAppearance_Nightjar_CardChip_Compact,
-                R.style.TextAppearance_Nightjar_CardChip_Small,
-                R.style.TextAppearance_Nightjar_Stage_Phone,
-                R.style.TextAppearance_Nightjar_RowName,
-                R.style.TextAppearance_Nightjar_StreamMenuTitle,
+                R.style.TextAppearance_MintRemote_Glass_Section,
+                R.style.TextAppearance_MintRemote_Display,
+                R.style.TextAppearance_MintRemote_ScreenTitle,
+                R.style.TextAppearance_MintRemote_Title,
+                R.style.TextAppearance_MintRemote_Body,
+                R.style.TextAppearance_MintRemote_Supporting,
+                R.style.TextAppearance_MintRemote_Label,
+                R.style.TextAppearance_MintRemote_Caption,
+                R.style.TextAppearance_MintRemote_CardChip,
+                R.style.TextAppearance_MintRemote_CardChip_Compact,
+                R.style.TextAppearance_MintRemote_CardChip_Small,
+                R.style.TextAppearance_MintRemote_Stage_Phone,
+                R.style.TextAppearance_MintRemote_RowName,
+                R.style.TextAppearance_MintRemote_StreamMenuTitle,
         });
     }
 
@@ -425,14 +425,14 @@ public class GameDetailLayoutTest {
     public void televisionTextStylesResolveMatchingAndroidLineHeight() {
         Context themed = new ContextThemeWrapper(context, R.style.DarkTheme);
         assertStyleLineHeights(themed, new int[] {
-                R.style.TextAppearance_Nightjar_ScreenTitle,
-                R.style.TextAppearance_Nightjar_Title,
-                R.style.TextAppearance_Nightjar_Body,
-                R.style.TextAppearance_Nightjar_Supporting,
-                R.style.TextAppearance_Nightjar_Label,
-                R.style.TextAppearance_Nightjar_Caption,
-                R.style.TextAppearance_Nightjar_StreamMenuTitle,
-                R.style.TextAppearance_Nightjar_Display,
+                R.style.TextAppearance_MintRemote_ScreenTitle,
+                R.style.TextAppearance_MintRemote_Title,
+                R.style.TextAppearance_MintRemote_Body,
+                R.style.TextAppearance_MintRemote_Supporting,
+                R.style.TextAppearance_MintRemote_Label,
+                R.style.TextAppearance_MintRemote_Caption,
+                R.style.TextAppearance_MintRemote_StreamMenuTitle,
+                R.style.TextAppearance_MintRemote_Display,
         });
     }
 }

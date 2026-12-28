@@ -326,7 +326,7 @@ public class SeekBarPreference extends DialogPreference
 
         if (dialogMessage != null) {
             TextView message = new TextView(context);
-            message.setTextAppearance(context, R.style.TextAppearance_Nightjar_Body);
+            message.setTextAppearance(context, R.style.TextAppearance_MintRemote_Body);
             message.setPadding(dp(8), 0, dp(8), dp(8));
             message.setText(dialogMessage);
             body.addView(message);
@@ -335,7 +335,7 @@ public class SeekBarPreference extends DialogPreference
         LinearLayout layout = sliderPanel(body);
         valueText = new TextView(context);
         valueText.setGravity(Gravity.CENTER_HORIZONTAL);
-        valueText.setTextAppearance(context, R.style.TextAppearance_Nightjar_Display);
+        valueText.setTextAppearance(context, R.style.TextAppearance_MintRemote_Display);
         valueText.setTextSize(32);
         // The theme's plain text colour was near the glass dialog's own and hid the value (nightjar#61).
         valueText.setTextColor(MaterialColors.getColor(context, com.google.android.material.R.attr.colorOnSurface, 0));
@@ -369,7 +369,7 @@ public class SeekBarPreference extends DialogPreference
 
         if (presets.length > 0) {
             TextView presetLabel = new TextView(context);
-            presetLabel.setTextAppearance(context, R.style.TextAppearance_Nightjar_Label);
+            presetLabel.setTextAppearance(context, R.style.TextAppearance_MintRemote_Label);
             presetLabel.setPadding(dp(8), dp(8), dp(8), 0);
             presetLabel.setText(suffix == null ? context.getString(R.string.seekbar_presets) :
                     context.getString(R.string.seekbar_presets_unit, suffix));

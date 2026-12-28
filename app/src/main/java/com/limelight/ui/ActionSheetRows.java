@@ -42,7 +42,7 @@ final class ActionSheetRows {
         header.setPadding(edge, panel ? edge : spacing, panel ? edge : spacing * 3 / 2, spacing);
         TextView heading = new TextView(context);
         // A panel's title is the game's name over a compact grid: a size down from a sheet's, on one line.
-        heading.setTextAppearance(context, panel ? R.style.TextAppearance_Nightjar_StreamMenuTitle : R.style.TextAppearance_Nightjar_ScreenTitle);
+        heading.setTextAppearance(context, panel ? R.style.TextAppearance_MintRemote_StreamMenuTitle : R.style.TextAppearance_MintRemote_ScreenTitle);
         heading.setText(title);
         heading.setMaxLines(panel ? 1 : 2);
         heading.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -50,7 +50,7 @@ final class ActionSheetRows {
         heading.setPadding(0, panel ? 0 : spacing, spacing, panel ? 0 : spacing);
         ViewCompat.setAccessibilityHeading(heading, true);
         TextView subtitle = new TextView(context);
-        subtitle.setTextAppearance(context, R.style.TextAppearance_Nightjar_Supporting);
+        subtitle.setTextAppearance(context, R.style.TextAppearance_MintRemote_Supporting);
         subtitle.setTextColor(MaterialColors.getColor(context, com.google.android.material.R.attr.colorOnSurfaceVariant, 0));
         subtitle.setSingleLine(true);
         subtitle.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -151,7 +151,7 @@ final class ActionSheetRows {
         button.setChecked(checked);
         button.setText(label);
         button.setAllCaps(false);
-        button.setTextAppearance(context, R.style.TextAppearance_Nightjar_Name);
+        button.setTextAppearance(context, R.style.TextAppearance_MintRemote_Name);
         button.setSingleLine(false);
         button.setMaxLines(2);
         button.setIconResource(icon);
@@ -182,7 +182,7 @@ final class ActionSheetRows {
                 destructive ? R.attr.nightjarDangerText : com.google.android.material.R.attr.colorOnSurface, 0);
         button.setText(label);
         button.setAllCaps(false);
-        button.setTextAppearance(context, R.style.TextAppearance_Nightjar_Label);
+        button.setTextAppearance(context, R.style.TextAppearance_MintRemote_Label);
         button.setTextColor(ink);
         button.setSingleLine(false);
         button.setMaxLines(2);
@@ -231,7 +231,7 @@ final class ActionSheetRows {
         com.google.android.material.materialswitch.MaterialSwitch row =
                 new com.google.android.material.materialswitch.MaterialSwitch(context);
         row.setText(label);
-        row.setTextAppearance(R.style.TextAppearance_Nightjar_RowName);
+        row.setTextAppearance(R.style.TextAppearance_MintRemote_RowName);
         row.setTextColor(MaterialColors.getColor(context, com.google.android.material.R.attr.colorOnSurface, 0));
         row.setMaxLines(2);
         row.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -270,13 +270,13 @@ final class ActionSheetRows {
         line.setGravity(Gravity.CENTER_VERTICAL);
         TextView name = new TextView(context);
         name.setText(label);
-        name.setTextAppearance(context, R.style.TextAppearance_Nightjar_RowName);
+        name.setTextAppearance(context, R.style.TextAppearance_MintRemote_RowName);
         name.setTextColor(MaterialColors.getColor(context, com.google.android.material.R.attr.colorOnSurface, 0));
         name.setMaxLines(2);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         TextView shown = new TextView(context);
         shown.setText(value);
-        shown.setTextAppearance(context, R.style.TextAppearance_Nightjar_Supporting);
+        shown.setTextAppearance(context, R.style.TextAppearance_MintRemote_Supporting);
         shown.setFontFeatureSettings("tnum");
         shown.setTextColor(MaterialColors.getColor(context, com.google.android.material.R.attr.colorOnSurfaceVariant, 0));
         shown.setGravity(Gravity.END);
@@ -357,7 +357,7 @@ final class ActionSheetRows {
     static TextView sectionHeading(Context context, CharSequence title, int spacing, boolean compact) {
         TextView heading = new TextView(context);
         heading.setText(title);
-        heading.setTextAppearance(context, R.style.TextAppearance_Nightjar_Name);
+        heading.setTextAppearance(context, R.style.TextAppearance_MintRemote_Name);
         heading.setTextColor(MaterialColors.getColor(context, com.google.android.material.R.attr.colorOnSurfaceVariant, 0));
         heading.setPadding(spacing, compact ? spacing / 2 : spacing * 2, spacing, compact ? spacing / 2 : spacing);
         ViewCompat.setAccessibilityHeading(heading, true);
@@ -376,7 +376,7 @@ final class ActionSheetRows {
     static TextView addNote(Context context, android.view.ViewGroup parent, CharSequence text, boolean error, int spacing) {
         TextView note = new TextView(context);
         note.setText(text);
-        note.setTextAppearance(context, R.style.TextAppearance_Nightjar_Supporting);
+        note.setTextAppearance(context, R.style.TextAppearance_MintRemote_Supporting);
         note.setTextColor(MaterialColors.getColor(context, error ?
                 androidx.appcompat.R.attr.colorError : com.google.android.material.R.attr.colorOnSurfaceVariant, 0));
         note.setPadding(spacing, 0, spacing, spacing);
@@ -391,11 +391,11 @@ final class ActionSheetRows {
         row.setPadding(spacing, spacing / 2, spacing, spacing / 2);
         TextView name = new TextView(context);
         name.setText(label);
-        name.setTextAppearance(context, R.style.TextAppearance_Nightjar_Supporting);
+        name.setTextAppearance(context, R.style.TextAppearance_MintRemote_Supporting);
         name.setTextColor(MaterialColors.getColor(context, com.google.android.material.R.attr.colorOnSurfaceVariant, 0));
         TextView text = new TextView(context);
         text.setText(value);
-        text.setTextAppearance(context, R.style.TextAppearance_Nightjar_Name);
+        text.setTextAppearance(context, R.style.TextAppearance_MintRemote_Name);
         text.setFontFeatureSettings("tnum");
         text.setTextColor(MaterialColors.getColor(context, com.google.android.material.R.attr.colorOnSurface, 0));
         text.setGravity(Gravity.END);
@@ -420,7 +420,7 @@ final class ActionSheetRows {
         android.text.SpannableStringBuilder text = new android.text.SpannableStringBuilder(label).append('\n');
         int start = text.length();
         text.append(note);
-        text.setSpan(new android.text.style.TextAppearanceSpan(context, R.style.TextAppearance_Nightjar_Supporting),
+        text.setSpan(new android.text.style.TextAppearanceSpan(context, R.style.TextAppearance_MintRemote_Supporting),
                 start, text.length(), 0);
         text.setSpan(new android.text.style.ForegroundColorSpan(MaterialColors.getColor(context,
                 com.google.android.material.R.attr.colorOnSurfaceVariant, 0)), start, text.length(), 0);
@@ -431,7 +431,7 @@ final class ActionSheetRows {
                                     int textColor, int iconColor, int spacing, boolean television) {
         MaterialButton button = new ChoiceButton(context, null, androidx.appcompat.R.attr.borderlessButtonStyle);
         button.setText(label);
-        button.setTextAppearance(context, R.style.TextAppearance_Nightjar_RowName);
+        button.setTextAppearance(context, R.style.TextAppearance_MintRemote_RowName);
         button.setTextColor(MaterialColors.getColor(context, textColor, 0));
         button.setAllCaps(false);
         button.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);

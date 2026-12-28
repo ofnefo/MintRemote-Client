@@ -231,7 +231,7 @@ public final class GlassFilterPopover {
 
             TextView label = new TextView(activity);
             label.setText(option.label);
-            label.setTextAppearance(activity, R.style.TextAppearance_Nightjar_Label);
+            label.setTextAppearance(activity, R.style.TextAppearance_MintRemote_Label);
             label.setTextColor(ink);
             label.setSingleLine(true);
             label.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -241,7 +241,7 @@ public final class GlassFilterPopover {
             if (option.badge != null && !option.badge.isEmpty()) {
                 TextView count = new TextView(activity);
                 count.setText(option.badge);
-                count.setTextAppearance(activity, R.style.TextAppearance_Nightjar_Supporting);
+                count.setTextAppearance(activity, R.style.TextAppearance_MintRemote_Supporting);
                 count.setTextColor(inkSecondary);
                 count.setFontFeatureSettings("tnum");
                 count.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);

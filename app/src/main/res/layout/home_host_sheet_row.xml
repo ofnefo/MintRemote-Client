@@ -10,10 +10,10 @@
     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
         <TextView android:id="@+id/host_row_name" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:maxLines="1" android:ellipsize="end" android:importantForAccessibility="no"
-            android:textAppearance="@style/TextAppearance.Nightjar.Label" android:textColor="?attr/colorOnSurface" />
+            android:textAppearance="@style/TextAppearance.MintRemote.Label" android:textColor="?attr/colorOnSurface" />
         <TextView android:id="@+id/host_row_status" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:maxLines="1" android:ellipsize="end" android:importantForAccessibility="no"
-            android:textAppearance="@style/TextAppearance.Nightjar.Caption" android:textColor="?attr/colorOnSurfaceVariant" />
+            android:textAppearance="@style/TextAppearance.MintRemote.Caption" android:textColor="?attr/colorOnSurfaceVariant" />
     </LinearLayout>
     <ImageView android:id="@+id/host_row_mark" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginStart="10dp"
         android:src="@drawable/ic_check" app:tint="?attr/colorPrimary" android:visibility="gone" android:importantForAccessibility="no" />

@@ -30,7 +30,7 @@
     <TextView style="@style/HelpTopic.Heading" android:text="@string/report_problem" android:accessibilityHeading="true" tools:targetApi="p" />
     <TextView style="@style/HelpTopic.Body" android:text="@string/help_report_body" />
     <com.google.android.material.button.MaterialButton android:id="@+id/help_report"
-        style="@style/Widget.Nightjar.Button.Tonal"
+        style="@style/Widget.MintRemote.Button.Tonal"
         android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_m"
         android:text="@string/report_problem_share" />

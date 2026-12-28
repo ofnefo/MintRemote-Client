@@ -187,7 +187,7 @@ public final class RowPage {
     /** A paragraph on the canvas. */
     public TextView text(CharSequence words) {
         TextView view = new TextView(context);
-        view.setTextAppearance(context, R.style.TextAppearance_Nightjar_Supporting);
+        view.setTextAppearance(context, R.style.TextAppearance_MintRemote_Supporting);
         view.setTextColor(color(com.google.android.material.R.attr.colorOnSurfaceVariant));
         view.setText(words);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);

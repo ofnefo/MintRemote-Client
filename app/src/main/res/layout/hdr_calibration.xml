@@ -36,7 +36,7 @@
                 android:id="@+id/hdr_cal_step_badge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.Nightjar.Caption"
+                android:textAppearance="@style/TextAppearance.MintRemote.Caption"
                 android:textColor="?attr/colorPrimary" />
 
             <TextView
@@ -48,7 +48,7 @@
                 android:ellipsize="end"
                 android:gravity="end"
                 android:maxLines="1"
-                android:textAppearance="@style/TextAppearance.Nightjar.Caption"
+                android:textAppearance="@style/TextAppearance.MintRemote.Caption"
                 android:textColor="?attr/colorOnSurfaceVariant" />
         </LinearLayout>
 
@@ -69,7 +69,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_xs"
-                    android:textAppearance="@style/TextAppearance.Nightjar.Title"
+                    android:textAppearance="@style/TextAppearance.MintRemote.Title"
                     android:textColor="?attr/colorOnSurface" />
 
                 <TextView
@@ -78,7 +78,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_xs"
                     android:text="@string/hdr_calibration_sdr_preview"
-                    android:textAppearance="@style/TextAppearance.Nightjar.Caption"
+                    android:textAppearance="@style/TextAppearance.MintRemote.Caption"
                     android:textColor="@color/nj_color_warn"
                     android:visibility="gone" />
 
@@ -87,7 +87,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_xs"
-                    android:textAppearance="@style/TextAppearance.Nightjar.Supporting"
+                    android:textAppearance="@style/TextAppearance.MintRemote.Supporting"
                     android:textColor="?attr/colorOnSurfaceVariant" />
             </LinearLayout>
         </ScrollView>
@@ -103,7 +103,7 @@
                 android:id="@+id/hdr_cal_value_readout"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.Nightjar.Title"
+                android:textAppearance="@style/TextAppearance.MintRemote.Title"
                 android:textColor="?attr/colorOnSurface" />
 
             <TextView
@@ -112,7 +112,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/space_m"
                 android:fontFeatureSettings="tnum"
-                android:textAppearance="@style/TextAppearance.Nightjar.Caption"
+                android:textAppearance="@style/TextAppearance.MintRemote.Caption"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 
             <TextView
@@ -125,7 +125,7 @@
                 android:gravity="end"
                 android:maxLines="1"
                 android:fontFeatureSettings="tnum"
-                android:textAppearance="@style/TextAppearance.Nightjar.Caption"
+                android:textAppearance="@style/TextAppearance.MintRemote.Caption"
                 android:textColor="?attr/colorOnSurfaceVariant" />
         </LinearLayout>
 
@@ -138,7 +138,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/hdr_cal_coarse_down"
-                style="@style/Widget.Nightjar.Button.Tonal"
+                style="@style/Widget.MintRemote.Button.Tonal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:contentDescription="@string/hdr_calibration_coarse_down_cd"
@@ -150,7 +150,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/hdr_cal_fine_down"
-                style="@style/Widget.Nightjar.Button.Tonal"
+                style="@style/Widget.MintRemote.Button.Tonal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/space_xs"
@@ -173,7 +173,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/hdr_cal_fine_up"
-                style="@style/Widget.Nightjar.Button.Tonal"
+                style="@style/Widget.MintRemote.Button.Tonal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:contentDescription="@string/hdr_calibration_fine_up_cd"
@@ -185,7 +185,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/hdr_cal_coarse_up"
-                style="@style/Widget.Nightjar.Button.Tonal"
+                style="@style/Widget.MintRemote.Button.Tonal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/space_xs"
@@ -213,7 +213,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/hdr_cal_back"
-                    style="@style/Widget.Nightjar.Button.Text"
+                    style="@style/Widget.MintRemote.Button.Text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:minHeight="@dimen/touch_target"
@@ -221,7 +221,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/hdr_cal_reset"
-                    style="@style/Widget.Nightjar.Button.Text"
+                    style="@style/Widget.MintRemote.Button.Text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:minHeight="@dimen/touch_target"
@@ -229,7 +229,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/hdr_cal_enter_values"
-                    style="@style/Widget.Nightjar.Button.Text"
+                    style="@style/Widget.MintRemote.Button.Text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:minHeight="@dimen/touch_target"
@@ -237,7 +237,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/hdr_cal_clear"
-                    style="@style/Widget.Nightjar.Button.Text"
+                    style="@style/Widget.MintRemote.Button.Text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:minHeight="@dimen/touch_target"
@@ -259,7 +259,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_xs"
             android:text="@string/hdr_calibration_controls_hint"
-            android:textAppearance="@style/TextAppearance.Nightjar.Caption"
+            android:textAppearance="@style/TextAppearance.MintRemote.Caption"
             android:textColor="?attr/colorOnSurfaceVariant" />
     </LinearLayout>
 </FrameLayout>

@@ -45,7 +45,7 @@ final class ControlCenterSides {
             int which = i;
             MaterialButton name = new MaterialButton(context, null, androidx.appcompat.R.attr.borderlessButtonStyle);
             name.setAllCaps(false);
-            name.setTextAppearance(context, R.style.TextAppearance_Nightjar_Name);
+            name.setTextAppearance(context, R.style.TextAppearance_MintRemote_Name);
             name.setTextColor(ink);
             name.setMaxLines(1);
             name.setEllipsize(TextUtils.TruncateAt.END);

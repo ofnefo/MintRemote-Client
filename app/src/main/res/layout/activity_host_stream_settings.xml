@@ -14,9 +14,9 @@
                 android:baselineAligned="false" android:clipChildren="false">
                 <TextView android:id="@+id/host_profile_status" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:paddingStart="@dimen/screen_gutter" android:paddingEnd="@dimen/screen_gutter" android:paddingTop="@dimen/space_s"
-                    android:textAppearance="@style/TextAppearance.Nightjar.Supporting" android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textAppearance="@style/TextAppearance.MintRemote.Supporting" android:textColor="?attr/colorOnSurfaceVariant"
                     android:accessibilityLiveRegion="polite" />
-                <com.limelight.ui.GlassButton android:id="@+id/host_profile_save" style="@style/Widget.Nightjar.Glass.Control.Big"
+                <com.limelight.ui.GlassButton android:id="@+id/host_profile_save" style="@style/Widget.MintRemote.Glass.Control.Big"
                     android:nextFocusUp="@android:id/list" android:accessibilityTraversalAfter="@android:id/list"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/screen_gutter" android:layout_marginEnd="@dimen/screen_gutter"

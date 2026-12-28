@@ -167,7 +167,7 @@ final class WorkStyle {
     }
 
     static TextView text(Context context, CharSequence value) {
-        return styled(context, value, R.style.TextAppearance_Nightjar_Body, onSurface(context));
+        return styled(context, value, R.style.TextAppearance_MintRemote_Body, onSurface(context));
     }
 
     /** A few words on a surface of their own, where the workstation's picture would be. */
@@ -182,11 +182,11 @@ final class WorkStyle {
     }
 
     static TextView supporting(Context context, CharSequence value) {
-        return styled(context, value, R.style.TextAppearance_Nightjar_Supporting, onSurfaceVariant(context));
+        return styled(context, value, R.style.TextAppearance_MintRemote_Supporting, onSurfaceVariant(context));
     }
 
     static TextView sectionTitle(Context context, CharSequence value) {
-        TextView view = styled(context, value, R.style.TextAppearance_Nightjar_Title, onSurface(context));
+        TextView view = styled(context, value, R.style.TextAppearance_MintRemote_Title, onSurface(context));
         ViewCompat.setAccessibilityHeading(view, true);
         return view;
     }
@@ -299,7 +299,7 @@ final class WorkStyle {
     /** The look of a field to type in. */
     static void field(EditText field) {
         Context context = field.getContext();
-        field.setTextAppearance(context, R.style.TextAppearance_Nightjar_Body);
+        field.setTextAppearance(context, R.style.TextAppearance_MintRemote_Body);
         field.setTextColor(onSurface(context));
         field.setHintTextColor(onSurfaceVariant(context));
         field.setBackgroundResource(R.drawable.field_control);

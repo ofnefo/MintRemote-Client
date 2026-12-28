@@ -15,7 +15,7 @@
         <EditText android:id="@+id/home_search_field" android:layout_width="0dp" android:layout_height="wrap_content"
             android:minHeight="@dimen/touch_target" android:layout_weight="1" android:background="@null" android:hint="@string/library_search"
             android:importantForAutofill="no" android:imeOptions="actionSearch|flagNoExtractUi" android:inputType="text|textNoSuggestions"
-            android:maxLines="1" android:textAppearance="@style/TextAppearance.Nightjar.Body"
+            android:maxLines="1" android:textAppearance="@style/TextAppearance.MintRemote.Body"
             android:textColor="?attr/colorOnSurface" android:textColorHint="?attr/colorOnSurfaceVariant" />
         <com.limelight.ui.GlassIconButton android:id="@+id/home_search_clear" android:layout_width="@dimen/touch_target"
             android:layout_height="@dimen/touch_target" android:padding="14dp" android:scaleType="fitCenter" android:src="@drawable/ic_close"

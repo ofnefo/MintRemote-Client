@@ -192,7 +192,7 @@ final class WorkDestinationView {
         stateDot = new View(context);
         stateDot.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         stateLine.addView(stateDot, new LinearLayout.LayoutParams(dotPx, dotPx));
-        onlineView = text(R.style.TextAppearance_Nightjar_Body, com.google.android.material.R.attr.colorOnSurface);
+        onlineView = text(R.style.TextAppearance_MintRemote_Body, com.google.android.material.R.attr.colorOnSurface);
         onlineView.setText(R.string.pc_status_online);
         LinearLayout.LayoutParams onlineParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -209,10 +209,10 @@ final class WorkDestinationView {
 
         WrapRow factsLine = new WrapRow(context);
         factsLine.setSaveEnabled(false);
-        sessionStatusView = text(R.style.TextAppearance_Nightjar_Body, com.google.android.material.R.attr.colorOnSurfaceVariant);
+        sessionStatusView = text(R.style.TextAppearance_MintRemote_Body, com.google.android.material.R.attr.colorOnSurfaceVariant);
         ViewCompat.setAccessibilityLiveRegion(sessionStatusView, ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE);
         factsLine.addView(sessionStatusView);
-        countsView = text(R.style.TextAppearance_Nightjar_Body, com.google.android.material.R.attr.colorOnSurfaceVariant);
+        countsView = text(R.style.TextAppearance_MintRemote_Body, com.google.android.material.R.attr.colorOnSurfaceVariant);
         ViewGroup.MarginLayoutParams countsParams = new ViewGroup.MarginLayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         countsParams.setMarginStart(spaceM);
@@ -271,15 +271,15 @@ final class WorkDestinationView {
         addTo(actionsRow, pcsButton);
 
         // What is missing and where to change it, then what can be done from here.
-        workspacesTitle = text(R.style.TextAppearance_Nightjar_Title, com.google.android.material.R.attr.colorOnSurface);
+        workspacesTitle = text(R.style.TextAppearance_MintRemote_Title, com.google.android.material.R.attr.colorOnSurface);
         workspacesTitle.setText(R.string.home_workspaces);
         ViewCompat.setAccessibilityHeading(workspacesTitle, true);
         body.addView(workspacesTitle, below(spaceS));
-        limitationView = text(R.style.TextAppearance_Nightjar_Body, com.google.android.material.R.attr.colorOnSurface);
+        limitationView = text(R.style.TextAppearance_MintRemote_Body, com.google.android.material.R.attr.colorOnSurface);
         limitationView.setText(R.string.ws_cannot_start);
         limitationView.setMaxWidth(metrics.px(WORDS_MOST_DP));
         body.addView(limitationView, below(spaceS));
-        hostStepView = text(R.style.TextAppearance_Nightjar_Body, com.google.android.material.R.attr.colorOnSurfaceVariant);
+        hostStepView = text(R.style.TextAppearance_MintRemote_Body, com.google.android.material.R.attr.colorOnSurfaceVariant);
         hostStepView.setMaxWidth(metrics.px(WORDS_MOST_DP));
         body.addView(hostStepView, below(spaceXs));
         body.addView(actionsRow, below(spaceXl));
@@ -454,12 +454,12 @@ final class WorkDestinationView {
         words.setPadding(spaceL, spaceL, spaceL, spaceL);
         banner.addView(words, below(0));
 
-        TextView title = text(R.style.TextAppearance_Nightjar_Title, com.google.android.material.R.attr.colorOnSurface);
+        TextView title = text(R.style.TextAppearance_MintRemote_Title, com.google.android.material.R.attr.colorOnSurface);
         title.setId(View.generateViewId());
         ViewCompat.setAccessibilityLiveRegion(title, ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE);
         words.addView(title, below(0));
 
-        TextView detail = text(R.style.TextAppearance_Nightjar_Supporting, com.google.android.material.R.attr.colorOnSurfaceVariant);
+        TextView detail = text(R.style.TextAppearance_MintRemote_Supporting, com.google.android.material.R.attr.colorOnSurfaceVariant);
         detail.setId(View.generateViewId());
         detail.setVisibility(View.GONE);
         words.addView(detail, below(spaceXs));
@@ -483,7 +483,7 @@ final class WorkDestinationView {
         auditList.setVisibility(View.GONE);
         words.addView(auditList, below(spaceM));
 
-        TextView feedbackView = text(R.style.TextAppearance_Nightjar_Supporting, com.google.android.material.R.attr.colorOnSurfaceVariant);
+        TextView feedbackView = text(R.style.TextAppearance_MintRemote_Supporting, com.google.android.material.R.attr.colorOnSurfaceVariant);
         feedbackView.setId(View.generateViewId());
         feedbackView.setVisibility(View.GONE);
         ViewCompat.setAccessibilityLiveRegion(feedbackView, ViewCompat.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -637,7 +637,7 @@ final class WorkDestinationView {
                 if (!row.outcome.isEmpty()) {
                     line = line + " [" + row.outcome + "]";
                 }
-                TextView tv = text(R.style.TextAppearance_Nightjar_Supporting, com.google.android.material.R.attr.colorOnSurfaceVariant);
+                TextView tv = text(R.style.TextAppearance_MintRemote_Supporting, com.google.android.material.R.attr.colorOnSurfaceVariant);
                 tv.setText(line);
                 tv.setSingleLine(true);
                 tv.setEllipsize(TextUtils.TruncateAt.END);

@@ -1517,7 +1517,7 @@
 ["Controls stream bitrate. Best uses more bandwidth for a sharper image; Save data uses less and scales quality down on weak networks.", "控制串流码率。最佳会使用更高带宽以获得更清晰的画面；节省数据会降低带宽，并在网络较弱时自动降低画质。"]
 ["Enables brighter highlights and richer color on HDR displays. Auto turns HDR on only when your screen, decoder, and PC all support it.", "在 HDR 显示器上呈现更明亮的高光和更丰富的色彩。自动仅在屏幕、解码器和电脑全部支持时启用 HDR。"]
 ["Recommended", "推荐"]
-["This is not a Nightjar invite link", "这不是 Nightjar 邀请链接"]
+["This is not a MintRemote invite link", "这不是 Nightjar 邀请链接"]
 ["This invite has expired. Ask for a new one.", "此邀请已过期。请索要新的邀请。"]
 ["This invite is for a PC that is already on your list with another certificate, so Nightjar did not join it and changed nothing. If that PC was set up again, remove it from the list and open the invite again.", "此邀请对应的电脑已在你的列表中，但证书不同，因此 Nightjar 没有加入，也没有更改任何内容。如果那台电脑已重新设置，请先将它从列表中移除，再重新打开邀请。"]
 ["The PC did not accept this invite: it was already used, taken back or has expired. Ask for a new one.", "电脑未接受此邀请：它已被使用、已被收回或已过期。请索要新的邀请。"]

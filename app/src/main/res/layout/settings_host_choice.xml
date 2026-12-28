@@ -6,5 +6,5 @@
     android:minHeight="@dimen/touch_target" android:gravity="center_vertical"
     android:paddingStart="@dimen/space_xl" android:paddingEnd="@dimen/space_l"
     android:paddingTop="@dimen/space_s" android:paddingBottom="@dimen/space_s"
-    android:textAppearance="@style/TextAppearance.Nightjar.Body" android:textColor="?attr/colorOnSurface"
+    android:textAppearance="@style/TextAppearance.MintRemote.Body" android:textColor="?attr/colorOnSurface"
     android:checkMark="?android:attr/listChoiceIndicatorSingle" />

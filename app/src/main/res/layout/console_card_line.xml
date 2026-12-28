@@ -16,12 +16,12 @@
         android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:orientation="vertical">
         <com.limelight.ui.MarqueeLabel android:id="@+id/console_title" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:maxLines="2" android:ellipsize="end" android:importantForAccessibility="no"
-            android:textAppearance="@style/TextAppearance.Nightjar.RowName" android:textColor="?attr/colorOnSurface" />
+            android:textAppearance="@style/TextAppearance.MintRemote.RowName" android:textColor="?attr/colorOnSurface" />
         <TextView android:id="@+id/console_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="1dp" android:maxLines="2" android:ellipsize="end" android:importantForAccessibility="no"
-            android:textAppearance="@style/TextAppearance.Nightjar.Supporting" android:textColor="?attr/colorOnSurfaceVariant" />
+            android:textAppearance="@style/TextAppearance.MintRemote.Supporting" android:textColor="?attr/colorOnSurfaceVariant" />
     </LinearLayout>
     <TextView android:id="@+id/console_badge" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:drawablePadding="6dp" android:gravity="center_vertical" android:maxLines="1" android:visibility="gone" android:importantForAccessibility="no"
-        android:textAppearance="@style/TextAppearance.Nightjar.Supporting" android:textColor="?attr/colorOnSurfaceVariant" />
+        android:textAppearance="@style/TextAppearance.MintRemote.Supporting" android:textColor="?attr/colorOnSurfaceVariant" />
 </LinearLayout>

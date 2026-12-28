@@ -124,9 +124,9 @@ public final class GameStage extends ViewGroup {
 
     /** The size a stage's title starts from in each form; a page without games has its PC's name in it. */
     static int titleStyle(PageMetrics metrics) {
-        return metrics.phone() ? R.style.TextAppearance_Nightjar_Stage_Phone
-                : metrics.form == GlassForm.HANDHELD && !metrics.large ? R.style.TextAppearance_Nightjar_Stage_Handheld
-                : R.style.TextAppearance_Nightjar_Stage;
+        return metrics.phone() ? R.style.TextAppearance_MintRemote_Stage_Phone
+                : metrics.form == GlassForm.HANDHELD && !metrics.large ? R.style.TextAppearance_MintRemote_Stage_Handheld
+                : R.style.TextAppearance_MintRemote_Stage;
     }
 
     public StageArt art() {

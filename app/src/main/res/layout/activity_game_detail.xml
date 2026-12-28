@@ -10,7 +10,7 @@
             android:clipToPadding="false" android:clipChildren="false" android:scrollbars="none" android:overScrollMode="never">
             <com.limelight.console.GamePage android:id="@+id/detail_page" android:layout_width="match_parent" android:layout_height="wrap_content">
                 <com.limelight.console.GameStage android:id="@+id/detail_stage" android:layout_width="match_parent" android:layout_height="wrap_content" />
-                <com.limelight.ui.GlassButton android:id="@+id/detail_back" style="@style/Widget.Nightjar.Glass.Link"
+                <com.limelight.ui.GlassButton android:id="@+id/detail_back" style="@style/Widget.MintRemote.Glass.Link"
                     android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end"
                     android:paddingStart="9dp" android:paddingLeft="9dp" android:paddingEnd="14dp" android:paddingRight="14dp" android:text="@string/home_games"
                     android:textColor="?attr/colorOnSurfaceVariant"
@@ -20,7 +20,7 @@
                     <LinearLayout android:id="@+id/detail_clips" android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:orientation="vertical" android:visibility="gone" android:layout_marginBottom="@dimen/nj_space_m"
                         android:clipChildren="false" android:clipToPadding="false" />
-                    <com.limelight.ui.GlassButton android:id="@+id/detail_stream_controls" style="@style/Widget.Nightjar.Glass.Link"
+                    <com.limelight.ui.GlassButton android:id="@+id/detail_stream_controls" style="@style/Widget.MintRemote.Glass.Link"
                         android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/nj_space_m"
                         android:text="@string/detail_stream_controls" android:gravity="center_vertical|start"
                         app:icon="@drawable/ic_glass_down" app:iconGravity="textEnd" app:iconPadding="@dimen/nj_space_m" />
@@ -28,9 +28,9 @@
                 <include layout="@layout/view_game_about" />
             </com.limelight.console.GamePage>
         </com.limelight.ui.PageScroll>
-        <ProgressBar android:id="@+id/detail_loading" style="@style/Widget.Nightjar.LoadingLine"
+        <ProgressBar android:id="@+id/detail_loading" style="@style/Widget.MintRemote.LoadingLine"
             android:layout_width="match_parent" android:layout_height="2dp" android:visibility="visible" />
         <!-- The keys of what has focus, on a fade of canvas the page scrolls under. -->
-        <TextView android:id="@+id/detail_hints" style="@style/Widget.Nightjar.Hints" />
+        <TextView android:id="@+id/detail_hints" style="@style/Widget.MintRemote.Hints" />
     </FrameLayout>
 </com.limelight.ui.ShellFrame>

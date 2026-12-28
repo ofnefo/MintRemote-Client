@@ -42,7 +42,7 @@ public final class MenuRow extends MaterialButton {
         android.content.res.Resources res = context.getResources();
         boolean tv = ControlCenterCards.television(context);
         setAllCaps(false);
-        setTextAppearance(context, R.style.TextAppearance_Nightjar_RowName);
+        setTextAppearance(context, R.style.TextAppearance_MintRemote_RowName);
         setTextColor(MaterialColors.getColor(context, com.google.android.material.R.attr.colorOnSurface, 0));
         setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
         setSingleLine(false);

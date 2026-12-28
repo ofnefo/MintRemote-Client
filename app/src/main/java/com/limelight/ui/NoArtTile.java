@@ -82,7 +82,7 @@ public class NoArtTile extends AppCompatTextView {
         titleScale = ResourcesCompat.getFloat(res, R.dimen.nj_tile_title_scale);
         titleMinScale = ResourcesCompat.getFloat(res, R.dimen.nj_tile_title_min_scale);
         insetScale = ResourcesCompat.getFloat(res, R.dimen.nj_tile_inset_scale);
-        TextViewCompat.setTextAppearance(this, R.style.TextAppearance_Nightjar_Title);
+        TextViewCompat.setTextAppearance(this, R.style.TextAppearance_MintRemote_Title);
         setTextColor(Color.WHITE);
         setGravity(Gravity.BOTTOM | Gravity.START);
         setMaxLines(3);

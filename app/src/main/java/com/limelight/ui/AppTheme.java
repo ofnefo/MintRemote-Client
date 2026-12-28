@@ -342,7 +342,7 @@ public final class AppTheme {
 
     /** The interface's face for a window with a theme of its own, whose styles name the system one. Before its views are made. */
     public static void applyFace(Context context) {
-        if (hasFigtree(context)) context.getTheme().applyStyle(R.style.ThemeOverlay_Nightjar_Figtree, true);
+        if (hasFigtree(context)) context.getTheme().applyStyle(R.style.ThemeOverlay_MintRemote_Figtree, true);
     }
 
     /** {@code context} in the app's own look, for a window that can open over any screen, a stream's too. */
@@ -386,14 +386,14 @@ public final class AppTheme {
     /** The overlays {@link #apply} puts on an app screen's theme. */
     static void applyOverlays(Context context, android.content.res.Resources.Theme theme) {
         // OledBlackTheme is the stream's too, so it names no window animation: the app's screens get theirs here.
-        if (isOledBlack(context)) theme.applyStyle(R.style.ThemeOverlay_Nightjar_WindowAnimation, true);
-        if (hasFigtree(context)) theme.applyStyle(R.style.ThemeOverlay_Nightjar_Figtree, true);
+        if (isOledBlack(context)) theme.applyStyle(R.style.ThemeOverlay_MintRemote_WindowAnimation, true);
+        if (hasFigtree(context)) theme.applyStyle(R.style.ThemeOverlay_MintRemote_Figtree, true);
         boolean highContrast = isHighContrast(context);
         boolean reduced = Motion.reduced(context);
-        if (highContrast) theme.applyStyle(R.style.ThemeOverlay_Nightjar_HighContrast, true);
+        if (highContrast) theme.applyStyle(R.style.ThemeOverlay_MintRemote_HighContrast, true);
         if (reduced) {
-            theme.applyStyle(highContrast ? R.style.ThemeOverlay_Nightjar_HighContrast_ReducedMotion :
-                    R.style.ThemeOverlay_Nightjar_ReducedMotion, true);
+            theme.applyStyle(highContrast ? R.style.ThemeOverlay_MintRemote_HighContrast_ReducedMotion :
+                    R.style.ThemeOverlay_MintRemote_ReducedMotion, true);
         }
     }
 

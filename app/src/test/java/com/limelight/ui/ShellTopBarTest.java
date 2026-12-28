@@ -70,7 +70,7 @@ public class ShellTopBarTest {
 
     private static void checkContrast(int style, boolean high) {
         ContextThemeWrapper context = new ContextThemeWrapper(RuntimeEnvironment.getApplication(), style);
-        if (high) context.getTheme().applyStyle(R.style.ThemeOverlay_Nightjar_HighContrast, true);
+        if (high) context.getTheme().applyStyle(R.style.ThemeOverlay_MintRemote_HighContrast, true);
         ShellItem tab = (ShellItem) LayoutInflater.from(context).inflate(R.layout.view_shell_item, null);
         int[] focus = {android.R.attr.state_enabled, android.R.attr.state_focused};
         int[] selected = {android.R.attr.state_enabled, android.R.attr.state_selected};

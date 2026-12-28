@@ -146,7 +146,7 @@ final class StreamMenuBitrate {
                 mode == LiveBitrate.MANUAL ? R.string.bitrate_mode_manual : R.string.stream_keep_bitrate);
         button.setAllCaps(false);
         button.setSingleLine(false);
-        button.setTextAppearance(context, R.style.TextAppearance_Nightjar_RowName);
+        button.setTextAppearance(context, R.style.TextAppearance_MintRemote_RowName);
         button.setTextColor(androidx.core.content.ContextCompat.getColor(context, R.color.nj_surface_control_center_label));
         button.setGravity(Gravity.CENTER);
         button.setInsetTop(0);

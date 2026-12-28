@@ -195,9 +195,9 @@ public class ThemePaletteTest {
     @Test
     public void everyTextRoleKeepsZeroLetterSpacing() {
         Context app = themed(R.style.AppTheme);
-        int[] roles = {R.style.TextAppearance_Nightjar_ScreenTitle, R.style.TextAppearance_Nightjar_Title,
-                R.style.TextAppearance_Nightjar_Body, R.style.TextAppearance_Nightjar_Supporting,
-                R.style.TextAppearance_Nightjar_Label, R.style.TextAppearance_Nightjar_Caption};
+        int[] roles = {R.style.TextAppearance_MintRemote_ScreenTitle, R.style.TextAppearance_MintRemote_Title,
+                R.style.TextAppearance_MintRemote_Body, R.style.TextAppearance_MintRemote_Supporting,
+                R.style.TextAppearance_MintRemote_Label, R.style.TextAppearance_MintRemote_Caption};
         for (int role : roles) {
             android.content.res.TypedArray a = app.obtainStyledAttributes(role, new int[] {android.R.attr.letterSpacing});
             assertEquals(app.getResources().getResourceEntryName(role), 0f, a.getFloat(0, -1f), 0f);
@@ -224,7 +224,7 @@ public class ThemePaletteTest {
     public void darkOledAndHighContrastCardsStayDarkUnderLightSystemTheme() {
         Context dark = themed(R.style.DarkTheme);
         Context oled = themed(R.style.OledBlackTheme);
-        Context hc = new ContextThemeWrapper(themed(R.style.DarkTheme), R.style.ThemeOverlay_Nightjar_HighContrast);
+        Context hc = new ContextThemeWrapper(themed(R.style.DarkTheme), R.style.ThemeOverlay_MintRemote_HighContrast);
         for (Context theme : new Context[] {dark, oled, hc}) {
             int onSurface = color(theme, com.google.android.material.R.attr.colorOnSurface);
             int c = color(theme, R.attr.glassDetailCardFill);

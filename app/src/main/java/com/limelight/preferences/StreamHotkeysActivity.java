@@ -171,7 +171,7 @@ public final class StreamHotkeysActivity extends NightjarActivity {
      */
     private void record(Hotkey hotkey) {
         if (recordDialog != null) return;
-        TextView message = text(getString(R.string.stream_hotkey_record), R.style.TextAppearance_Nightjar_Body);
+        TextView message = text(getString(R.string.stream_hotkey_record), R.style.TextAppearance_MintRemote_Body);
         int padding = Math.round(24 * getResources().getDisplayMetrics().density);
         message.setPadding(padding, padding / 2, padding, 0);
         // By key code: both Shifts down and one up still holds Shift.

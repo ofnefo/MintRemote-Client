@@ -3,5 +3,5 @@
 <TextView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:id="@android:id/title"
     android:layout_width="match_parent" android:layout_height="wrap_content"
     android:paddingTop="@dimen/settings_heading_top" android:paddingBottom="@dimen/settings_heading_bottom"
-    android:fontFamily="?attr/nightjarFaceBold" android:textAppearance="@style/TextAppearance.Nightjar.Glass.Section" android:textColor="?attr/colorOnSurface"
+    android:fontFamily="?attr/nightjarFaceBold" android:textAppearance="@style/TextAppearance.MintRemote.Glass.Section" android:textColor="?attr/colorOnSurface"
     android:accessibilityHeading="true" tools:targetApi="p" />

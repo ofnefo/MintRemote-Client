@@ -127,7 +127,7 @@ public final class PerformanceHudDialog {
 
         TextView dragHint = new TextView(context);
         dragHint.setText(R.string.hud_drag_hint);
-        dragHint.setTextAppearance(context, R.style.TextAppearance_Nightjar_Supporting);
+        dragHint.setTextAppearance(context, R.style.TextAppearance_MintRemote_Supporting);
         dragHint.setTextColor(MaterialColors.getColor(context, com.google.android.material.R.attr.colorOnSurfaceVariant, 0));
         dragHint.setPaddingRelative(0, gap, 0, gap);
         root.addView(dragHint);
@@ -154,7 +154,7 @@ public final class PerformanceHudDialog {
     private static TextView heading(Context context, int label) {
         TextView heading = new TextView(context);
         heading.setText(label);
-        heading.setTextAppearance(context, R.style.TextAppearance_Nightjar_Label);
+        heading.setTextAppearance(context, R.style.TextAppearance_MintRemote_Label);
         heading.setTextColor(MaterialColors.getColor(context, com.google.android.material.R.attr.colorOnSurfaceVariant, 0));
         int gap = context.getResources().getDimensionPixelSize(R.dimen.space_s);
         heading.setPaddingRelative(0, gap, 0, gap / 2);
@@ -168,7 +168,7 @@ public final class PerformanceHudDialog {
         int gap = res.getDimensionPixelSize(R.dimen.space_s);
         MaterialSwitch toggle = new MaterialSwitch(context);
         toggle.setText(label);
-        toggle.setTextAppearance(context, R.style.TextAppearance_Nightjar_RowName);
+        toggle.setTextAppearance(context, R.style.TextAppearance_MintRemote_RowName);
         toggle.setTextColor(MaterialColors.getColor(context, com.google.android.material.R.attr.colorOnSurface, 0));
         // A long German word divides where it may, not after any letter.
         toggle.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NORMAL);

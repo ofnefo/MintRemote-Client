@@ -25,11 +25,11 @@
                         android:importantForAccessibility="no" />
                 </com.limelight.ui.GlassSurface>
                 <TextView android:id="@+id/settings_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="@dimen/space_l"
-                    android:accessibilityHeading="true" android:textAppearance="@style/TextAppearance.Nightjar.Glass.LargeTitle" android:textColor="?attr/colorOnSurface" />
+                    android:accessibilityHeading="true" android:textAppearance="@style/TextAppearance.MintRemote.Glass.LargeTitle" android:textColor="?attr/colorOnSurface" />
                 <include layout="@layout/view_settings_scope" />
             </LinearLayout>
             <TextView android:id="@+id/settings_context" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/settings_line_gap" android:textAppearance="@style/TextAppearance.Nightjar.Supporting" android:textColor="?attr/colorOnSurfaceVariant"
+                android:layout_marginTop="@dimen/settings_line_gap" android:textAppearance="@style/TextAppearance.MintRemote.Supporting" android:textColor="?attr/colorOnSurfaceVariant"
                 android:accessibilityLiveRegion="polite" android:visibility="gone" />
             <FrameLayout android:id="@+id/stream_settings" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
                 android:layout_marginStart="@dimen/settings_list_outset" android:layout_marginEnd="@dimen/settings_list_outset" android:nextFocusLeft="@id/settings_sections" />

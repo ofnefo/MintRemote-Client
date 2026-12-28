@@ -9,14 +9,14 @@
         android:paddingTop="@dimen/space_s" android:paddingBottom="@dimen/space_xl">
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
             android:text="@string/latency_benchmark_description"
-            android:textAppearance="@style/TextAppearance.Nightjar.Body" />
+            android:textAppearance="@style/TextAppearance.MintRemote.Body" />
         <com.limelight.ui.GlassButton
-            android:id="@+id/benchmark_start" style="@style/Widget.Nightjar.Glass.Control" app:glassMoon="true"
+            android:id="@+id/benchmark_start" style="@style/Widget.MintRemote.Glass.Control" app:glassMoon="true"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_l"
             android:text="@string/latency_benchmark_start" />
         <com.limelight.ui.GlassButton
-            android:id="@+id/benchmark_share" style="@style/Widget.Nightjar.Glass.Control"
+            android:id="@+id/benchmark_share" style="@style/Widget.MintRemote.Glass.Control"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_s"
             android:text="@string/latency_benchmark_share" />
@@ -27,10 +27,10 @@
         <TextView android:id="@+id/benchmark_note"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_m" android:accessibilityLiveRegion="polite" android:visibility="gone"
-            android:textAppearance="@style/TextAppearance.Nightjar.Supporting" android:textColor="?attr/colorOnSurfaceVariant" />
+            android:textAppearance="@style/TextAppearance.MintRemote.Supporting" android:textColor="?attr/colorOnSurfaceVariant" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_xl" android:text="@string/latency_benchmark_limits"
-            android:textAppearance="@style/TextAppearance.Nightjar.Supporting"
+            android:textAppearance="@style/TextAppearance.MintRemote.Supporting"
             android:textColor="?attr/colorOnSurfaceVariant" />
     </LinearLayout>
 </com.limelight.ui.PageScroll>

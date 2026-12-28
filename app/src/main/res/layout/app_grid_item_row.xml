@@ -18,16 +18,16 @@
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
             android:layout_marginStart="@dimen/space_l" android:orientation="vertical" android:importantForAccessibility="noHideDescendants">
             <TextView android:id="@+id/library_item_title" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.Nightjar.Title" android:textColor="?attr/colorOnSurface"
+                android:textAppearance="@style/TextAppearance.MintRemote.Title" android:textColor="?attr/colorOnSurface"
                 android:fontFamily="?attr/nightjarFaceStrong" android:letterSpacing="-0.02"
                 android:maxLines="3" android:ellipsize="end" />
             <TextView android:id="@id/grid_role" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="6dp" android:drawablePadding="6dp" android:gravity="center_vertical"
-                android:textAppearance="@style/TextAppearance.Nightjar.Supporting" android:textColor="?attr/colorOnSurfaceVariant"
+                android:textAppearance="@style/TextAppearance.MintRemote.Supporting" android:textColor="?attr/colorOnSurfaceVariant"
                 android:visibility="gone" />
             <TextView android:id="@+id/library_item_state" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="6dp" android:drawablePadding="6dp" android:gravity="center_vertical"
-                android:textAppearance="@style/TextAppearance.Nightjar.Supporting" android:textColor="?attr/colorOnSurfaceVariant"
+                android:textAppearance="@style/TextAppearance.MintRemote.Supporting" android:textColor="?attr/colorOnSurfaceVariant"
                 android:visibility="gone" />
         </LinearLayout>
         <ImageButton android:id="@id/grid_more" android:layout_width="48dp" android:layout_height="48dp"

@@ -89,8 +89,8 @@ public class ContrastTest {
 
     private static Context highContrast(int base, boolean reducedMotion) {
         ContextThemeWrapper theme = new ContextThemeWrapper(RuntimeEnvironment.getApplication(), base);
-        theme.getTheme().applyStyle(R.style.ThemeOverlay_Nightjar_HighContrast, true);
-        if (reducedMotion) theme.getTheme().applyStyle(R.style.ThemeOverlay_Nightjar_HighContrast_ReducedMotion, true);
+        theme.getTheme().applyStyle(R.style.ThemeOverlay_MintRemote_HighContrast, true);
+        if (reducedMotion) theme.getTheme().applyStyle(R.style.ThemeOverlay_MintRemote_HighContrast_ReducedMotion, true);
         return theme;
     }
 

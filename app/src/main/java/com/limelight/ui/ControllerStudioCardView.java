@@ -327,7 +327,7 @@ public final class ControllerStudioCardView extends FrameLayout {
         addView(testButton, 0);
         testWords = new android.widget.TextView(getContext());
         testWords.setText(R.string.controller_test_try);
-        androidx.core.widget.TextViewCompat.setTextAppearance(testWords, R.style.TextAppearance_Nightjar_Label);
+        androidx.core.widget.TextViewCompat.setTextAppearance(testWords, R.style.TextAppearance_MintRemote_Label);
         testWords.setTextColor(mutedColor);
         testWords.setMaxLines(2);
         addView(testWords);

@@ -120,7 +120,7 @@ public class LatencyOverlaySmokeActivity extends Activity {
         float density = getResources().getDisplayMetrics().density;
         TextView body = new TextView(this);
         body.setText(Game.healthText(this, report, com.limelight.utils.WifiDiagnostics.describe(this, wifi, lock(), 0)));
-        body.setTextAppearance(this, R.style.TextAppearance_Nightjar_Body);
+        body.setTextAppearance(this, R.style.TextAppearance_MintRemote_Body);
         body.setTextColor(com.google.android.material.color.MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurface, 0));
         int hPad = Math.round(24 * density);
         body.setPaddingRelative(hPad, Math.round(8 * density), hPad, Math.round(20 * density));

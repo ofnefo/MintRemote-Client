@@ -131,18 +131,18 @@ public class StickCalibrationActivity extends NightjarActivity
         root.setOrientation(LinearLayout.VERTICAL);
 
         deviceView = new TextView(this);
-        deviceView.setTextAppearance(this, R.style.TextAppearance_Nightjar_Supporting);
+        deviceView.setTextAppearance(this, R.style.TextAppearance_MintRemote_Supporting);
         deviceView.setPadding(0, 0, 0, gap / 2);
         root.addView(deviceView);
 
         stepBadgeView = new TextView(this);
-        stepBadgeView.setTextAppearance(this, R.style.TextAppearance_Nightjar_Glass_Section);
+        stepBadgeView.setTextAppearance(this, R.style.TextAppearance_MintRemote_Glass_Section);
         ViewCompat.setAccessibilityHeading(stepBadgeView, true);
         stepBadgeView.setPadding(0, 0, 0, gap / 3);
         root.addView(stepBadgeView);
 
         stepHelpView = new TextView(this);
-        stepHelpView.setTextAppearance(this, R.style.TextAppearance_Nightjar_Body);
+        stepHelpView.setTextAppearance(this, R.style.TextAppearance_MintRemote_Body);
         stepHelpView.setPadding(0, 0, 0, gap);
         root.addView(stepHelpView);
 
@@ -153,7 +153,7 @@ public class StickCalibrationActivity extends NightjarActivity
         root.addView(stickView, stickParams);
 
         readoutView = new TextView(this);
-        readoutView.setTextAppearance(this, R.style.TextAppearance_Nightjar_Supporting);
+        readoutView.setTextAppearance(this, R.style.TextAppearance_MintRemote_Supporting);
         // Figures of one width, so the line does not move while the sticks do.
         readoutView.setFontFeatureSettings("tnum");
         readoutView.setPadding(0, 0, 0, gap);

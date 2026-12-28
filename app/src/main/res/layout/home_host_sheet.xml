@@ -17,7 +17,7 @@
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="4dp" android:paddingBottom="6dp"
                 android:text="@string/console_section_hosts" android:accessibilityHeading="true"
-                android:textAppearance="@style/TextAppearance.Nightjar.Title" android:textColor="?attr/colorOnSurface" />
+                android:textAppearance="@style/TextAppearance.MintRemote.Title" android:textColor="?attr/colorOnSurface" />
             <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:overScrollMode="never" android:scrollbars="none" android:fillViewport="false">
                 <LinearLayout android:id="@+id/host_sheet_rows" android:layout_width="match_parent" android:layout_height="wrap_content"

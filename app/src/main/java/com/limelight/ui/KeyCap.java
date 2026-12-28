@@ -74,7 +74,7 @@ final class KeyCap {
         float density = context.getResources().getDisplayMetrics().density;
         TextView key = new TextView(context);
         key.setText(name);
-        key.setTextAppearance(context, R.style.TextAppearance_Nightjar_Name);
+        key.setTextAppearance(context, R.style.TextAppearance_MintRemote_Name);
         key.setTextSize(TypedValue.COMPLEX_UNIT_PX, context.getResources().getDimension(R.dimen.nj_type_tab_size));
         key.setTextColor(ContextCompat.getColor(context, R.color.nj_surface_control_center_label));
         key.setGravity(Gravity.CENTER);

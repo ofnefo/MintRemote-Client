@@ -46,7 +46,7 @@
         android:singleLine="true"
         android:text="@string/controller_live_start"
         android:textAllCaps="false"
-        android:textAppearance="@style/TextAppearance.Nightjar.Label"
+        android:textAppearance="@style/TextAppearance.MintRemote.Label"
         android:textColor="@color/night_on_surface"
         app:backgroundTint="@color/pad_studio_tool_fill"
         app:cornerRadius="12dp"

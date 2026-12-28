@@ -18,12 +18,12 @@
                 <TextView android:id="@+id/pin_title"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:textAppearance="@style/TextAppearance.Nightjar.ScreenTitle"
+                    android:textAppearance="@style/TextAppearance.MintRemote.ScreenTitle"
                     android:textColor="?attr/colorOnSurface" android:accessibilityHeading="true" />
                 <TextView android:id="@+id/pin_subtitle"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_xs" android:gravity="center"
-                    android:textAppearance="@style/TextAppearance.Nightjar.Supporting"
+                    android:textAppearance="@style/TextAppearance.MintRemote.Supporting"
                     android:textColor="?attr/colorOnSurfaceVariant" />
                 <!-- Inside the padding, where the last slot's ring stands. -->
                 <com.limelight.ui.PinSlots android:id="@+id/pin_dots"
@@ -33,13 +33,13 @@
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_s"
                     android:minHeight="@dimen/space_xl" android:gravity="center"
-                    android:textAppearance="@style/TextAppearance.Nightjar.Supporting"
+                    android:textAppearance="@style/TextAppearance.MintRemote.Supporting"
                     android:textColor="?attr/colorOnSurfaceVariant" android:accessibilityLiveRegion="polite" />
                 <TextView android:id="@+id/pin_hint" android:visibility="gone"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_s" android:gravity="center"
                     android:text="@string/pin_hint"
-                    android:textAppearance="@style/TextAppearance.Nightjar.Caption"
+                    android:textAppearance="@style/TextAppearance.MintRemote.Caption"
                     android:textColor="?attr/colorOnSurfaceVariant" />
             </LinearLayout>
             <ScrollView android:id="@+id/pin_scroll" android:layout_width="wrap_content" android:layout_height="wrap_content"

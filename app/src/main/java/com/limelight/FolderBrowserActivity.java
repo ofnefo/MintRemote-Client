@@ -149,27 +149,27 @@ public final class FolderBrowserActivity extends NightjarActivity {
         boolean busy = work.loading;
         transferText = null;
         transferBar = null;
-        text(R.style.TextAppearance_Nightjar_Body, work.folder == null
+        text(R.style.TextAppearance_MintRemote_Body, work.folder == null
                 ? getString(R.string.folders_on_pc, pc == null ? "" : pc)
                 : work.folder.name + (work.path.isEmpty() ? "" : " / " + work.path.replace("/", " / ")));
         if (work.transfer != null) {
-            transferText = text(R.style.TextAppearance_Nightjar_Supporting, "");
+            transferText = text(R.style.TextAppearance_MintRemote_Supporting, "");
             transferBar = new LinearProgressIndicator(this);
             transferBar.setMax(1000);
             content.addView(transferBar);
             showProgress(work.transfer);
             if (!work.waiting.isEmpty()) {
-                text(R.style.TextAppearance_Nightjar_Supporting, getString(R.string.folders_waiting, work.waiting.size()));
+                text(R.style.TextAppearance_MintRemote_Supporting, getString(R.string.folders_waiting, work.waiting.size()));
             }
             button(R.attr.nightjarButtonTonalStyle, getString(android.R.string.cancel), true, 0, "cancel", work::cancelTransfer);
         } else if (work.loading) {
-            text(R.style.TextAppearance_Nightjar_Supporting, getString(R.string.folders_loading));
+            text(R.style.TextAppearance_MintRemote_Supporting, getString(R.string.folders_loading));
             LinearProgressIndicator bar = new LinearProgressIndicator(this);
             bar.setIndeterminate(true);
             content.addView(bar);
         }
         if (work.error != null) {
-            TextView error = text(R.style.TextAppearance_Nightjar_Body, work.error);
+            TextView error = text(R.style.TextAppearance_MintRemote_Body, work.error);
             error.setTextColor(MaterialColors.getColor(error, androidx.appcompat.R.attr.colorError));
             com.limelight.ui.FailureMessage.inline(error, content);
             if (work.canRetry && !busy) {
@@ -177,11 +177,11 @@ public final class FolderBrowserActivity extends NightjarActivity {
             }
         }
         if (work.message != null) {
-            text(R.style.TextAppearance_Nightjar_Supporting, work.message);
+            text(R.style.TextAppearance_MintRemote_Supporting, work.message);
         }
         if (work.folder == null) {
             if (work.folders != null && work.folders.isEmpty()) {
-                text(R.style.TextAppearance_Nightjar_Supporting, getString(R.string.folders_no_grant));
+                text(R.style.TextAppearance_MintRemote_Supporting, getString(R.string.folders_no_grant));
             }
             if (work.folders != null) {
                 for (SharedFolders.Folder folder : work.folders) {
@@ -199,7 +199,7 @@ public final class FolderBrowserActivity extends NightjarActivity {
                                 .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), UPLOAD));
             }
             if (work.listing != null && work.listing.entries.isEmpty()) {
-                text(R.style.TextAppearance_Nightjar_Supporting, getString(R.string.folders_empty));
+                text(R.style.TextAppearance_MintRemote_Supporting, getString(R.string.folders_empty));
             }
             if (work.listing != null) {
                 for (SharedFolders.Entry entry : work.listing.entries) {

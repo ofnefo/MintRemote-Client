@@ -13,7 +13,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/widget_pc_label"
-        android:textAppearance="@style/TextAppearance.Nightjar.Widget.Title"
+        android:textAppearance="@style/TextAppearance.MintRemote.Widget.Title"
         android:textColor="@color/nj_color_label" />
 
     <TextView
@@ -21,6 +21,6 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_xs"
         android:text="@string/widget_tap_to_configure"
-        android:textAppearance="@style/TextAppearance.Nightjar.Widget.Supporting"
+        android:textAppearance="@style/TextAppearance.MintRemote.Widget.Supporting"
         android:textColor="@color/nj_color_label_secondary" />
 </LinearLayout>

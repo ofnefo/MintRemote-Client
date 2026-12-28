@@ -8,7 +8,7 @@
     android:orientation="vertical" android:paddingStart="@dimen/space_xl" android:paddingEnd="@dimen/space_xl"
     android:paddingTop="@dimen/space_l">
     <TextView android:id="@+id/update_status" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/update_downloading" android:textAppearance="@style/TextAppearance.Nightjar.Body"
+        android:text="@string/update_downloading" android:textAppearance="@style/TextAppearance.MintRemote.Body"
         android:textColor="?attr/colorOnSurfaceVariant" />
     <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/update_bar"
         android:layout_width="match_parent" android:layout_height="wrap_content"

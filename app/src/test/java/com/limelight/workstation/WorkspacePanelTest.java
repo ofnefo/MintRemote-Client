@@ -810,7 +810,7 @@ public class WorkspacePanelTest {
                     R.style.AppTheme,
                     R.style.DarkTheme,
                     R.style.OledBlackTheme,
-                    R.style.Theme_Nightjar_Stream
+                    R.style.Theme_MintRemote_Stream
             };
             for (int themeRes : themes) {
                 Context themed = new ContextThemeWrapper(activity, themeRes);
@@ -829,7 +829,7 @@ public class WorkspacePanelTest {
             try {
                 Context hc = new ContextThemeWrapper(
                         new ContextThemeWrapper(activity, R.style.OledBlackTheme),
-                        R.style.ThemeOverlay_Nightjar_HighContrast);
+                        R.style.ThemeOverlay_MintRemote_HighContrast);
                 WorkspacePanel hcPanel = new WorkspacePanel(hc, actions::add);
                 hcPanel.render(readyView("v-hc", true, true, true,
                         entry("k1", "Desk", "creative", 2, 2)));

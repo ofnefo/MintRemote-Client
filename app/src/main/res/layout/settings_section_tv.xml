@@ -9,5 +9,5 @@
         android:layout_marginEnd="@dimen/space_m" app:tint="@color/tv_rail_icon" android:duplicateParentState="true" android:importantForAccessibility="no" />
     <TextView android:id="@android:id/title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
         android:maxLines="2" android:ellipsize="end" android:duplicateParentState="true"
-        android:textAppearance="@style/TextAppearance.Nightjar.Label" android:textColor="@color/tv_rail_title" />
+        android:textAppearance="@style/TextAppearance.MintRemote.Label" android:textColor="@color/tv_rail_title" />
 </LinearLayout>

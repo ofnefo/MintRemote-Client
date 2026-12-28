@@ -129,7 +129,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/pad_editor_done"
-                style="@style/Widget.Nightjar.Button"
+                style="@style/Widget.MintRemote.Button"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:minWidth="64dp"
@@ -171,7 +171,7 @@
                     android:layout_weight="1"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:textAppearance="@style/TextAppearance.Nightjar.Title"
+                    android:textAppearance="@style/TextAppearance.MintRemote.Title"
                     android:textColor="@color/night_on_surface" />
 
                 <com.google.android.material.button.MaterialButton
@@ -190,7 +190,7 @@
                     android:minWidth="56dp"
                     android:maxLines="1"
                     android:gravity="center"
-                    android:textAppearance="@style/TextAppearance.Nightjar.Label"
+                    android:textAppearance="@style/TextAppearance.MintRemote.Label"
                     android:textColor="@color/night_on_surface" />
 
                 <com.google.android.material.button.MaterialButton
@@ -214,7 +214,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/title_osc_opacity"
-                    android:textAppearance="@style/TextAppearance.Nightjar.Label"
+                    android:textAppearance="@style/TextAppearance.MintRemote.Label"
                     android:textColor="@color/night_on_surface_variant" />
 
                 <!-- The 7.0 slider: a thin track filled amber, a round white thumb (its radius and focus ring are set
@@ -246,7 +246,7 @@
                     android:maxLines="1"
                     android:gravity="end"
                     android:importantForAccessibility="no"
-                    android:textAppearance="@style/TextAppearance.Nightjar.Label"
+                    android:textAppearance="@style/TextAppearance.MintRemote.Label"
                     android:textColor="@color/night_on_surface" />
             </LinearLayout>
 
@@ -262,7 +262,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/pad_edit_touch_area"
-                    android:textAppearance="@style/TextAppearance.Nightjar.Label"
+                    android:textAppearance="@style/TextAppearance.MintRemote.Label"
                     android:textColor="@color/night_on_surface_variant" />
 
                 <com.google.android.material.slider.Slider
@@ -292,7 +292,7 @@
                     android:maxLines="1"
                     android:gravity="end"
                     android:importantForAccessibility="no"
-                    android:textAppearance="@style/TextAppearance.Nightjar.Label"
+                    android:textAppearance="@style/TextAppearance.MintRemote.Label"
                     android:textColor="@color/night_on_surface" />
             </LinearLayout>
 
@@ -309,7 +309,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/pad_editor_split"
-                        style="@style/Widget.Nightjar.Button.Tonal"
+                        style="@style/Widget.MintRemote.Button.Tonal"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingStart="12dp" android:paddingLeft="12dp"
@@ -319,7 +319,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/pad_editor_join"
-                        style="@style/Widget.Nightjar.Button.Tonal"
+                        style="@style/Widget.MintRemote.Button.Tonal"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingStart="12dp" android:paddingLeft="12dp"
@@ -329,7 +329,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/pad_editor_hide"
-                        style="@style/Widget.Nightjar.Button.Tonal"
+                        style="@style/Widget.MintRemote.Button.Tonal"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingStart="12dp" android:paddingLeft="12dp"
@@ -339,7 +339,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/pad_editor_haptics"
-                        style="@style/Widget.Nightjar.Button.Tonal"
+                        style="@style/Widget.MintRemote.Button.Tonal"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingStart="12dp" android:paddingLeft="12dp"
@@ -354,7 +354,7 @@
                     android:minHeight="48dp"
                     android:visibility="gone"
                     android:text="@string/pad_kbm_drag_aim"
-                    android:textAppearance="@style/TextAppearance.Nightjar.Body"
+                    android:textAppearance="@style/TextAppearance.MintRemote.Body"
                     android:textColor="@color/night_on_surface" />
 
                 <LinearLayout
@@ -398,14 +398,14 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/pad_touchpad_mouse"
-                                android:textAppearance="@style/TextAppearance.Nightjar.Label"
+                                android:textAppearance="@style/TextAppearance.MintRemote.Label"
                                 android:textColor="@color/pad_editor_card_content" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/pad_touchpad_mouse_summary"
-                                android:textAppearance="@style/TextAppearance.Nightjar.Caption"
+                                android:textAppearance="@style/TextAppearance.MintRemote.Caption"
                                 android:textColor="@color/night_on_surface_variant" />
                         </LinearLayout>
                     </LinearLayout>
@@ -440,14 +440,14 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/pad_touchpad_camera"
-                                android:textAppearance="@style/TextAppearance.Nightjar.Label"
+                                android:textAppearance="@style/TextAppearance.MintRemote.Label"
                                 android:textColor="@color/pad_editor_card_content" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/pad_touchpad_camera_summary"
-                                android:textAppearance="@style/TextAppearance.Nightjar.Caption"
+                                android:textAppearance="@style/TextAppearance.MintRemote.Caption"
                                 android:textColor="@color/night_on_surface_variant" />
                         </LinearLayout>
                     </LinearLayout>
@@ -491,7 +491,7 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/pad_editor_glyphs"
-                        style="@style/Widget.Nightjar.Chip"
+                        style="@style/Widget.MintRemote.Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checkable="false"
@@ -506,7 +506,7 @@
                         android:layout_height="wrap_content"
                         android:minHeight="48dp"
                         android:text="@string/pad_edit_this_game"
-                        android:textAppearance="@style/TextAppearance.Nightjar.Body"
+                        android:textAppearance="@style/TextAppearance.MintRemote.Body"
                         android:textColor="@color/night_on_surface" />
                 </LinearLayout>
 
@@ -518,7 +518,7 @@
                     android:minHeight="48dp"
                     android:visibility="gone"
                     android:text="@string/pad_edit_auto_hide_desktop"
-                    android:textAppearance="@style/TextAppearance.Nightjar.Body"
+                    android:textAppearance="@style/TextAppearance.MintRemote.Body"
                     android:textColor="@color/night_on_surface" />
 
                 <!-- Only with the connected controller: its own layout, shown while it is connected (#154). -->
@@ -528,13 +528,13 @@
                     android:layout_height="wrap_content"
                     android:minHeight="48dp"
                     android:visibility="gone"
-                    android:textAppearance="@style/TextAppearance.Nightjar.Body"
+                    android:textAppearance="@style/TextAppearance.MintRemote.Body"
                     android:textColor="@color/night_on_surface" />
 
                 <!-- Removes that controller's own layout, leaving the game's and all games' layouts as they are. -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/pad_editor_forget_controller"
-                    style="@style/Widget.Nightjar.Button.Tonal"
+                    style="@style/Widget.MintRemote.Button.Tonal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:visibility="gone"
@@ -547,7 +547,7 @@
                 android:layout_height="wrap_content"
                 android:paddingBottom="@dimen/space_xs"
                 android:text="@string/pad_edit_hint"
-                android:textAppearance="@style/TextAppearance.Nightjar.Caption"
+                android:textAppearance="@style/TextAppearance.MintRemote.Caption"
                 android:textColor="@color/night_on_surface_variant" />
         </LinearLayout>
     </ScrollView>

@@ -25,12 +25,12 @@
         android:layout_gravity="top|start" />
     <include layout="@layout/view_home_work" />
     <include android:id="@+id/console_toolbar" layout="@layout/view_top_app_bar" android:visibility="gone" />
-    <ProgressBar android:id="@+id/console_loading" style="@style/Widget.Nightjar.LoadingLine"
+    <ProgressBar android:id="@+id/console_loading" style="@style/Widget.MintRemote.LoadingLine"
         android:layout_width="match_parent" android:layout_height="2dp" android:visibility="visible" />
     <include layout="@layout/view_home_search_bar" />
     <!-- The keys of what has focus, for the pad in the hand; gone for everything else. -->
-    <TextView android:id="@+id/home_hints" style="@style/Widget.Nightjar.Hints" />
+    <TextView android:id="@+id/home_hints" style="@style/Widget.MintRemote.Hints" />
     <com.limelight.ui.GlassButton android:id="@+id/home_pairing_banner"
-        style="@style/Widget.Nightjar.Glass.Control" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        style="@style/Widget.MintRemote.Glass.Control" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:maxLines="1" android:ellipsize="end" android:visibility="gone" app:icon="@drawable/ic_add" />
 </com.limelight.ui.ShellFrame>

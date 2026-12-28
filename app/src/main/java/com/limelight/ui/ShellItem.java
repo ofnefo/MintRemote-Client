@@ -37,7 +37,7 @@ public final class ShellItem extends MaterialButton {
     void setStacked() {
         stacked = true;
         float density = getResources().getDisplayMetrics().density;
-        TextViewCompat.setTextAppearance(this, R.style.TextAppearance_Nightjar_Tab);
+        TextViewCompat.setTextAppearance(this, R.style.TextAppearance_MintRemote_Tab);
         wordSize = getTextSize();
         setGravity(Gravity.CENTER);
         setIconGravity(ICON_GRAVITY_TEXT_TOP);

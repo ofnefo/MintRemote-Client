@@ -127,7 +127,7 @@ public class ResourceConfigurationTest {
                 if (item.getAttribute("name").equals("toolbarStyle")) toolbarStyle = item.getTextContent();
             }
         }
-        assertEquals("@style/Widget.Nightjar.Toolbar", toolbarStyle);
+        assertEquals("@style/Widget.MintRemote.Toolbar", toolbarStyle);
         boolean tinted = false;
         for (int i = 0; i < styles.getLength(); i++) {
             Element style = (Element) styles.item(i);

@@ -141,7 +141,7 @@ public class ActionSheetTest {
     @Test @Config(qualifiers = "television")
     public void tvMenuRowsInHighContrastTakeTheThickRingWithoutZooming() {
         try (var controller = Robolectric.buildActivity(ToolbarIconTintTest.Screen.class).setup().visible()) {
-            controller.get().getTheme().applyStyle(R.style.ThemeOverlay_Nightjar_HighContrast, true);
+            controller.get().getTheme().applyStyle(R.style.ThemeOverlay_MintRemote_HighContrast, true);
             android.preference.PreferenceManager.getDefaultSharedPreferences(controller.get()).edit().putBoolean(AppTheme.HIGH_CONTRAST, true).commit();
             ActionSheet sheet = new ActionSheet(controller.get(), "Menu");
             var row = sheet.addAction(R.drawable.ic_play, "Play");

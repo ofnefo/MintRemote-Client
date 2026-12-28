@@ -18,7 +18,7 @@
             android:paddingStart="@dimen/screen_gutter" android:paddingEnd="@dimen/screen_gutter"
             android:paddingTop="@dimen/space_l" android:paddingBottom="@dimen/space_xl"
             android:accessibilityLiveRegion="polite"
-            android:text="@string/qr_scan_help" android:textAppearance="@style/TextAppearance.Nightjar.Body"
+            android:text="@string/qr_scan_help" android:textAppearance="@style/TextAppearance.MintRemote.Body"
             android:textColor="?attr/colorOnSurfaceVariant" />
     </LinearLayout>
 </com.limelight.ui.ContentFrame>

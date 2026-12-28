@@ -6,25 +6,25 @@
         android:paddingTop="@dimen/space_s" android:paddingBottom="@dimen/space_s">
         <TextView android:id="@+id/pair_otp_pc" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/space_s" android:maxLines="2" android:ellipsize="end"
-            android:textAppearance="@style/TextAppearance.Nightjar.RowName" android:textColor="?attr/colorOnSurface" />
+            android:textAppearance="@style/TextAppearance.MintRemote.RowName" android:textColor="?attr/colorOnSurface" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/pair_otp_help" android:textAppearance="@style/TextAppearance.Nightjar.Body"
+            android:text="@string/pair_otp_help" android:textAppearance="@style/TextAppearance.MintRemote.Body"
             android:textColor="?attr/colorOnSurfaceVariant" />
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/pair_pin_field" style="@style/Widget.Nightjar.Field"
+            android:id="@+id/pair_pin_field" style="@style/Widget.MintRemote.Field"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_l" android:hint="@string/pair_otp_pin">
             <com.google.android.material.textfield.TextInputEditText android:id="@+id/pair_pin"
                 android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp"
-                android:inputType="numberPassword" android:singleLine="true" android:textAppearance="@style/TextAppearance.Nightjar.Body" />
+                android:inputType="numberPassword" android:singleLine="true" android:textAppearance="@style/TextAppearance.MintRemote.Body" />
         </com.google.android.material.textfield.TextInputLayout>
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/pair_passphrase_field" style="@style/Widget.Nightjar.Field"
+            android:id="@+id/pair_passphrase_field" style="@style/Widget.MintRemote.Field"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_m" android:hint="@string/pair_otp_passphrase">
             <com.google.android.material.textfield.TextInputEditText android:id="@+id/pair_passphrase"
                 android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp"
-                android:inputType="textPassword" android:singleLine="true" android:textAppearance="@style/TextAppearance.Nightjar.Body" />
+                android:inputType="textPassword" android:singleLine="true" android:textAppearance="@style/TextAppearance.MintRemote.Body" />
         </com.google.android.material.textfield.TextInputLayout>
     </LinearLayout>
 </ScrollView>

@@ -5,4 +5,4 @@
     android:paddingStart="@dimen/space_m" android:paddingEnd="@dimen/settings_row_inset"
     android:paddingTop="@dimen/settings_line_padding" android:paddingBottom="@dimen/settings_line_padding"
     android:drawablePadding="6dp" android:background="@drawable/settings_row_touch" android:foreground="@drawable/settings_row_focused" android:defaultFocusHighlightEnabled="false"
-    android:textAppearance="@style/TextAppearance.Nightjar.RowName" android:textColor="@color/text_on_surface" />
+    android:textAppearance="@style/TextAppearance.MintRemote.RowName" android:textColor="@color/text_on_surface" />

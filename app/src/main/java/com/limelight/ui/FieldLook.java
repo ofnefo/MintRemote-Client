@@ -33,7 +33,7 @@ public final class FieldLook {
     }
 
     /**
-     * Give the layout {@code @style/Widget.Nightjar.Field}, which leaves the box out and brings the field's fill and ring, and call this
+     * Give the layout {@code @style/Widget.MintRemote.Field}, which leaves the box out and brings the field's fill and ring, and call this
      * once it is inflated. A fill set here instead would go again: Material puts its own box over it when the field's state changes.
      */
     public static void apply(TextInputLayout layout) {

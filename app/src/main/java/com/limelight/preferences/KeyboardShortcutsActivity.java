@@ -363,7 +363,7 @@ public final class KeyboardShortcutsActivity extends NightjarActivity {
         comboRow.setOnClickListener(view -> chooseCombo(existing == null ? null : existing.id));
         fields.addView(comboRow, com.limelight.ui.FieldLook.row(this));
         TextView comboHelp = new TextView(this);
-        comboHelp.setTextAppearance(this, R.style.TextAppearance_Nightjar_Supporting);
+        comboHelp.setTextAppearance(this, R.style.TextAppearance_MintRemote_Supporting);
         comboHelp.setText(R.string.keyboard_shortcuts_combo_help);
         fields.addView(comboHelp, com.limelight.ui.FieldLook.row(this));
         editComboRow = comboRow;

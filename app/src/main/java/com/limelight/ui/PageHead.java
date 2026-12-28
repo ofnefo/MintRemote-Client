@@ -38,10 +38,10 @@ public final class PageHead extends ViewGroup {
         left = right = metrics.marginPx();
         leastWords = metrics.form != GlassForm.TELEVISION ? 0 : getResources().getDimensionPixelSize(R.dimen.nj_type_sub_line)
                 + getResources().getDimensionPixelSize(R.dimen.nj_type_large_title_line);
-        title = text(R.id.page_title, R.style.TextAppearance_Nightjar_PageTitle, com.google.android.material.R.attr.colorOnSurface, 2);
+        title = text(R.id.page_title, R.style.TextAppearance_MintRemote_PageTitle, com.google.android.material.R.attr.colorOnSurface, 2);
         ViewCompat.setAccessibilityHeading(title, true);
-        count = text(R.id.page_count, R.style.TextAppearance_Nightjar_PageCount, com.google.android.material.R.attr.colorOnSurfaceVariant, 1);
-        name = text(R.id.page_name, R.style.TextAppearance_Nightjar_PageTitle, com.google.android.material.R.attr.colorOnSurface, 1);
+        count = text(R.id.page_count, R.style.TextAppearance_MintRemote_PageCount, com.google.android.material.R.attr.colorOnSurfaceVariant, 1);
+        name = text(R.id.page_name, R.style.TextAppearance_MintRemote_PageTitle, com.google.android.material.R.attr.colorOnSurface, 1);
         // The card itself says it to a screen reader.
         name.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         name.setVisibility(GONE);
@@ -104,9 +104,9 @@ public final class PageHead extends ViewGroup {
         if ((name.getVisibility() == VISIBLE) == named) return;
         name.setVisibility(named ? VISIBLE : GONE);
         write();
-        look(title, named ? R.style.TextAppearance_Nightjar_Supporting : R.style.TextAppearance_Nightjar_PageTitle,
+        look(title, named ? R.style.TextAppearance_MintRemote_Supporting : R.style.TextAppearance_MintRemote_PageTitle,
                 named ? com.google.android.material.R.attr.colorOnSurfaceVariant : com.google.android.material.R.attr.colorOnSurface);
-        look(count, named ? R.style.TextAppearance_Nightjar_Supporting : R.style.TextAppearance_Nightjar_PageCount,
+        look(count, named ? R.style.TextAppearance_MintRemote_Supporting : R.style.TextAppearance_MintRemote_PageCount,
                 com.google.android.material.R.attr.colorOnSurfaceVariant);
         // A cover can take focus while the page is being laid out. What is asked for then gets lost, and the words would keep their
         // old places: measured again with the same room they would have no lines to stand on.

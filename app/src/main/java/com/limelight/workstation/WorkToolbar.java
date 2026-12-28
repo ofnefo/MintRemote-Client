@@ -108,7 +108,7 @@ public final class WorkToolbar extends LinearLayout {
         agentBadge = WorkStyle.text(context,
                 context.getString(R.string.ws_toolbar_agent_active));
         agentBadge.setId(View.generateViewId());
-        agentBadge.setTextAppearance(context, R.style.TextAppearance_Nightjar_Name);
+        agentBadge.setTextAppearance(context, R.style.TextAppearance_MintRemote_Name);
         agentBadge.setSingleLine(true);
         agentBadge.setEllipsize(TextUtils.TruncateAt.END);
         agentBadge.setGravity(Gravity.CENTER_VERTICAL);

@@ -26,7 +26,7 @@
             android:includeFontPadding="false"
             android:maxLines="1"
             android:text="@string/widget_pc_label"
-            android:textAppearance="@style/TextAppearance.Nightjar.Widget.Title"
+            android:textAppearance="@style/TextAppearance.MintRemote.Widget.Title"
             android:textColor="@color/nj_color_label" />
 
         <TextView
@@ -36,7 +36,7 @@
             android:ellipsize="end"
             android:includeFontPadding="false"
             android:maxLines="1"
-            android:textAppearance="@style/TextAppearance.Nightjar.Widget.Caption"
+            android:textAppearance="@style/TextAppearance.MintRemote.Widget.Caption"
             android:textColor="@color/nj_color_label_secondary" />
     </LinearLayout>
 
@@ -58,7 +58,7 @@
             android:paddingStart="@dimen/space_s"
             android:paddingEnd="@dimen/space_s"
             android:text="@string/widget_action_quick_launch"
-            android:textAppearance="@style/TextAppearance.Nightjar.Widget.Label"
+            android:textAppearance="@style/TextAppearance.MintRemote.Widget.Label"
             android:textColor="@color/nj_color_on_moon" />
 
         <TextView
@@ -74,7 +74,7 @@
             android:paddingStart="@dimen/space_s"
             android:paddingEnd="@dimen/space_s"
             android:text="@string/widget_action_library"
-            android:textAppearance="@style/TextAppearance.Nightjar.Widget.Label"
+            android:textAppearance="@style/TextAppearance.MintRemote.Widget.Label"
             android:textColor="@color/nj_color_label" />
 
         <TextView
@@ -90,7 +90,7 @@
             android:paddingStart="@dimen/space_s"
             android:paddingEnd="@dimen/space_s"
             android:text="@string/widget_action_wake"
-            android:textAppearance="@style/TextAppearance.Nightjar.Widget.Label"
+            android:textAppearance="@style/TextAppearance.MintRemote.Widget.Label"
             android:textColor="@color/nj_color_label" />
     </LinearLayout>
 </LinearLayout>

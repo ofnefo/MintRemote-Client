@@ -274,7 +274,7 @@ final class HostStreamSettingDialogs {
                 activity.getString(R.string.upscaling_sharpness_value,
                 activity.global.upscalingSharpness), activity.overrides.upscalingSharpness == null);
         value.setText(activity.getString(R.string.upscaling_sharpness_value, config.upscalingSharpness));
-        value.setTextAppearance(activity, R.style.TextAppearance_Nightjar_ScreenTitle);
+        value.setTextAppearance(activity, R.style.TextAppearance_MintRemote_ScreenTitle);
         form.addView(value);
         slider.setContentDescription(activity.getString(R.string.title_upscaling_sharpness));
         slider.setValueFrom(0);
@@ -488,7 +488,7 @@ final class HostStreamSettingDialogs {
         LinearLayout form = form(activity);
         TextView help = new TextView(activity);
         help.setText(R.string.pc_settings_wake_macs_help);
-        help.setTextAppearance(activity, R.style.TextAppearance_Nightjar_Body);
+        help.setTextAppearance(activity, R.style.TextAppearance_MintRemote_Body);
         help.setTextColor(com.google.android.material.color.MaterialColors.getColor(help,
                 com.google.android.material.R.attr.colorOnSurfaceVariant));
         form.addView(help);

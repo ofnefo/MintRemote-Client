@@ -56,10 +56,10 @@ final class WorkRow extends ViewGroup {
         words.setOrientation(LinearLayout.VERTICAL);
         words.setSaveEnabled(false);
         words.setSaveFromParentEnabled(false);
-        name = line(context, R.style.TextAppearance_Nightjar_RowName, attr.colorOnSurface);
+        name = line(context, R.style.TextAppearance_MintRemote_RowName, attr.colorOnSurface);
         name.setText(title);
         name.setVisibility(title.length() == 0 ? GONE : VISIBLE);
-        detail = line(context, R.style.TextAppearance_Nightjar_Supporting, attr.colorOnSurfaceVariant);
+        detail = line(context, R.style.TextAppearance_MintRemote_Supporting, attr.colorOnSurfaceVariant);
         // Figures in it change while it is read.
         detail.setFontFeatureSettings("tnum");
         setDetail(fact);
@@ -98,7 +98,7 @@ final class WorkRow extends ViewGroup {
 
     /** One more quiet line under the row's words, such as why it can't be used now. */
     TextView addNote(@NonNull CharSequence note) {
-        TextView view = line(getContext(), R.style.TextAppearance_Nightjar_Supporting, attr.colorOnSurfaceVariant);
+        TextView view = line(getContext(), R.style.TextAppearance_MintRemote_Supporting, attr.colorOnSurfaceVariant);
         view.setText(note);
         return view;
     }

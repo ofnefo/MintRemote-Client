@@ -20,15 +20,15 @@
         <LinearLayout android:id="@+id/grid_body" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
             android:orientation="vertical">
             <TextView android:id="@+id/grid_text" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.Nightjar.Title" android:textColor="?attr/colorOnSurface"
+                android:textAppearance="@style/TextAppearance.MintRemote.Title" android:textColor="?attr/colorOnSurface"
                 android:maxLines="2" android:ellipsize="end" android:importantForAccessibility="no" />
             <TextView android:id="@+id/grid_status" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:drawablePadding="@dimen/nj_space_s" android:gravity="center_vertical|start"
-                android:textAppearance="@style/TextAppearance.Nightjar.Body" android:textColor="?attr/colorOnSurfaceVariant"
+                android:textAppearance="@style/TextAppearance.MintRemote.Body" android:textColor="?attr/colorOnSurfaceVariant"
                 android:maxLines="@integer/pc_card_lines" android:ellipsize="end" android:importantForAccessibility="no" />
             <TextView android:id="@+id/grid_update" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/nj_space_xs" android:drawablePadding="@dimen/nj_space_s" android:gravity="center_vertical|start"
-                android:textAppearance="@style/TextAppearance.Nightjar.Supporting" android:textColor="?attr/colorOnSurfaceVariant"
+                android:textAppearance="@style/TextAppearance.MintRemote.Supporting" android:textColor="?attr/colorOnSurfaceVariant"
                 android:maxLines="@integer/pc_card_lines" android:ellipsize="end" android:visibility="gone" android:importantForAccessibility="no" />
         </LinearLayout>
     </LinearLayout>
@@ -37,10 +37,10 @@
         android:orientation="horizontal" android:clipChildren="false" android:clipToPadding="false">
         <!-- The action takes its word's width and leaves the two icons theirs, however long the word is. -->
         <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:clipChildren="false">
-            <com.limelight.ui.GlassButton android:id="@+id/grid_resume" style="@style/Widget.Nightjar.Glass.Control" app:glassMoon="true"
+            <com.limelight.ui.GlassButton android:id="@+id/grid_resume" style="@style/Widget.MintRemote.Glass.Control" app:glassMoon="true"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:maxLines="2" android:focusable="false" android:text="@string/applist_menu_resume" android:visibility="gone" />
-            <com.limelight.ui.GlassButton android:id="@+id/grid_action" style="@style/Widget.Nightjar.Glass.Control"
+            <com.limelight.ui.GlassButton android:id="@+id/grid_action" style="@style/Widget.MintRemote.Glass.Control"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:maxLines="2" android:focusable="false" android:visibility="gone" />
         </FrameLayout>

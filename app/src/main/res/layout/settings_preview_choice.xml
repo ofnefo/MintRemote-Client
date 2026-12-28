@@ -11,6 +11,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:fontFamily="?attr/nightjarFaceStrong"
-        android:textAppearance="@style/TextAppearance.Nightjar.Supporting"
+        android:textAppearance="@style/TextAppearance.MintRemote.Supporting"
         android:textColor="@color/text_on_surface" />
 </com.limelight.preferences.SettingsPreviewCard>

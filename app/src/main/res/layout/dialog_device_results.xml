@@ -8,7 +8,7 @@
         <TextView android:id="@+id/device_results_message"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:paddingStart="@dimen/space_xl" android:paddingEnd="@dimen/space_xl"
-            android:textAppearance="@style/TextAppearance.Nightjar.Body"
+            android:textAppearance="@style/TextAppearance.MintRemote.Body"
             android:textColor="?attr/colorOnSurfaceVariant" />
     </com.limelight.ui.PageScroll>
     <!-- A group of their own lets a focus ring out, while the column still cuts the message that scrolls. -->

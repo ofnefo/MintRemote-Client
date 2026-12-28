@@ -301,7 +301,7 @@ public final class GameClips implements DefaultLifecycleObserver {
                 for (Clip clip : clips) {
                     TextView share = new TextView(activity);
                     share.setText(R.string.game_share);
-                    share.setTextAppearance(R.style.TextAppearance_Nightjar_RowName);
+                    share.setTextAppearance(R.style.TextAppearance_MintRemote_RowName);
                     page.action(group, line(clip), null, share, () -> share(pc, clip));
                 }
                 column.setVisibility(View.VISIBLE);

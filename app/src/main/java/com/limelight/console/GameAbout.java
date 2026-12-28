@@ -205,8 +205,8 @@ final class GameAbout {
         LinearLayout cell = new LinearLayout(context);
         cell.setOrientation(LinearLayout.VERTICAL);
         cell.setGravity(Gravity.START);
-        cell.addView(words(fact.name, R.style.TextAppearance_Nightjar_Supporting, com.google.android.material.R.attr.colorOnSurfaceVariant));
-        cell.addView(words(fact.value, R.style.TextAppearance_Nightjar_RowName, com.google.android.material.R.attr.colorOnSurface));
+        cell.addView(words(fact.name, R.style.TextAppearance_MintRemote_Supporting, com.google.android.material.R.attr.colorOnSurfaceVariant));
+        cell.addView(words(fact.value, R.style.TextAppearance_MintRemote_RowName, com.google.android.material.R.attr.colorOnSurface));
         // One stop for a screen reader: "Released: 2024".
         cell.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
         cell.setContentDescription(fact.name + ": " + fact.value.replace("\n", ", "));

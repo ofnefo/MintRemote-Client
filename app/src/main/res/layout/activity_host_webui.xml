@@ -41,7 +41,7 @@
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="@string/host_administration_menu"
-                android:textAppearance="@style/TextAppearance.Nightjar.Title"
+                android:textAppearance="@style/TextAppearance.MintRemote.Title"
                 android:textColor="@color/on_surface" />
 
             <TextView
@@ -50,7 +50,7 @@
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textAppearance="@style/TextAppearance.Nightjar.Caption"
+                android:textAppearance="@style/TextAppearance.MintRemote.Caption"
                 android:textColor="@color/on_surface_variant" />
         </LinearLayout>
 
@@ -104,7 +104,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:text="@string/webui_load_failed_title"
-            android:textAppearance="@style/TextAppearance.Nightjar.Title"
+            android:textAppearance="@style/TextAppearance.MintRemote.Title"
             android:textColor="@color/on_surface" />
 
         <TextView
@@ -113,7 +113,7 @@
             android:layout_marginTop="8dp"
             android:gravity="center"
             android:text="@string/webui_load_failed_body"
-            android:textAppearance="@style/TextAppearance.Nightjar.Body"
+            android:textAppearance="@style/TextAppearance.MintRemote.Body"
             android:textColor="@color/on_surface_variant" />
 
         <LinearLayout

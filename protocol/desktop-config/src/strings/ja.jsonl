@@ -1517,7 +1517,7 @@
 ["Controls stream bitrate. Best uses more bandwidth for a sharper image; Save data uses less and scales quality down on weak networks.", "ストリームのビットレートを調整します。最高はより多くの帯域で鮮明に表示し、データ節約は帯域を抑えて回線が弱い時に画質を下げます。"]
 ["Enables brighter highlights and richer color on HDR displays. Auto turns HDR on only when your screen, decoder, and PC all support it.", "HDR ディスプレイでより明るいハイライトと豊かな色彩を有効にします。自動は画面・デコーダー・PC のすべてが対応している時のみ HDR をオンにします。"]
 ["Recommended", "おすすめ"]
-["This is not a Nightjar invite link", "これは Nightjar の招待リンクではありません"]
+["This is not a MintRemote invite link", "これは Nightjar の招待リンクではありません"]
 ["This invite has expired. Ask for a new one.", "この招待は期限切れです。新しい招待をもらってください。"]
 ["This invite is for a PC that is already on your list with another certificate, so Nightjar did not join it and changed nothing. If that PC was set up again, remove it from the list and open the invite again.", "この招待は、別の証明書ですでにリストにある PC のものです。そのため Nightjar は参加せず、何も変更していません。その PC を設定し直した場合は、リストから削除してから招待をもう一度開いてください。"]
 ["The PC did not accept this invite: it was already used, taken back or has expired. Ask for a new one.", "PC はこの招待を受け付けませんでした。すでに使われたか、取り消されたか、期限切れです。新しい招待をもらってください。"]

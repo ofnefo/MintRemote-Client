@@ -14,10 +14,10 @@
         </ScrollView>
         <LinearLayout android:id="@+id/conn_actions" android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:orientation="horizontal" android:clipChildren="false" android:clipToPadding="false">
-            <com.limelight.ui.GlassButton android:id="@+id/conn_show_screen" style="@style/Widget.Nightjar.Glass.Play"
+            <com.limelight.ui.GlassButton android:id="@+id/conn_show_screen" style="@style/Widget.MintRemote.Glass.Play"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 app:icon="@null" android:text="@string/launch_curtain_show_screen" android:visibility="gone" />
-            <com.limelight.ui.GlassButton android:id="@+id/conn_cancel" style="@style/Widget.Nightjar.Glass.Control.Big"
+            <com.limelight.ui.GlassButton android:id="@+id/conn_cancel" style="@style/Widget.MintRemote.Glass.Control.Big"
                 android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@android:string/cancel" />
         </LinearLayout>
     </LinearLayout>

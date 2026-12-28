@@ -119,7 +119,7 @@ public final class ConnectingScreen {
         this.activity = activity;
         this.title = title == null ? "" : title;
         // The app's own look, by day too, so the screen a game was picked on goes over into this one.
-        dialog = new Dialog(AppTheme.wrapped(activity), R.style.ThemeOverlay_Nightjar_ConnectingWindow) {
+        dialog = new Dialog(AppTheme.wrapped(activity), R.style.ThemeOverlay_MintRemote_ConnectingWindow) {
             @Override public void cancel() {
                 if (dismissed || !isShowing()) return;
                 // Dialog's cancel listener posts to the looper. A queued hand-off could run first.
@@ -696,9 +696,9 @@ public final class ConnectingScreen {
         art.setBar(false);
         host.addView(art, 0, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         if (pictures > 0) showArt(false);
-        int type = metrics.phone() ? R.style.TextAppearance_Nightjar_Stage_Phone
-                : metrics.form == GlassForm.HANDHELD && !metrics.large ? R.style.TextAppearance_Nightjar_Stage_Handheld
-                : R.style.TextAppearance_Nightjar_Stage;
+        int type = metrics.phone() ? R.style.TextAppearance_MintRemote_Stage_Phone
+                : metrics.form == GlassForm.HANDHELD && !metrics.large ? R.style.TextAppearance_MintRemote_Stage_Handheld
+                : R.style.TextAppearance_MintRemote_Stage;
         for (int id : new int[] {R.id.conn_title, R.id.conn_error_title}) {
             TextView view = dialog.findViewById(id);
             TextViewCompat.setTextAppearance(view, type);

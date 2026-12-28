@@ -8,4 +8,4 @@
     android:paddingEnd="@dimen/screen_gutter" android:paddingRight="@dimen/screen_gutter" android:clipChildren="false" android:clipToPadding="false"
     android:translationZ="1dp" android:outlineProvider="none"
     app:maxButtonHeight="@dimen/touch_target" app:contentInsetStart="0dp" app:contentInsetStartWithNavigation="0dp"
-    app:titleMarginStart="@dimen/space_m" app:titleMarginEnd="@dimen/space_s" app:titleTextAppearance="@style/TextAppearance.Nightjar.Glass.LargeTitle" />
+    app:titleMarginStart="@dimen/space_m" app:titleMarginEnd="@dimen/space_s" app:titleTextAppearance="@style/TextAppearance.MintRemote.Glass.LargeTitle" />

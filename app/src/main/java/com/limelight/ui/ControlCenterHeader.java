@@ -44,14 +44,14 @@ final class ControlCenterHeader {
         view.addView(back, backParams);
 
         heading = new TextView(context);
-        heading.setTextAppearance(context, R.style.TextAppearance_Nightjar_ScreenTitle);
+        heading.setTextAppearance(context, R.style.TextAppearance_MintRemote_ScreenTitle);
         heading.setText(title);
         heading.setTextColor(ContextCompat.getColor(context, R.color.nj_surface_control_center_label));
         heading.setMaxLines(1);
         heading.setEllipsize(TextUtils.TruncateAt.END);
         ViewCompat.setAccessibilityHeading(heading, true);
         subtitle = new TextView(context);
-        subtitle.setTextAppearance(context, R.style.TextAppearance_Nightjar_Supporting);
+        subtitle.setTextAppearance(context, R.style.TextAppearance_MintRemote_Supporting);
         subtitle.setTextColor(ContextCompat.getColor(context, R.color.nj_surface_control_center_label_secondary));
         subtitle.setFontFeatureSettings("tnum");
         subtitle.setMaxLines(1);

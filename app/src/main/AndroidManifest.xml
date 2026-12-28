@@ -288,7 +288,7 @@
             android:name=".HdrCalibrationActivity"
             android:exported="false"
             android:resizeableActivity="true"
-            android:theme="@style/Theme.Nightjar.Stream"
+            android:theme="@style/Theme.MintRemote.Stream"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation" />
         <activity android:name=".HelpTopicsActivity" android:exported="false" android:resizeableActivity="true" />
         <activity android:name=".preferences.GpuDriverSettings" android:exported="false" android:resizeableActivity="true" />

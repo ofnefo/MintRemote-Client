@@ -195,7 +195,7 @@ public final class PyroWaveBandwidthTest {
         android.widget.Button toggle = new android.widget.Button(activity, null, android.R.attr.borderlessButtonStyle);
         toggle.setText(R.string.title_details);
         android.widget.TextView text = new android.widget.TextView(activity);
-        androidx.core.widget.TextViewCompat.setTextAppearance(text, R.style.TextAppearance_Nightjar_Caption);
+        androidx.core.widget.TextViewCompat.setTextAppearance(text, R.style.TextAppearance_MintRemote_Caption);
         text.setText(numbers);
         text.setVisibility(android.view.View.GONE);
         toggle.setOnClickListener(v -> text.setVisibility(text.getVisibility() == android.view.View.VISIBLE

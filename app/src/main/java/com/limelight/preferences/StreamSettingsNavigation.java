@@ -444,7 +444,7 @@ final class StreamSettingsNavigation {
         searchView.setIconifiedByDefault(false);
         android.widget.TextView text = searchView.findViewById(androidx.appcompat.R.id.search_src_text);
         android.content.res.ColorStateList ink = text.getTextColors(), hint = text.getHintTextColors();
-        androidx.core.widget.TextViewCompat.setTextAppearance(text, R.style.TextAppearance_Nightjar_Body);
+        androidx.core.widget.TextViewCompat.setTextAppearance(text, R.style.TextAppearance_MintRemote_Body);
         text.setTextColor(ink);
         text.setHintTextColor(hint);
         searchView.setQueryHint(activity.getString(R.string.settings_search_hint));

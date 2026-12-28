@@ -113,7 +113,7 @@ public final class ActionSheet extends BottomSheetDialog {
                 android.content.res.Configuration.UI_MODE_TYPE_MASK) == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION;
         if (!Motion.canAnimate(context)) getWindow().setWindowAnimations(0);
         else if (!StreamGlass.overStream(context)) getWindow().setWindowAnimations(R.style.TvSheetAnimation);
-        else if (television || panel) getWindow().setWindowAnimations(R.style.NightjarStreamSheetAnimation);
+        else if (television || panel) getWindow().setWindowAnimations(R.style.MintRemoteStreamSheetAnimation);
         spacing = Math.round(8 * context.getResources().getDisplayMetrics().density);
         // A panel lines its title and rows up on one edge, as desktop Nightjar's menu does.
         edge = panel ? context.getResources().getDimensionPixelSize(R.dimen.stream_menu_edge) : spacing * 3;

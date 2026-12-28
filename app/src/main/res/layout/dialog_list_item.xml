@@ -4,4 +4,4 @@
     android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/touch_target"
     android:gravity="center_vertical" android:paddingLeft="?attr/listPreferredItemPaddingLeft"
     android:paddingRight="?attr/listPreferredItemPaddingRight" android:paddingTop="@dimen/space_s" android:paddingBottom="@dimen/space_s"
-    android:textAppearance="@style/TextAppearance.Nightjar.RowName" android:textColor="?attr/colorOnSurface" />
+    android:textAppearance="@style/TextAppearance.MintRemote.RowName" android:textColor="?attr/colorOnSurface" />

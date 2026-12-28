@@ -10,11 +10,11 @@
             android:importantForAccessibility="no" />
         <com.limelight.ui.StatusDisc android:id="@+id/grid_status" android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_gravity="bottom|end" android:layout_margin="7dp" android:visibility="gone" android:importantForAccessibility="no" />
-        <com.limelight.ui.MarqueeLabel android:id="@+id/grid_role" style="@style/Widget.Nightjar.CardChip.Small"
+        <com.limelight.ui.MarqueeLabel android:id="@+id/grid_role" style="@style/Widget.MintRemote.CardChip.Small"
             android:layout_gravity="bottom|start" android:layout_margin="3dp"
             android:visibility="gone" android:importantForAccessibility="no" />
     </com.limelight.ui.CoverFrame>
     <TextView android:id="@+id/grid_name" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="8dp" android:maxLines="1" android:ellipsize="end" android:importantForAccessibility="no"
-        android:textAppearance="@style/TextAppearance.Nightjar.Name" android:textColor="?attr/colorOnSurface" />
+        android:textAppearance="@style/TextAppearance.MintRemote.Name" android:textColor="?attr/colorOnSurface" />
 </com.limelight.ui.GridCover>

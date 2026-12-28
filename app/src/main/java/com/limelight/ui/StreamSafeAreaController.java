@@ -164,13 +164,13 @@ public final class StreamSafeAreaController implements DisplayManager.DisplayLis
         if (parent.getChildCount() > 0) headerParams.topMargin = gap * 2;
         TextView title = new TextView(context);
         title.setText(label);
-        title.setTextAppearance(context, R.style.TextAppearance_Nightjar_Label);
+        title.setTextAppearance(context, R.style.TextAppearance_MintRemote_Label);
         title.setTextColor(com.google.android.material.color.MaterialColors.getColor(
                 context, com.google.android.material.R.attr.colorOnSurface, 0));
         header.addView(title, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         TextView readout = new TextView(context);
         readout.setText(formatOffsetPercent(permille));
-        readout.setTextAppearance(context, R.style.TextAppearance_Nightjar_Supporting);
+        readout.setTextAppearance(context, R.style.TextAppearance_MintRemote_Supporting);
         readout.setTextColor(com.google.android.material.color.MaterialColors.getColor(
                 context, com.google.android.material.R.attr.colorOnSurfaceVariant, 0));
         LinearLayout.LayoutParams readoutParams = new LinearLayout.LayoutParams(

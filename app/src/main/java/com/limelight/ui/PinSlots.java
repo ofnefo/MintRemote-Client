@@ -97,7 +97,7 @@ public final class PinSlots extends LinearLayout {
 
     private TextView newSlot() {
         TextView slot = new TextView(getContext());
-        slot.setTextAppearance(getContext(), toRead ? R.style.TextAppearance_Nightjar_Stage : R.style.TextAppearance_Nightjar_PinKey);
+        slot.setTextAppearance(getContext(), toRead ? R.style.TextAppearance_MintRemote_Stage : R.style.TextAppearance_MintRemote_PinKey);
         if (toRead) slot.setLetterSpacing(0f);
         slot.setGravity(Gravity.CENTER);
         // Every digit takes the same room, so a 1 stands in the middle of its cell as an 8 does.

@@ -55,7 +55,7 @@ public class PairLinkActivity extends NightjarActivity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         // AppTheme.apply has just replaced the theme the manifest names.
-        getTheme().applyStyle(R.style.ThemeOverlay_Nightjar_PairLink, true);
+        getTheme().applyStyle(R.style.ThemeOverlay_MintRemote_PairLink, true);
         UiHelper.setLocale(this);
         receive(getIntent());
         askNext();

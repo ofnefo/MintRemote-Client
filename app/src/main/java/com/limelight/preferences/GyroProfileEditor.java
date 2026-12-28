@@ -210,7 +210,7 @@ public final class GyroProfileEditor {
         form.setPadding(pad, pad / 3, pad, 0);
 
         form.addView(text(context, context.getString(R.string.gyro_profile_help),
-                R.style.TextAppearance_Nightjar_Body, com.google.android.material.R.attr.colorOnSurfaceVariant));
+                R.style.TextAppearance_MintRemote_Body, com.google.android.material.R.attr.colorOnSurfaceVariant));
 
         TextInputLayout nameBox = new TextInputLayout(context);
         nameBox.setHint(R.string.gyro_profile_name);
@@ -228,7 +228,7 @@ public final class GyroProfileEditor {
         Map<Integer, Integer> axisOfButton = new HashMap<>();
         for (int i = 0; i < 3; i++) {
             TextView label = text(context, context.getString(OUTPUT_LABELS[i]),
-                    R.style.TextAppearance_Nightjar_Body, com.google.android.material.R.attr.colorOnSurface);
+                    R.style.TextAppearance_MintRemote_Body, com.google.android.material.R.attr.colorOnSurface);
             LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             labelParams.topMargin = pad / 2;
@@ -275,10 +275,10 @@ public final class GyroProfileEditor {
             LinearLayout heading = new LinearLayout(context);
             heading.setOrientation(LinearLayout.HORIZONTAL);
             TextView title = text(context, context.getString(sensitivityLabels[i]),
-                    R.style.TextAppearance_Nightjar_Body, com.google.android.material.R.attr.colorOnSurface);
+                    R.style.TextAppearance_MintRemote_Body, com.google.android.material.R.attr.colorOnSurface);
             heading.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             TextView value = text(context, sensitivityText(sensitivity[i]),
-                    R.style.TextAppearance_Nightjar_Body, com.google.android.material.R.attr.colorOnSurface);
+                    R.style.TextAppearance_MintRemote_Body, com.google.android.material.R.attr.colorOnSurface);
             heading.addView(value);
             LinearLayout.LayoutParams headingParams = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);

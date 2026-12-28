@@ -124,7 +124,7 @@ final class StreamMenuShortcutsPage {
         int spacing = sheet.spacing();
         group.addView(box);
         draftChord = new TextView(context);
-        draftChord.setTextAppearance(context, R.style.TextAppearance_Nightjar_ScreenTitle);
+        draftChord.setTextAppearance(context, R.style.TextAppearance_MintRemote_ScreenTitle);
         draftChord.setPadding(spacing / 2, spacing * 2, spacing / 2, spacing * 3 / 2);
         group.addView(draftChord);
         List<StreamMenuModel.Key> picker;
@@ -240,7 +240,7 @@ final class StreamMenuShortcutsPage {
         TileGrid.Tile cap = new TileGrid.Tile(context);
         cap.setText(label);
         cap.setAllCaps(false);
-        cap.setTextAppearance(context, R.style.TextAppearance_Nightjar_Label);
+        cap.setTextAppearance(context, R.style.TextAppearance_MintRemote_Label);
         cap.setTextColor(androidx.core.content.ContextCompat.getColor(context, R.color.nj_surface_control_center_label));
         cap.setSingleLine(true);
         cap.setInsetTop(0);

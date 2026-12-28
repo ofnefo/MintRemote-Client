@@ -256,10 +256,10 @@ final class RadeonPanelView {
         LinearLayout line = new LinearLayout(group.getContext());
         TextView name = new TextView(group.getContext());
         name.setText(title);
-        name.setTextAppearance(group.getContext(), R.style.TextAppearance_Nightjar_Body);
+        name.setTextAppearance(group.getContext(), R.style.TextAppearance_MintRemote_Body);
         TextView number = new TextView(group.getContext());
         number.setText(RadeonPanelModel.withUnit(String.valueOf(start), row.unit));
-        number.setTextAppearance(group.getContext(), R.style.TextAppearance_Nightjar_Body);
+        number.setTextAppearance(group.getContext(), R.style.TextAppearance_MintRemote_Body);
         number.setGravity(android.view.Gravity.END);
         line.addView(name, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         line.addView(number, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,

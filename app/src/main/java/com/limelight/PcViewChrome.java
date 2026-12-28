@@ -117,8 +117,8 @@ final class PcViewChrome {
         discoveryAdd = view.findViewById(R.id.discovery_add);
         HomeHints.fade(view.findViewById(R.id.pc_options_hint));
         // A sentence of its own size in each form; the scan beside it needs the room on a wide window.
-        TextViewCompat.setTextAppearance(discoveryMessage, form == GlassForm.PHONE ? R.style.TextAppearance_Nightjar_Stage_Phone
-                : metrics.large ? R.style.TextAppearance_Nightjar_Stage_Handheld : R.style.TextAppearance_Nightjar_PageTitle);
+        TextViewCompat.setTextAppearance(discoveryMessage, form == GlassForm.PHONE ? R.style.TextAppearance_MintRemote_Stage_Phone
+                : metrics.large ? R.style.TextAppearance_MintRemote_Stage_Handheld : R.style.TextAppearance_MintRemote_PageTitle);
         discoveryMessage.setTextColor(MaterialColors.getColor(discoveryMessage, com.google.android.material.R.attr.colorOnSurface));
         noPcFoundLayout.setOnScrolled(this::follow);
         // Translated words can wrap differently without resizing the window, and the list starts under them.

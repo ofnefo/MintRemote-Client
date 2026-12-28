@@ -19,5 +19,5 @@
     </com.limelight.ui.CoverFrame>
     <TextView android:id="@+id/console_title" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="8dp" android:maxLines="2" android:ellipsize="end" android:importantForAccessibility="no"
-        android:textAppearance="@style/TextAppearance.Nightjar.Name" android:textColor="?attr/colorOnSurface" />
+        android:textAppearance="@style/TextAppearance.MintRemote.Name" android:textColor="?attr/colorOnSurface" />
 </com.limelight.ui.PictureCard>

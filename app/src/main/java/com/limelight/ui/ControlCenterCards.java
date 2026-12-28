@@ -207,7 +207,7 @@ final class ControlCenterCards {
         Resources res = context.getResources();
         TileGrid.Tile card = new TileGrid.Tile(context);
         card.setAllCaps(false);
-        card.setTextAppearance(context, R.style.TextAppearance_Nightjar_Label);
+        card.setTextAppearance(context, R.style.TextAppearance_MintRemote_Label);
         card.setTextColor(ContextCompat.getColor(context, R.color.nj_surface_control_center_label));
         card.setSingleLine(false);
         card.setMaxLines(4);
@@ -262,7 +262,7 @@ final class ControlCenterCards {
             android.text.SpannableStringBuilder text = new android.text.SpannableStringBuilder(label).append('\n');
             int start = text.length();
             text.append(state);
-            text.setSpan(new android.text.style.TextAppearanceSpan(context, R.style.TextAppearance_Nightjar_TileState),
+            text.setSpan(new android.text.style.TextAppearanceSpan(context, R.style.TextAppearance_MintRemote_TileState),
                     start, text.length(), 0);
             text.setSpan(new android.text.style.ForegroundColorSpan(card.isChecked() ? onInk(context)
                     : ContextCompat.getColor(context, R.color.nj_surface_control_center_label_secondary)), start, text.length(), 0);
@@ -339,7 +339,7 @@ final class ControlCenterCards {
         float density = res.getDisplayMetrics().density;
         TextView notice = new TextView(context);
         notice.setText(text);
-        notice.setTextAppearance(context, R.style.TextAppearance_Nightjar_Supporting);
+        notice.setTextAppearance(context, R.style.TextAppearance_MintRemote_Supporting);
         notice.setTextColor(ink);
         notice.setGravity(Gravity.CENTER_VERTICAL);
         Drawable mark = androidx.appcompat.content.res.AppCompatResources.getDrawable(context, icon);

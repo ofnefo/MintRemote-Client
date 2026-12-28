@@ -23,9 +23,9 @@ import org.robolectric.annotation.Config;
 @Config(sdk = 34, application = Application.class)
 public class DefaultButtonHeightTest {
     private static void assertTouchTarget(String where) {
-        Context context = new ContextThemeWrapper(RuntimeEnvironment.getApplication(), R.style.Base_Theme_Nightjar);
+        Context context = new ContextThemeWrapper(RuntimeEnvironment.getApplication(), R.style.Base_Theme_MintRemote);
         int target = context.getResources().getDimensionPixelSize(R.dimen.touch_target);
-        for (int style : new int[] {0, R.style.Widget_Nightjar_Button_Tonal, R.style.Widget_Nightjar_Button_Text}) {
+        for (int style : new int[] {0, R.style.Widget_MintRemote_Button_Tonal, R.style.Widget_MintRemote_Button_Text}) {
             MaterialButton button = style == 0 ? new MaterialButton(context) : new MaterialButton(new ContextThemeWrapper(context, style), null, 0);
             assertTrue(where + " style " + style + ": " + button.getMinimumHeight() + " < " + target, button.getMinimumHeight() >= target);
         }

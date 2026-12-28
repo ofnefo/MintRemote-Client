@@ -45,7 +45,7 @@ public final class StreamGlass {
      */
     static Context themed(Context context) {
         return AppTheme.isHighContrast(context)
-                ? new android.view.ContextThemeWrapper(context, R.style.ThemeOverlay_Nightjar_HighContrast) : context;
+                ? new android.view.ContextThemeWrapper(context, R.style.ThemeOverlay_MintRemote_HighContrast) : context;
     }
 
     /** The HUD's glass behind the statistics, the menu hint and the stream's notices: all corners round. */

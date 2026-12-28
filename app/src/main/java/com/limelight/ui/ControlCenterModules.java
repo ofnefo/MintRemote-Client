@@ -138,7 +138,7 @@ final class ControlCenterModules {
         MaterialButton cell = new MaterialButton(context, null, androidx.appcompat.R.attr.borderlessButtonStyle);
         cell.setText(text);
         cell.setAllCaps(false);
-        cell.setTextAppearance(context, R.style.TextAppearance_Nightjar_Name);
+        cell.setTextAppearance(context, R.style.TextAppearance_MintRemote_Name);
         cell.setTextColor(new ColorStateList(new int[][] {new int[] {android.R.attr.state_selected}, new int[] {}},
                 new int[] {ContextCompat.getColor(context, R.color.nj_color_on_selected),
                         ContextCompat.getColor(context, R.color.nj_surface_control_center_label_secondary)}));

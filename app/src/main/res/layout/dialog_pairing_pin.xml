@@ -11,7 +11,7 @@
         <!-- Where the request came from, then the waiting line with the device's name: two lines at most, so a long name
              leaves Approve and Deny in the window. -->
         <TextView android:id="@+id/pairing_pin_from" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:maxLines="2" android:ellipsize="end" android:textAppearance="@style/TextAppearance.Nightjar.Body" android:textColor="?attr/colorOnSurface" />
+            android:maxLines="2" android:ellipsize="end" android:textAppearance="@style/TextAppearance.MintRemote.Body" android:textColor="?attr/colorOnSurface" />
         <com.limelight.ui.PinSlots android:id="@+id/pairing_pin_value" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_m" android:accessibilityLiveRegion="polite" />
         <GridLayout android:id="@+id/pairing_pin_pad" android:layout_width="wrap_content" android:layout_height="wrap_content"

@@ -14,9 +14,9 @@
     </com.limelight.ui.CoverFrame>
     <TextView android:id="@+id/console_title" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="8dp" android:maxLines="1" android:ellipsize="end" android:importantForAccessibility="no"
-        android:textAppearance="@style/TextAppearance.Nightjar.Name" android:textColor="?attr/colorOnSurface" />
+        android:textAppearance="@style/TextAppearance.MintRemote.Name" android:textColor="?attr/colorOnSurface" />
     <TextView android:id="@+id/console_badge" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:drawablePadding="6dp" android:gravity="center_vertical" android:maxLines="1" android:ellipsize="end"
         android:visibility="gone" android:importantForAccessibility="no"
-        android:textAppearance="@style/TextAppearance.Nightjar.Supporting" android:textColor="?attr/colorOnSurfaceVariant" />
+        android:textAppearance="@style/TextAppearance.MintRemote.Supporting" android:textColor="?attr/colorOnSurfaceVariant" />
 </com.limelight.ui.CoverCard>

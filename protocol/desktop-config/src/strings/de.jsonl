@@ -1517,7 +1517,7 @@
 ["Controls stream bitrate. Best uses more bandwidth for a sharper image; Save data uses less and scales quality down on weak networks.", "Steuert die Bitrate des Streams. „Beste“ nutzt mehr Bandbreite für ein schärferes Bild; „Daten sparen“ nutzt weniger und senkt bei schwachen Netzwerken die Qualität."]
 ["Enables brighter highlights and richer color on HDR displays. Auto turns HDR on only when your screen, decoder, and PC all support it.", "Aktiviert hellere Lichter und sattere Farben auf HDR-Displays. „Auto“ schaltet HDR nur ein, wenn Bildschirm, Decoder und PC es unterstützen."]
 ["Recommended", "Empfohlen"]
-["This is not a Nightjar invite link", "Das ist kein Nightjar-Einladungslink"]
+["This is not a MintRemote invite link", "Das ist kein MintRemote-Einladungslink"]
 ["This invite has expired. Ask for a new one.", "Diese Einladung ist abgelaufen. Bitte um eine neue."]
 ["This invite is for a PC that is already on your list with another certificate, so Nightjar did not join it and changed nothing. If that PC was set up again, remove it from the list and open the invite again.", "Diese Einladung gilt für einen PC, der schon mit einem anderen Zertifikat in deiner Liste steht. Nightjar ist deshalb nicht beigetreten und hat nichts geändert. Wurde dieser PC neu eingerichtet, entferne ihn aus der Liste und öffne die Einladung erneut."]
 ["The PC did not accept this invite: it was already used, taken back or has expired. Ask for a new one.", "Der PC hat diese Einladung nicht angenommen: Sie wurde schon benutzt, zurückgenommen oder ist abgelaufen. Bitte um eine neue."]

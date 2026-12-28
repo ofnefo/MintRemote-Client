@@ -10,9 +10,9 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
             <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
                 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/stream_presets"
-                    android:textAppearance="@style/TextAppearance.Nightjar.RowName" android:textColor="?attr/colorOnSurface" />
+                    android:textAppearance="@style/TextAppearance.MintRemote.RowName" android:textColor="?attr/colorOnSurface" />
                 <TextView android:id="@+id/preset_value" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/settings_line_gap"
-                    android:textAppearance="@style/TextAppearance.Nightjar.Supporting" android:textColor="?attr/colorOnSurfaceVariant" />
+                    android:textAppearance="@style/TextAppearance.MintRemote.Supporting" android:textColor="?attr/colorOnSurfaceVariant" />
             </LinearLayout>
             <ImageButton android:id="@+id/preset_help" style="@style/ToolbarIcon" android:layout_marginEnd="-12dp"
                 android:src="@drawable/ic_info" android:contentDescription="@string/stream_presets_help_title" />
