@@ -31,10 +31,10 @@ import java.security.cert.X509Certificate;
  */
 public final class Invites {
     /** The engine's words for an invite that did not work (nightjar-core invite.rs), translated here. */
-    static final String NOT_AN_INVITE = "This is not a Nightjar invite link";
+    static final String NOT_AN_INVITE = "This is not a MintRemote invite link";
     static final String EXPIRED = "This invite has expired. Ask for a new one.";
     static final String REFUSED = "The PC did not accept this invite: it was already used, taken back or has expired. Ask for a new one.";
-    static final String INTERNET_OFF = "Turn on Play over the internet in Nightjar's settings, then open the invite again.";
+    static final String INTERNET_OFF = "Turn on Play over the internet in MintRemote's settings, then open the invite again.";
     /** This app's own: the invite names a PC known here that is paired with another certificate than the invite's. */
     static final String KNOWN_PC = "This invite is for a PC that is already on your list with another certificate.";
 

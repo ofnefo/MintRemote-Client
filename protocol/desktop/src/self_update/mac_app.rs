@@ -44,7 +44,7 @@ use super::{Asset, Failure};
 const BUNDLE_ID: &str = "io.github.ramazankara.nightjar.macos";
 /// The bundle in the disk image (package-macos-universal.py).
 #[cfg(any(target_os = "macos", test))]
-const IMAGE_APP: &str = "MintRemote.app";
+const IMAGE_APP: &str = "Nightjar.app";
 /// How long `open` gets to say that the new version does not start. It ends as soon as macOS has
 /// started the app; after this long it is taken to be on its way.
 #[cfg(target_os = "macos")]

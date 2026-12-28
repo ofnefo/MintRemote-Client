@@ -16,7 +16,7 @@ pub struct Package {
 }
 const WINGET: Package = Package {
     name: "winget",
-    command: "winget upgrade --id RamazanKara.MintRemote --exact",
+    command: "winget upgrade --id RamazanKara.Nightjar --exact",
 };
 const CHOCOLATEY: Package = Package {
     name: "Chocolatey",
@@ -52,7 +52,7 @@ pub fn package(
             .into_iter()
             .find(|package| recorded.is_some_and(|name| name.eq_ignore_ascii_case(package.name))),
         "windows" => scoop(exe).then_some(SCOOP),
-        "macos" => (exe.starts_with("/Applications/MintRemote.app")
+        "macos" => (exe.starts_with("/Applications/Nightjar.app")
             && [
                 "/opt/homebrew/Caskroom/nightjar",
                 "/usr/local/Caskroom/nightjar",
@@ -117,6 +117,9 @@ mod tests {
 
     #[test]
     fn windows_names_the_manager_the_setup_kept() {
+        let generator = include_str!("../../../../scripts/gen_packages.py");
+        let id = WINGET.command.split_whitespace().nth(3).unwrap();
+        assert!(generator.contains(&format!("\"{id}\"")));
         let exe = Path::new("/apps/MintRemote/nightjar.exe");
         let name = |copy: &CopyKind, recorded| {
             package("windows", copy, exe, recorded, &on(&[])).map(|package| package.name)
@@ -176,11 +179,20 @@ mod tests {
     fn a_mac_copy_is_homebrews_only_where_the_cask_put_it() {
         let brew = on(&["/opt/homebrew/Caskroom/nightjar"]);
         let of = |exe: &str| {
-            let copy = CopyKind::MacApp("/Applications/MintRemote.app".into());
+            let copy = CopyKind::MacApp("/Applications/Nightjar.app".into());
             package("macos", &copy, Path::new(exe), None, &brew)
         };
-        let program = "MintRemote.app/Contents/MacOS/nightjar";
+        let cask = include_str!("../../../../packaging/homebrew/Casks/nightjar.rb.in");
+        assert!(
+            cask.lines()
+                .any(|line| line.trim() == "app \"Nightjar.app\"")
+        );
+        let program = "Nightjar.app/Contents/MacOS/nightjar";
         assert_eq!(of(&format!("/Applications/{program}")), Some(HOMEBREW));
+        assert_eq!(
+            of("/Applications/MintRemote.app/Contents/MacOS/nightjar"),
+            None
+        );
         assert_eq!(of(&format!("/Users/me/Downloads/{program}")), None);
     }
 

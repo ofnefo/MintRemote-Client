@@ -291,14 +291,14 @@ public class ContrastTest {
 
     @Test
     @Config(qualifiers = "night")
-    public void filledCtaButtonsAndTvFabUseRubylightRubyAndLiftToAaaInHighContrast() {
+    public void filledCtaButtonsAndTvFabUseMintAndLiftToAaaInHighContrast() {
         int filledStyle = com.google.android.material.R.attr.materialButtonStyle;
         Context night = new ContextThemeWrapper(RuntimeEnvironment.getApplication(), R.style.AppTheme);
-        assertEquals(0xFFCE1E49, fill(draw(night, filledStyle, REST)));
+        assertEquals(0xFF076753, fill(draw(night, filledStyle, REST)));
         assertEquals(0xFFFFFFFF, new com.google.android.material.button.MaterialButton(night, null, filledStyle).getCurrentTextColor());
         com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton fab =
                 new com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton(night);
-        assertEquals(0xFFCE1E49, fab.getBackgroundTintList().getDefaultColor());
+        assertEquals(0xFF076753, fab.getBackgroundTintList().getDefaultColor());
         assertEquals(0xFFFFFFFF, fab.getCurrentTextColor());
 
         Context high = highContrast(R.style.OledBlackTheme, false);
@@ -313,11 +313,11 @@ public class ContrastTest {
 
     @Test
     @Config(qualifiers = "w960dp-h540dp-land-television-night-xhdpi")
-    public void tvExtendedFabUsesRubylightRubyAndLiftsToAaaInHighContrast() {
+    public void tvExtendedFabUsesMintAndLiftsToAaaInHighContrast() {
         Context tv = new ContextThemeWrapper(RuntimeEnvironment.getApplication(), R.style.AppTheme);
         com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton fab =
                 new com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton(tv);
-        assertEquals("TV ExtendedFab fill is Rubylight Ruby", 0xFFCE1E49, fab.getBackgroundTintList().getDefaultColor());
+        assertEquals("TV ExtendedFab fill is mint", 0xFF076753, fab.getBackgroundTintList().getDefaultColor());
         assertEquals("TV ExtendedFab ink is pure white", 0xFFFFFFFF, fab.getCurrentTextColor());
 
         Context tvHc = highContrast(R.style.OledBlackTheme, false);

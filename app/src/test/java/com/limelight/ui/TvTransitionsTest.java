@@ -182,7 +182,7 @@ public class TvTransitionsTest {
 
     @Test
     public void theStreamKeepsItsOwnWindowAnimation() throws Exception {
-        Map<String, String> stream = styleItems("src/main/res/values/styles.xml", "Theme.Nightjar.Stream");
+        Map<String, String> stream = styleItems("src/main/res/values/styles.xml", "Theme.MintRemote.Stream");
         assertFalse("the stream's theme names no window animation of its own", stream.containsKey("android:windowAnimationStyle"));
     }
 

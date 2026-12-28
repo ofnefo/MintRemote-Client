@@ -16,7 +16,7 @@ import org.robolectric.annotation.Config;
 import static org.junit.Assert.*;
 
 /**
- * Verifies the merged Android manifest exposes Nightjar's launcher label rather than falling back
+ * Verifies the merged Android manifest exposes MintRemote's launcher label rather than falling back
  * to the {@link PcView} component class name ({@code com.limelight.PcView}).
  */
 @RunWith(RobolectricTestRunner.class)
@@ -31,8 +31,8 @@ public class LauncherLabelTest {
         String expectedLabel = context.getString(R.string.app_label);
 
         assertEquals("MintRemote", context.getString(R.string.app_name));
-        assertTrue("app_label should start with Nightjar, got: " + expectedLabel,
-                expectedLabel.startsWith("Nightjar"));
+        assertTrue("app_label should start with MintRemote, got: " + expectedLabel,
+                expectedLabel.startsWith("MintRemote"));
 
         ApplicationInfo appInfo = pm.getApplicationInfo(context.getPackageName(), 0);
         assertEquals("Application label must resolve to @string/app_label",

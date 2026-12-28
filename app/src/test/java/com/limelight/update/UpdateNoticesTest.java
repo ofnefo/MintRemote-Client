@@ -85,7 +85,7 @@ public class UpdateNoticesTest {
                 Thread.sleep(10);
             }
             String text = notice.get(1, TimeUnit.SECONDS);
-            assertTrue(text.contains("Nightjar 99.0.0"));
+            assertTrue(text.contains("MintRemote 99.0.0"));
             assertTrue(text.contains("Rubylight 2.5.11"));
         }
     }

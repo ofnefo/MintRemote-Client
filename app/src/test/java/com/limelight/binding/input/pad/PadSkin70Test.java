@@ -26,8 +26,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 
 /**
- * The 7.0 Obsidian Ruby skin of the on-screen controller: it reads over white and over black video, lights Rubylight
- * Ruby when pressed, draws nothing at opacity 0 and uses no blur, shadow or offscreen layer. Set NIGHTJAR_PREVIEW_OUTPUT
+ * The 7.0 MintRemote skin of the on-screen controller: it reads over white and over black video, lights
+ * mint when pressed, draws nothing at opacity 0 and uses no blur, shadow or offscreen layer. Set NIGHTJAR_PREVIEW_OUTPUT
  * to a directory for sheets of every control at rest and pressed, per glyph family, opacity and background.
  */
 @RunWith(RobolectricTestRunner.class)
@@ -90,13 +90,13 @@ public class PadSkin70Test {
         assertTrue("The rim against black: " + overBlack, overBlack >= 4.5f);
     }
 
-    /** Pressed, a part's body and rim light Rubylight Ruby at once; at rest nothing of it is. */
-    @Test public void aPressLightsBodyAndRimRuby() {
+    /** Pressed, a part's body and rim light mint at once; at rest nothing of it is. */
+    @Test public void aPressLightsBodyAndRimMint() {
         for (PadLayout.Control control : ROW) {
             if (control.shape == PadLayout.Shape.PAD || control.shape == PadLayout.Shape.TOUCHPAD) continue;
             float[] size = SIZE_DP[java.util.Arrays.asList(ROW).indexOf(control)];
-            assertEquals(control + " at rest", 0, ruby(drawn(control, size[0], size[1], BLACK, new PadPainter.State(), 1)));
-            assertTrue(control + " pressed", ruby(drawn(control, size[0], size[1], BLACK, pressed(control), 1)) > 20);
+            assertEquals(control + " at rest", 0, mint(drawn(control, size[0], size[1], BLACK, new PadPainter.State(), 1)));
+            assertTrue(control + " pressed", mint(drawn(control, size[0], size[1], BLACK, pressed(control), 1)) > 20);
         }
     }
 
@@ -279,13 +279,14 @@ public class PadSkin70Test {
         return c <= .03928f ? c / 12.92f : (float) Math.pow((c + .055f) / 1.055f, 2.4);
     }
 
-    /** How many pixels are clearly Rubylight Ruby: far more red than green/blue, as nothing of the skin is at rest. */
-    private static int ruby(Bitmap pixels) {
+    /** Count mint pixels. Both green and blue exceed red, and green is dominant, unlike the neutral rest colours. */
+    private static int mint(Bitmap pixels) {
         int count = 0;
         for (int y = 0; y < pixels.getHeight(); y++) {
             for (int x = 0; x < pixels.getWidth(); x++) {
                 int color = pixels.getPixel(x, y);
-                if (Color.red(color) - Color.blue(color) > 55 && Color.red(color) - Color.green(color) > 60) count++;
+                if (Color.blue(color) - Color.red(color) > 55 && Color.green(color) - Color.red(color) > 60
+                        && Color.green(color) > Color.blue(color)) count++;
             }
         }
         return count;
